@@ -450,3 +450,74 @@ body:is([data-page=styles],[data-page=vocabulary],[data-page=components]) .eyebr
 @media(max-width:820px){.vocab-explorer{grid-template-columns:1fr}.term-list{min-height:0;padding:6px 0}.term-index .index-heading{padding:5px}.reference-toolbar .filter-track{flex-wrap:nowrap}.reference-toolbar .catalog-search{width:100%}.reference-controls{width:100%}.lex{padding:16px}.playground{padding-inline:12px}.live{padding:16px}}
 @media(max-width:550px){.visual-card{grid-template-columns:36% 64%}.visual-card-actions{flex-wrap:wrap}.visual-card-actions button{flex:auto}.visual-card-body{padding:11px}.visual-card-body>p{font-size:12px}.visual-card-body h3{font-size:18px}.reference-controls{flex-direction:row}.thumbs{margin-bottom:10px}.term-item{padding:9px 12px}}
 
+:root[data-theme="light"] {
+  --bg:#fff;
+  --side:#fff;
+  --panel:#fff;
+  --well:#f7f7f7;
+  --line:#e8e8e8;
+  --ink:#191919;
+  --muted:#777;
+  --accent:#181818;
+  --accent-ink:#fff;
+  --soft:#f2f2f2;
+  --grid:#eee;
+  --green:#2563eb;
+}
+body[data-page="vocabulary"] main { padding-top:28px; }
+body[data-page="vocabulary"] .intro { margin-bottom:18px; }
+body[data-page="vocabulary"] .intro p { font-size:12px; }
+.vocab-toolbar { gap:14px; margin-bottom:22px; }
+.vocab-jump { min-width:0; flex:1; display:flex; align-items:center; gap:10px; }
+.jump-label { flex:none; color:var(--muted); font-size:11px; }
+.vocab-toolbar .filter-track { flex-wrap:nowrap; gap:5px; }
+.vocab-toolbar .filter-chip { padding:7px 11px; font-size:10px; }
+.vocab-toolbar .catalog-search { flex:0 1 210px; width:210px; height:35px; }
+.vocab-explorer { grid-template-columns:minmax(250px,29%) minmax(0,1fr); gap:26px; }
+.term-index { border:0; border-radius:0; background:transparent; overflow:visible; }
+.term-index-header { display:flex; justify-content:space-between; align-items:end; gap:8px; padding:0 8px 10px; border-bottom:1px solid var(--line); }
+.term-columns { flex:1; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; color:var(--muted); font-size:10px; }
+.term-index-header>small { color:var(--muted); font:9px "IBM Plex Mono",monospace; white-space:nowrap; }
+.term-list { max-height:calc(100vh - 295px); min-height:380px; padding:10px 0; overflow-y:auto; }
+.term-item { padding:10px 9px; border:0; border-radius:28px; }
+.term-item:hover { background:#f7f7f7; }
+.term-item.active { color:var(--ink); background:#f1f1f1; }
+.term-name { font-size:12px; font-weight:500; }
+.term-translation { font-size:10px; }
+.vocab-detail { min-height:0; padding:0; border:0; border-radius:0; background:transparent; overflow:visible; }
+.playground { min-height:clamp(330px,42vh,470px); background:#f6f6f6; border:1px solid #eee; border-radius:12px; }
+.playground>.mode-switch { top:14px; right:14px; background:#eee; border-color:#e5e5e5; }
+.playground>small { bottom:14px; font-size:10px; }
+.live { width:min(100%,370px); border-color:#eee; border-radius:12px; box-shadow:0 3px 12px #00000008; }
+.live button,.live .pill,.choice { font-size:11px; }
+.lex { padding:22px 2px 8px; }
+.lex h2 { font-size:20px; }
+.lex hr { margin:18px 0; }
+.lex .prompt-box-head { align-items:center; color:var(--muted); }
+.lex p { max-width:850px; font-size:12px; line-height:1.8; }
+.lex .secondary { padding:7px 10px; }
+@media(max-width:1100px) {
+  .vocab-toolbar { align-items:flex-start; flex-direction:column; }
+  .vocab-jump { width:100%; }
+  .vocab-toolbar .catalog-search { flex:1; width:100%; }
+}
+@media(max-width:820px) {
+  .vocab-explorer { grid-template-columns:1fr; gap:8px; }
+  .term-index-header { padding-inline:5px; }
+  .term-list { display:flex; min-height:0; max-height:none; padding:6px 0 10px; overflow-x:auto; overflow-y:hidden; }
+  .term-item { width:max-content; max-width:220px; flex:none; }
+  .term-item .term-translation { display:none; }
+  .vocab-detail { min-width:0; }
+  .playground { min-height:340px; }
+}
+@media(max-width:560px) {
+  body[data-page="vocabulary"] main { padding-top:21px; }
+  .vocab-toolbar { gap:9px; }
+  .vocab-jump { align-items:flex-start; flex-direction:column; }
+  .vocab-toolbar .filter-track { width:100%; }
+  .vocab-toolbar .catalog-search { width:100%; }
+  .playground { min-height:320px; padding:64px 12px 48px; }
+  .live { padding:16px; }
+  .lex { padding-top:17px; }
+}
+
