@@ -36,8 +36,7 @@ function styleCard(item){
     categories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-style-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + ' <small>'+visualStyles.filter(x=>name==='全部'||x.category===name).length+'</small></button>').join('') +
     '</div><div class="reference-controls"><div class="mode-switch" role="group" aria-label="主题模式"><button class="active" data-style-mode="全部" aria-pressed="true">全部</button><button data-style-mode="浅色" aria-pressed="false">浅色</button><button data-style-mode="深色" aria-pressed="false">深色</button></div>' +
     '<label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="style-query" type="search" placeholder="搜索风格、场景或色值" aria-label="搜索风格或场景"></label></div></div>' +
-    '<div class="reference-summary"><span>精选视觉方向</span><span id="style-count">24 个条目</span></div><div class="style-grid" id="style-grid"></div>' +
-    '<p class="source-credit">风格名称、类别与配色参考 <a href="https://stringers.io/styles/" target="_blank" rel="noopener">Stringers Styles</a> 的公开示例；中文说明由 FORM UI Studio 整理。</p>';
+    '<div class="reference-summary"><span>精选视觉方向</span><span id="style-count">24 个条目</span></div><div class="style-grid" id="style-grid"></div>';
 }
 
 export function bindStyleLibrary() {
@@ -327,8 +326,7 @@ function termDetail(term){
   return '<div class="reference-toolbar vocab-toolbar"><div class="vocab-jump"><span class="jump-label">跳转到</span><div class="filter-track" id="term-categories" aria-label="词汇分类">' +
     termCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-term-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
     '</div></div><label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="term-query" type="search" placeholder="过滤术语…" aria-label="搜索设计词汇"></label></div>' +
-    '<div class="vocab-explorer"><aside class="term-index"><div class="term-index-header"><div class="term-columns"><span>英文术语</span><span>中文释义</span></div><small id="term-count">105 TERMS</small></div><div class="term-list" id="term-list"></div></aside><section id="term-detail" class="detail-panel vocab-detail"></section></div>' +
-    '<p class="source-credit vocab-credit">词汇名称参考 <a href="https://topinspo.design/vocabulary?term=edge-fade" target="_blank" rel="noopener">Topinspo Design Vocabulary</a>；中文说明和可复制提示词由 FORM UI Studio 整理。</p>';
+    '<div class="vocab-explorer"><aside class="term-index"><div class="term-index-header"><div class="term-columns"><span>英文术语</span><span>中文释义</span></div><small id="term-count">105 TERMS</small></div><div class="term-list" id="term-list"></div></aside><section id="term-detail" class="detail-panel vocab-detail"></section></div>';
 }
 
 export function bindVocabulary() {
