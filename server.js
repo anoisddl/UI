@@ -9,6 +9,8 @@ const maxUpload = 8 * 1024 * 1024;
 const demos = new URL('./data/', import.meta.url);
 const publicFiles = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
+  ['/stringer.css',['stringer.css','text/css']], ['/style-catalog.js',['style-catalog.js','text/javascript']],
+  ['/model-api.js',['model-api.js','text/javascript']],
   ['/app.js',['app.js','text/javascript']], ['/library.js',['library.js','text/javascript']],
   ['/reference-content.js',['reference-content.js','text/javascript']], ['/reference-pages.js',['reference-pages.js','text/javascript']]
 ]);

@@ -1,6 +1,8 @@
 import { components, componentCss, compose, curves, escapeHtml, palettes, renderUpload, tokens } from './library.js';
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js';
 
+import { chatEndpoint, generateHtml } from './model-api.js';
+
 const staticSite = document.documentElement.dataset.hosting === 'static';
 
 const icons = {
@@ -49,6 +51,50 @@ async function api(path,payload) {
   if (!response.ok) throw new Error(result.error ?? '请求失败');
   return result;
 }
+const apiSettings = $('#api-settings');
+const apiDialog = $('#api-dialog');
+const apiForm = $('#api-form');
+const apiStatus = $('#api-status');
+const apiClear = $('#api-clear');
+let apiConfig;
+
+function openApiSettings() {
+  apiForm.elements.endpoint.value = apiConfig?.endpoint ?? '';
+  apiForm.elements.model.value = apiConfig?.model ?? '';
+  apiForm.elements.key.value = '';
+  apiForm.elements.key.required = !apiConfig;
+  apiForm.elements.key.placeholder = apiConfig ? '留空保留当前密钥' : '';
+  apiClear.hidden = !apiConfig;
+  apiStatus.hidden = true;
+  apiDialog.showModal();
+}
+
+apiSettings.onclick = openApiSettings;
+$('#api-cancel').onclick = () => apiDialog.close();
+apiDialog.onclose = () => apiForm.reset();
+apiForm.onsubmit = event => {
+  event.preventDefault();
+  try {
+    const endpoint = chatEndpoint(apiForm.elements.endpoint.value.trim());
+    const model = apiForm.elements.model.value.trim();
+    const key = apiForm.elements.key.value.trim() || apiConfig?.key;
+    if (!model || !key) throw new Error('请输入模型和 API 密钥。');
+    apiConfig = {endpoint, model, key};
+    apiSettings.textContent = 'API 已配置';
+    apiDialog.close();
+    toast('API 设置已保存');
+  } catch (error) {
+    apiStatus.textContent = error instanceof TypeError ? '请输入有效的 HTTPS API 地址。' : error.message;
+    apiStatus.hidden = false;
+  }
+};
+apiClear.onclick = () => {
+  apiConfig = undefined;
+  apiSettings.textContent = 'API 设置';
+  apiDialog.close();
+  toast('API 设置已清除');
+};
+
 function setTheme() {
   document.documentElement.dataset.theme = theme;
   $('#theme').textContent = theme === 'light' ? '◐' : '◑';
@@ -237,7 +283,7 @@ function bindCatalog() {
 
 function agent() {
   return `<div class="split"><section class="panel panel-pad stack"><div class="panel-head"><h2>${icon('agent')}描述需求</h2></div><form id="agent-form" class="stack"><textarea id="requirements" required maxlength="3000" aria-label="页面需求" placeholder="例如：做一个紫色暗色登录页，搭配数据概览卡片。"></textarea>
-  <div class="controls">${['深海蓝浅色数据概览','暗色登录表单','松林绿任务列表'].map(text=>`<button type="button" class="secondary" data-example="${text}">${text}</button>`).join('')}</div><button class="primary" id="generate">生成预览</button></form>
+  <div class="controls">${['深海蓝浅色数据概览','暗色登录表单','松林绿任务列表'].map(text=>`<button type="button" class="secondary" data-example="${text}">${text}</button>`).join('')}</div><div class="controls"><button class="primary" id="generate">从组件库生成</button><button class="secondary" id="generate-api">用 API 生成</button></div></form>
   ${staticSite ? '<p>组件在浏览器中生成。MCP 接入需要运行项目的 Node.js 服务。</p>' : `<div class="panel-head"><h2>MCP 接入</h2></div><pre id="mcp-config"></pre><div class="controls"><button class="secondary" id="copy-mcp">${icon('copy')} 复制配置</button><button class="secondary" id="copy-prompt">${icon('copy')} 复制调用提示词</button></div>`}</section>
   <section class="panel panel-pad stack"><div class="panel-head"><h2>组合预览</h2><button class="secondary" id="copy-demo" disabled>复制 HTML</button></div><p id="agent-status" role="status">生成后可在这里操作表单和组件。</p><iframe class="preview-frame" title="组件组合预览" sandbox="allow-scripts"></iframe></section></div>`;
 }
@@ -256,33 +302,40 @@ function bindAgent() {
   const form=$('#agent-form');
   const frame=$('.preview-frame');
   const button=$('#generate');
+  const apiButton=$('#generate-api');
   const status=$('#agent-status');
   const copyDemo=$('#copy-demo');
   const prefill=sessionStorage.getItem('form-agent-prefill');
   if(prefill){$('#requirements').value=prefill;sessionStorage.removeItem('form-agent-prefill');}
   form.onsubmit = async event => {
     event.preventDefault();
+    const useApi = event.submitter === apiButton;
+    if (useApi && !apiConfig) {openApiSettings();return;}
     button.disabled=true;
+    apiButton.disabled=true;
     copyDemo.disabled=true;
     frame.srcdoc='';
-    status.textContent='正在组合组件…';
+    status.textContent=useApi ? '正在调用 API…' : '正在组合组件…';
     try {
       const requirements = $('#requirements').value;
-      const result = staticSite ? compose(requirements) : await api('/api/compose',{requirements});
+      const result = useApi
+        ? {html: await generateHtml(apiConfig, '根据用户需求生成界面原型，优先使用易识别的标准组件。', requirements), title: 'API 已生成预览'}
+        : staticSite ? compose(requirements) : await api('/api/compose',{requirements});
       if (!result.html) {status.textContent='没有找到匹配的组件。可以尝试描述登录、数据概览、待办任务或偏好设置。';return;}
+      frame.setAttribute('sandbox', useApi ? '' : 'allow-scripts');
       frame.srcdoc=result.html;
       status.textContent=result.title;
       copyDemo.disabled=false;
       copyDemo.onclick=()=>copy(result.html);
     } catch(error) {status.textContent=error.message;}
-    finally {button.disabled=false;}
+    finally {button.disabled=false;apiButton.disabled=false;}
   };
 }
 
 function upload() {
   return `<div class="split"><section class="panel panel-pad stack"><div class="panel-head"><h2>${icon('upload')}上传设计稿</h2></div>
   <label class="upload" id="drop"><input id="design-file" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif,image/avif"><strong>点击选择或拖放文件</strong><span>SVG、PNG、JPEG、WebP、GIF、AVIF · 最大 8 MB</span></label>
-  <p>生成的页面以原稿图像呈现，适合分享视觉效果。</p><p id="upload-status" role="status"></p><div id="upload-actions" class="stack"></div></section>
+  <p>选择生成方式。使用 API 会将 PNG、JPEG 或 WebP 原图发送给配置的服务商。</p><p id="design-name"></p><div class="controls"><button type="button" class="primary" id="design-local" disabled>生成原图预览</button><button type="button" class="secondary" id="design-api" disabled>用 API 重建设计稿</button></div><p id="upload-status" role="status"></p><div id="upload-actions" class="stack"></div></section>
   <section class="panel panel-pad stack"><div class="panel-head"><h2>Demo 预览</h2></div><iframe class="preview-frame" title="设计稿预览" sandbox></iframe></section></div>`;
 }
 function bindUpload() {
@@ -291,24 +344,37 @@ function bindUpload() {
   const status=$('#upload-status');
   const actions=$('#upload-actions');
   const frame=$('.preview-frame');
-  let pending=false;
+  const localButton = $('#design-local');
+  const apiButton = $('#design-api');
+  let file;
   let downloadUrl;
-  if (staticSite) {
-    window.addEventListener('hashchange', () => {
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-    }, { once: true });
+  window.addEventListener('hashchange', () => {
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  }, { once: true });
+
+  function setFile(selected) {
+    file = selected;
+    $('#design-name').textContent = file?.name ?? '';
+    status.textContent = '';
+    localButton.disabled = apiButton.disabled = !file;
   }
-  async function submit(file) {
-    if (!file || pending) return;
+
+  async function submit(useApi) {
+    if (!file || input.disabled) return;
     if (file.size > 8*1024*1024) {status.textContent='文件超过 8 MB';return;}
-    pending=true;
-    input.disabled=true;
+    if (useApi && !['image/png','image/jpeg','image/webp'].includes(file.type)) {
+      status.textContent = 'API 重建支持 PNG、JPEG 或 WebP。';
+      return;
+    }
+    const config = apiConfig;
+    if (useApi && !config) {openApiSettings();return;}
+    input.disabled = localButton.disabled = apiButton.disabled = true;
     actions.replaceChildren();
     frame.removeAttribute('src');
     frame.removeAttribute('srcdoc');
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     downloadUrl = undefined;
-    status.textContent='正在生成 Demo…';
+    status.textContent=useApi ? '正在调用视觉模型…' : '正在生成 Demo…';
     try {
       const data = await new Promise((resolve,reject)=>{
         const reader=new FileReader();
@@ -316,15 +382,20 @@ function bindUpload() {
         reader.onerror=()=>reject(new Error('读取文件失败'));
         reader.readAsDataURL(file);
       });
-      if (staticSite) {
+      if (useApi || staticSite) {
         const image = /^data:(image\/(?:svg\+xml|png|jpeg|webp|gif|avif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);
         if (!image) throw new Error('请选择支持的图像文件');
-        const html = renderUpload(file.name, image[1], image[2]);
+        const html = useApi
+          ? await generateHtml(config, '根据设计稿重建页面，把图中的文字和可见组件实现为 HTML 与 CSS。', [
+            {type: 'text', text: '请将这张设计稿重建为可下载的 HTML Demo。'},
+            {type: 'image_url', image_url: {url: data}},
+          ])
+          : renderUpload(file.name, image[1], image[2]);
         if (!frame.isConnected) return;
         frame.srcdoc = html;
         downloadUrl = URL.createObjectURL(new Blob([html], {type:'text/html'}));
         actions.innerHTML = `<a class="secondary" href="${downloadUrl}" download="demo.html">下载 HTML</a>`;
-        status.textContent = '已生成 · ' + file.name;
+        status.textContent = (useApi ? 'API 已生成 · ' : '已生成 · ') + file.name;
         return;
       }
       const result=await api('/api/demos',{title:file.name,data});
@@ -334,11 +405,13 @@ function bindUpload() {
       actions.innerHTML=`<a class="share" href="${result.path}" target="_blank" rel="noopener">${escapeHtml(url.href)}</a><div class="controls"><button class="secondary">复制短链</button><a class="secondary" href="${result.path}" download="demo.html">下载 HTML</a></div>`;
       actions.querySelector('button').onclick=()=>copy(url.href);
     } catch(error) {status.textContent=error.message;}
-    finally {input.value='';input.disabled=false;pending=false;}
+    finally {input.disabled = localButton.disabled = apiButton.disabled = false;}
   }
-  input.onchange=()=>submit(input.files[0]);
+  localButton.onclick = () => submit(false);
+  apiButton.onclick = () => submit(true);
+  input.onchange = () => setFile(input.files[0]);
   drop.ondragover=event=>event.preventDefault();
-  drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
+  drop.ondrop=event=>{event.preventDefault();if (!input.disabled) setFile(event.dataTransfer.files[0]);};
 }
 
 const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],agent:[agent,bindAgent],upload:[upload,bindUpload]};

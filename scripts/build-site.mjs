@@ -7,6 +7,7 @@ const assetFiles={
   '/':['public/index.html','text/html'],
   '/style.css':['public/style.css','text/css'],
   '/stringer.css':['public/stringer.css','text/css'],
+  '/model-api.js':['public/model-api.js','text/javascript'],
   '/app.js':['public/app.js','text/javascript'],
   '/library.js':['public/library.js','text/javascript'],
   '/reference-content.js':['public/reference-content.js','text/javascript'],

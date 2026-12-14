@@ -16,11 +16,23 @@
   <div class="side-bottom"><div class="connection" id="connection"><i></i>MCP 接口可用</div><span class="version">V 1.0</span></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="crumb"><span class="crumb-origin">FORM / UI LIBRARY</span><span> / </span><strong id="crumb"></strong></div><div class="topbar-actions"><button class="quiet search-trigger" id="command"><span>⌕</span> 搜索组件、颜色与动效 <kbd>⌘ K</kbd></button><button class="theme" id="theme" aria-label="切换明暗主题">◐</button></div></header>
+<header class="topbar"><div class="crumb"><span class="crumb-origin">FORM / UI LIBRARY</span><span> / </span><strong id="crumb"></strong></div><div class="topbar-actions"><button class="quiet search-trigger" id="command"><span>⌕</span> 搜索组件、颜色与动效 <kbd>⌘ K</kbd></button><button type="button" class="secondary api-trigger" id="api-settings" aria-haspopup="dialog">API 设置</button><button class="theme" id="theme" aria-label="切换明暗主题">◐</button></div></header>
 <main id="main"></main>
 </div>
 </div>
 <dialog id="palette"><input id="navigation-search" placeholder="搜索页面…"><div id="navigation-results"></div></dialog>
+<dialog id="api-dialog" aria-labelledby="api-title">
+  <form id="api-form" class="stack">
+    <h2 id="api-title">自定义 API</h2>
+    <p>使用支持 Chat Completions 的 OpenAI 兼容 API。服务商须允许本站跨域请求，设计稿生成需要支持图片输入的模型。</p>
+    <label>API 地址<input name="endpoint" type="url" placeholder="https://api.openai.com/v1" required></label>
+    <label>模型<input name="model" type="text" placeholder="gpt-4.1-mini" required></label>
+    <label>API 密钥<input name="key" type="password" autocomplete="off" spellcheck="false" required></label>
+    <p>密钥仅在当前页面内存中保留，刷新后清除。</p>
+    <p id="api-status" role="status" hidden></p>
+    <div class="controls"><button class="primary" type="submit">保存设置</button><button class="secondary" type="button" id="api-cancel">取消</button><button class="secondary" type="button" id="api-clear" hidden>清除设置</button></div>
+  </form>
+</dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="./app.js"></script>
 </body>

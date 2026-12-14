@@ -672,3 +672,12 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
   .inspo-lex h2 small { display:block; margin:5px 0 0; }
 }
 
+
+.api-trigger { white-space: nowrap; }
+#api-dialog { padding: 20px; width: min(460px, calc(100vw - 24px)); }
+#api-dialog h2, #api-dialog p { margin: 0; }
+#api-dialog p { font-size: 13px; color: var(--muted); }
+#api-dialog label { display: grid; gap: 5px; font-size: 13px; }
+#api-dialog input { margin: 0; }
+#api-status { color: var(--ink); }
+#api-clear[hidden] { display: none; }
