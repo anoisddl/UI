@@ -11,8 +11,12 @@ npm start
 - **动效实验室**可拖动贝塞尔控制点、输入曲线坐标、设置预览时长，以及复制 CSS 缓动函数。
 - **配色方案**提供六套明暗主题。点击色块复制颜色，或复制一整套 CSS 变量。
 - **标准组件库**提供四个基础组件和四个可交互的业务实例，支持复制独立 HTML。
+- **视觉风格库**收录 24 个精选视觉方向，按类别、浅深色和关键词筛选，支持复制提示词或直接带入组件 Agent。
+- **设计词汇**整理 105 个界面设计术语，提供中文说明、界面示例和可复制的 Agent 提示词。
 - **组件 Agent**根据中文或英文的场景关键词、主题色和明暗偏好，从库中选取并组合组件。网页和 MCP 调用共用组合逻辑。登录实例验证表单输入。
 - **设计稿转 Demo**接受最大 8 MB 的 SVG、PNG、JPEG、WebP、GIF 或 AVIF。页面将原始图像嵌入可独立打开的 HTML。上传稿件不会转换为可编辑或可交互的组件。
+
+视觉风格条目参考 [Stringers Styles](https://stringers.io/styles/) 的公开示例，设计术语名称参考 [Topinspo Design Vocabulary](https://topinspo.design/vocabulary?term=edge-fade)。中文释义、场景说明和提示词由本项目整理撰写，出处与许可证说明见 [ATTRIBUTION.md](./ATTRIBUTION.md)。
 
 ## MCP
 
