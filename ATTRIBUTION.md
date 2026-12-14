@@ -1,0 +1,27 @@
+# Reference content attribution
+
+FORM UI Studio contains curated reference material for browsing and prototyping.
+
+## Stringers Styles
+
+- Source: https://stringers.io/styles/
+- Related open-source project: https://github.com/komako-workshop/stringers
+- The 24 displayed style names, categories, and color palettes are curated from public examples shown on Stringers. The Chinese descriptions, previews, and Agent prompts in this project were written for FORM UI Studio.
+- The related Stringers repository identifies its license as MIT. The MIT notice is reproduced below.
+
+MIT License
+
+Copyright (c) 2026 stringers.io
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Topinspo Design Vocabulary
+
+- Source: https://topinspo.design/vocabulary?term=edge-fade
+- This project uses design term names as an index. The Chinese explanations, interface examples, and implementation prompts were independently written for FORM UI Studio.
+
+FORM UI Studio is not affiliated with Stringers or Topinspo.
