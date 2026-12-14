@@ -371,3 +371,147 @@ export function bindVocabulary() {
   document.querySelector('#term-query').oninput = event => { query = event.target.value.trim().toLowerCase(); render(); };
   render();
 }
+
+const inspirationCategories = ['全部','内容与层级','设计到代码','响应式适配','真实上下文','AI 协作'];
+const inspirationItems = [
+  {
+    id:'content-first',term:'内容先行',translation:'Content-first layout',category:'内容与层级',
+    summary:'先把接近真实长度的标题、数据和说明放进界面，再安排留白、卡片尺寸与信息顺序。',
+    scenarios:'数据概览、项目列表、商品详情、通知中心',
+    points:['用真实文案长度验证换行与截断。','让最重要的数据先被看到。','用状态和操作说明内容，而不是增加装饰。'],
+    prompt:'请先根据真实内容长度确定信息层级和组件尺寸。优先展示标题、关键数据与下一步操作，检查窄屏换行、长名称和空值状态；避免用占位文案决定布局。',
+    caption:'真实内容决定布局密度与阅读顺序。'
+  },
+  {
+    id:'token-loop',term:'令牌闭环',translation:'Design tokens in sync',category:'设计到代码',
+    summary:'把颜色、间距、字号、圆角等视觉规则收敛到可复用令牌，让预览和组件沿用同一套变量。',
+    scenarios:'多页面产品、主题切换、组件库、设计系统升级',
+    points:['为语义命名：表面、正文、强调色、边框。','通过变量统一浅色与深色主题。','先改令牌，再检查所有引用它的组件。'],
+    prompt:'请把当前界面使用的颜色、字体、间距和圆角整理为语义化设计令牌。组件引用同一组变量，提供浅色和深色值，并预览令牌变化对按钮、卡片与正文的影响。',
+    caption:'切换主题，观察同一组件沿用令牌变化。'
+  },
+  {
+    id:'responsive-variants',term:'响应式变体',translation:'Responsive variants',category:'响应式适配',
+    summary:'在同一内容和组件基础上检查桌面、平板与手机形态，优先调整布局关系和信息密度。',
+    scenarios:'仪表盘、导航、筛选栏、复杂表格、卡片列表',
+    points:['先确认窄屏最重要的任务。','需要时把横向导航改为滚动条或菜单。','检查触控尺寸、文本换行与横向溢出。'],
+    prompt:'请基于同一套组件生成桌面、平板和手机三种布局。保持核心内容与交互一致，按宽度调整排列、间距和导航方式；逐个检查文本换行、触控目标和横向溢出。',
+    caption:'在不同视口间切换，保持内容与操作连贯。'
+  },
+  {
+    id:'real-context',term:'真实上下文',translation:'Design with real context',category:'真实上下文',
+    summary:'用实际数据、内容和使用状态验证界面，而不是只看静态的空白模板。',
+    scenarios:'内容管理、分析看板、搜索结果、订单与任务流',
+    points:['同时考虑有数据、空数据与加载状态。','使用接近生产环境的名称、数量和图片比例。','让反馈文案解释当前状态和可执行动作。'],
+    prompt:'请使用贴近当前产品的真实数据和状态设计界面。补齐有内容、空状态和加载反馈，说明每种状态下用户能做什么，并检查长标题、异常数值与缺失图片时的布局。',
+    caption:'对照有内容与空状态，检查信息是否仍然清楚。'
+  },
+  {
+    id:'agent-variants',term:'重复工作交给 Agent',translation:'Delegate routine variants',category:'AI 协作',
+    summary:'让 Agent 先生成重复的尺寸、主题和状态变体；设计者负责判断取舍、品牌语气和最终层级。',
+    scenarios:'多尺寸页面、主题扩展、状态覆盖、批量组件整理',
+    points:['给出已有组件和令牌作为边界。','一次指定需要的变体与验收条件。','审阅差异，再决定采纳或继续调整。'],
+    prompt:'请使用现有组件和设计令牌生成桌面、移动端、浅色和深色变体。保留核心信息层级，列出每个变体的结构差异，并标出需要人工确认的视觉决策。',
+    caption:'先批量生成常见变体，再逐项审阅差异。'
+  },
+  {
+    id:'readable-layers',term:'可读的界面结构',translation:'Readable canvas layers',category:'设计到代码',
+    summary:'按语义命名并分组界面区域，让团队和 Agent 都能定位要修改的组件及其关联状态。',
+    scenarios:'大型页面、交接协作、复用组件、Agent 辅助修改',
+    points:['按页面区域、内容和操作分组。','使用具体名称代替“矩形 12”等默认图层名。','修改局部后复查相邻组件与状态。'],
+    prompt:'请把界面按语义区域命名和分组，例如顶部导航、主内容、统计卡片和操作栏。保持可复用组件边界清楚；修改目标区域时，检查相关状态和响应式布局。',
+    caption:'选择一个语义图层，观察对应区域被定位。'
+  }
+];
+
+function inspirationItem(item,selected) {
+  return '<button class="term-item inspiration-item' + (selected ? ' active' : '') + '" data-inspiration="' + safe(item.id) + '" aria-pressed="' + String(selected) + '">' +
+    '<span class="term-name">' + safe(item.term) + '</span><span class="term-translation">' + safe(item.category) + ' · ' + safe(item.translation) + '</span></button>';
+}
+
+function inspirationPreview(item) {
+  switch(item.id) {
+    case 'content-first': return '<div class="inspo-preview-card content-preview"><div class="inspo-card-top"><span class="inspo-avatar">N</span><span><b>Northstar Studio</b><small>工作区 · 今天更新</small></span><span class="inspo-live-dot">●</span></div><div class="content-stat"><small id="content-stat-label">本周完成的设计任务</small><strong id="content-stat-value">18 <i>项</i></strong><span id="content-stat-note">比上周多完成 4 项</span></div><div class="content-spark"><i style="height:28%"></i><i style="height:44%"></i><i style="height:37%"></i><i style="height:66%"></i><i style="height:56%"></i><i style="height:87%"></i><i style="height:72%"></i><i style="height:100%"></i></div><div class="inspo-card-bottom"><span>最近一次更新</span><b>首页改版 · 10:42</b></div></div><button class="secondary inspo-inline-action" data-content-toggle aria-pressed="false">切换占位文案</button>';
+    case 'token-loop': return '<div class="token-preview" id="token-preview" data-theme="light"><div class="inspo-card-top"><span class="token-mark">F</span><span><b>设计系统</b><small>同一组件 · 双主题令牌</small></span><span class="token-status">● 已同步</span></div><div class="token-content"><small>本月活跃项目</small><strong>1,284</strong><p>所有页面共用 surface、text 和 accent 令牌。</p></div><div class="token-swatches"><i></i><i></i><i></i><span>Surface　Text　Accent</span></div><button class="token-cta">打开项目 <span>↗</span></button></div><div class="inspo-control-row"><button class="filter-chip active" data-token-mode="light" aria-pressed="true">浅色主题</button><button class="filter-chip" data-token-mode="dark" aria-pressed="false">深色主题</button></div>';
+    case 'responsive-variants': return '<div class="responsive-frame" id="responsive-frame" data-size="desktop"><div class="responsive-app"><div class="responsive-nav"><b>Northstar</b><span>工作区</span><span>项目</span><span>团队</span><i>Lin</i></div><div class="responsive-body"><div><small>MONDAY, 14 DEC</small><h3>早上好，Lin</h3><p>这是你的团队本周概况。</p></div><button class="responsive-action">＋ 新建项目</button><div class="responsive-metrics"><div><small>活跃项目</small><b>12</b><span>↑ 2 本周新增</span></div><div><small>待处理任务</small><b>08</b><span>3 项今天到期</span></div><div><small>团队成员</small><b>06</b><span>最近活跃 4 人</span></div></div></div></div></div><div class="inspo-control-row"><button class="filter-chip active" data-inspo-size="desktop" aria-pressed="true">桌面</button><button class="filter-chip" data-inspo-size="tablet" aria-pressed="false">平板</button><button class="filter-chip" data-inspo-size="mobile" aria-pressed="false">手机</button></div>';
+    case 'real-context': return '<div class="state-preview" id="state-preview" data-state="ready"><div class="inspo-card-top"><span class="inspo-avatar">C</span><span><b>内容库</b><small>更新于 10 分钟前</small></span><span class="state-badge">已同步</span></div><div class="state-ready-content"><div class="state-row"><span class="state-thumb thumb-blue">A</span><span><b>春季品牌手册</b><small>版本 4 · 由 Lin 更新</small></span><strong>12 页</strong></div><div class="state-row"><span class="state-thumb thumb-green">P</span><span><b>产品发布计划</b><small>版本 2 · 由 Mei 更新</small></span><strong>8 页</strong></div></div><div class="state-empty-content"><span class="empty-art">⌕</span><b>还没有匹配内容</b><small>调整筛选条件，或新建一个内容集合。</small><button>新建内容集合</button></div><div class="state-preview-foot">实际数据、空状态与下一步操作</div></div><div class="inspo-control-row"><button class="filter-chip active" data-state-preview="ready" aria-pressed="true">有内容</button><button class="filter-chip" data-state-preview="empty" aria-pressed="false">空状态</button></div>';
+    case 'agent-variants': return '<div class="variant-preview"><div class="inspo-card-top"><span><b>界面变体任务</b><small>基于现有组件与令牌</small></span><span class="state-badge">待审阅</span></div><div class="variant-base"><span class="variant-icon">▦</span><span><b>团队数据面板</b><small>基础组件 · 浅色 · 桌面端</small></span><span>✓</span></div><div class="variant-results" data-variant-results hidden><div><b>手机端</b><small>侧栏折叠为底部导航</small></div><div><b>深色主题</b><small>使用现有暗色令牌</small></div><div><b>加载状态</b><small>添加统计卡骨架屏</small></div></div><button class="primary inspo-inline-action" data-variants-toggle aria-expanded="false">生成 3 个待审阅变体</button></div>';
+    default: return '<div class="layers-preview"><div class="layers-tree"><small>页面结构</small><button class="active" data-layer-focus="hero"><span>⌄</span>主内容区</button><button data-layer-focus="stats"><span>▦</span>统计卡片</button><button data-layer-focus="list"><span>☷</span>最近项目</button></div><div class="layers-canvas" id="layers-canvas" data-focus="hero"><div class="layer-section" data-layer-section="hero"><small>WORKSPACE / OVERVIEW</small><b>Northstar Studio</b><span>本周项目与团队活动</span></div><div class="layer-section layer-stats" data-layer-section="stats"><i>活跃项目　<b>12</b></i><i>待处理　<b>08</b></i></div><div class="layer-section layer-list" data-layer-section="list"><span>最近项目</span><b>品牌系统更新　 ↗</b><b>移动端原型　 ↗</b></div></div></div>';
+  }
+}
+
+function inspirationDetail(item) {
+  return '<div class="playground inspo-playground"><div class="inspo-stage" id="inspo-stage">' + inspirationPreview(item) + '</div><small>' + safe(item.caption) + '</small></div>' +
+    '<div class="lex inspo-lex"><h2>' + safe(item.term) + ' <small>' + safe(item.translation) + '</small></h2><p>' + safe(item.summary) + '</p>' +
+    '<div class="inspo-notes"><div><span>适用场景</span><p>' + safe(item.scenarios) + '</p></div><div><span>实践要点</span><ul>' + item.points.map(point => '<li>' + safe(point) + '</li>').join('') + '</ul></div></div>' +
+    '<hr><div class="prompt-box-head"><span>给 Agent 的实践提示词</span><button class="secondary" id="copy-inspiration">' + icon + ' 复制</button></div><p>' + safe(item.prompt) + '</p><button class="secondary" id="use-inspiration">在 Agent 中使用 ↗</button></div>';
+}
+
+export function inspiration() {
+  return '<div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="灵感分类">' +
+    inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
+    '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计灵感"></label></div>' +
+    '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div>';
+}
+
+export function bindInspiration() {
+  let category = '全部';
+  let query = '';
+  let selected = new URLSearchParams(location.hash.split('?')[1]).get('tip') || 'content-first';
+  function render() {
+    const matching = inspirationItems.filter(item => (category === '全部' || item.category === category) &&
+      (item.term + ' ' + item.translation + ' ' + item.category + ' ' + item.summary + ' ' + item.scenarios).toLowerCase().includes(query));
+    if (!matching.some(item => item.id === selected)) selected = matching[0]?.id || '';
+    document.querySelectorAll('[data-inspiration-category]').forEach(button => {
+      const active = button.dataset.inspirationCategory === category;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelector('#inspiration-count').textContent = String(matching.length).padStart(2,'0') + ' METHODS';
+    document.querySelector('#inspiration-list').innerHTML = matching.map(item => inspirationItem(item,item.id === selected)).join('') || '<p class="empty-index">没有匹配的设计方法。</p>';
+    const item = inspirationItems.find(entry => entry.id === selected);
+    if (!item) { document.querySelector('#inspiration-detail').innerHTML = '<div class="empty-results">选择一个设计方法查看示例。</div>'; return; }
+    document.querySelector('#inspiration-detail').innerHTML = inspirationDetail(item);
+    history.replaceState(null,'','#inspiration?tip='+selected);
+    document.querySelector('#copy-inspiration').onclick = async () => {
+      try { await navigator.clipboard.writeText(item.prompt); document.querySelector('#copy-inspiration').textContent = '已复制'; }
+      catch { document.querySelector('#copy-inspiration').textContent = '剪贴板不可用'; }
+    };
+    document.querySelector('#use-inspiration').onclick = () => { sessionStorage.setItem('form-agent-prefill',item.prompt); location.hash = 'agent'; };
+    const demo = document.querySelector('#inspo-stage');
+    demo.querySelector('[data-content-toggle]')?.addEventListener('click',event=>{
+      const showingPlaceholder=event.currentTarget.getAttribute('aria-pressed')!=='true';
+      event.currentTarget.setAttribute('aria-pressed',String(showingPlaceholder));
+      event.currentTarget.textContent=showingPlaceholder?'恢复真实文案':'切换占位文案';
+      demo.querySelector('#content-stat-label').textContent=showingPlaceholder?'本周指标':'本周完成的设计任务';
+      demo.querySelector('#content-stat-value').innerHTML=showingPlaceholder?'00 <i>—</i>':'18 <i>项</i>';
+      demo.querySelector('#content-stat-note').textContent=showingPlaceholder?'添加内容后显示趋势':'比上周多完成 4 项';
+    });
+    demo.querySelectorAll('[data-token-mode]').forEach(button=>button.onclick=()=>{
+      demo.querySelector('#token-preview').dataset.theme=button.dataset.tokenMode;
+      demo.querySelectorAll('[data-token-mode]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
+    });
+    demo.querySelectorAll('[data-inspo-size]').forEach(button=>button.onclick=()=>{
+      demo.querySelector('#responsive-frame').dataset.size=button.dataset.inspoSize;
+      demo.querySelectorAll('[data-inspo-size]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
+    });
+    demo.querySelectorAll('[data-state-preview]').forEach(button=>button.onclick=()=>{
+      demo.querySelector('#state-preview').dataset.state=button.dataset.statePreview;
+      demo.querySelectorAll('[data-state-preview]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
+    });
+    demo.querySelector('[data-variants-toggle]')?.addEventListener('click',event=>{
+      const show=event.currentTarget.getAttribute('aria-expanded')!=='true';
+      event.currentTarget.setAttribute('aria-expanded',String(show));
+      event.currentTarget.textContent=show?'收起待审阅变体':'生成 3 个待审阅变体';
+      demo.querySelector('[data-variant-results]').hidden=!show;
+    });
+    demo.querySelectorAll('[data-layer-focus]').forEach(button=>button.onclick=()=>{
+      demo.querySelector('#layers-canvas').dataset.focus=button.dataset.layerFocus;
+      demo.querySelectorAll('[data-layer-focus]').forEach(layer=>layer.classList.toggle('active',layer===button));
+    });
+    document.querySelectorAll('[data-inspiration]').forEach(button=>button.onclick=()=>{selected=button.dataset.inspiration;render();document.querySelector('.inspiration-item.active')?.focus({preventScroll:true});});
+  }
+  document.querySelectorAll('[data-inspiration-category]').forEach(button=>button.onclick=()=>{category=button.dataset.inspirationCategory;render();});
+  document.querySelector('#inspiration-query').oninput=event=>{query=event.target.value.trim().toLowerCase();render();};
+  render();
+}
