@@ -6,6 +6,7 @@ const icons = {
   components:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   agent:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
   upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   play:'<path d="m8 5 12 7-12 7z"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
 };
@@ -19,7 +20,7 @@ const pages = {
 const $ = selector => document.querySelector(selector);
 const icon = key => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key] ?? ''}</svg>`;
 const navLink = (id,active) => `<a href="#${id}" class="nav-item${active===id?' active':''}" ${active===id?'aria-current="page"':''}>${icon(id)}${pages[id][0]}</a>`;
-let theme = localStorage.getItem('form-theme') === 'light' ? 'light' : 'dark';
+let theme = localStorage.getItem('form-theme') === 'dark' ? 'dark' : 'light';
 let toastTimer;
 function toast(message) {
   const notice = $('#toast');
@@ -40,7 +41,7 @@ async function api(path,payload) {
 }
 function setTheme() {
   document.documentElement.dataset.theme = theme;
-  $('#theme').textContent = theme === 'light' ? '☾' : '☼';
+  $('#theme').textContent = theme === 'light' ? '◐' : '◑';
   localStorage.setItem('form-theme',theme);
 }
 $('#theme').onclick = () => {theme = theme === 'light' ? 'dark' : 'light';setTheme();};
@@ -56,19 +57,21 @@ const curveString = () => `cubic-bezier(${values.join(', ')})`;
 const mini = ([x1,y1,x2,y2]) => `<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 30 C ${2+x1*96} ${30-y1*24}, ${2+x2*96} ${30-y2*24}, 98 6"/></svg>`;
 
 function motion() {
-  return `<div class="lab">
-    <section class="panel panel-pad">
-      <div class="panel-head"><h2>${icon('motion')}缓动曲线</h2><small>CUBIC BÉZIER</small></div>
-      <div class="graph"><svg id="curve-graph" viewBox="0 0 440 246" aria-label="三次贝塞尔曲线。可拖动控制点，也可编辑下方数值"></svg></div>
-      <div class="form-row">${values.map((value,index)=>`<input type="number" step=".01" ${index%2?'':'min="0" max="1"'} value="${value}" aria-label="${['X1','Y1','X2','Y2'][index]}">`).join('')}<button class="secondary" id="copy-curve" aria-label="复制缓动曲线">${icon('copy')} 复制</button></div>
+  return `<div class="explorer motion-explorer">
+    <aside class="index-panel">
+      <div class="index-heading"><span>缓动曲线</span><small>04 PRESETS</small></div>
+      <div class="index-list">${curves.map((item,index)=>`<button class="index-item${index===0?' active':''}" data-preset="${index}" aria-pressed="${index===0}"><span class="index-item-icon">${mini(item.values)}</span><span><strong>${item.name}</strong><small>${item.use}</small></span></button>`).join('')}</div>
+      <div class="index-note"><span class="note-mark">i</span><span>拖动图表控制点，或直接编辑坐标。</span></div>
+    </aside>
+    <section class="detail-panel motion-detail">
+      <div class="specimen-head"><div><span class="specimen-kicker">MOTION / CUBIC BEZIER</span><h2 id="curve-name">标准缓动</h2><p id="curve-use">${curves[0].use}</p></div><span class="state-pill"><i></i> 实时预览</span></div>
+      <div class="motion-workspace">
+        <section class="panel subpanel"><div class="panel-head"><h3>曲线编辑器</h3><small>DRAG TO ADJUST</small></div><div class="graph"><svg id="curve-graph" viewBox="0 0 440 246" aria-label="三次贝塞尔曲线。可拖动控制点，也可编辑下方数值"></svg></div><div class="form-row">${values.map((value,index)=>`<label class="value-field"><span>${['X1','Y1','X2','Y2'][index]}</span><input type="number" step=".01" ${index%2?'':'min="0" max="1"'} value="${value}" aria-label="${['X1','Y1','X2','Y2'][index]}"></label>`).join('')}</div></section>
+        <section class="panel subpanel"><div class="panel-head"><h3>预览舞台</h3><select id="animation-type" aria-label="预览类型"><option value="slide">滑动过渡</option><option value="scale">缩放入场</option><option value="fade">淡入淡出</option></select></div><div class="stage" id="motion-stage"><div class="demo-object" aria-hidden="true">✦</div><span class="stage-caption" id="curve-caption"></span></div><div class="preview-actions"><button class="primary" id="play">${icon('play')} 播放动效</button><label for="duration">时长</label><input id="duration" type="number" min="50" max="5000" step="10" value="${duration}"><span class="mono">ms</span></div></section>
+      </div>
+      <div class="detail-foot"><span>适用于界面状态变化、内容入场与操作反馈。</span><button class="secondary" id="copy-curve">${icon('copy')} 复制 CSS 曲线</button></div>
     </section>
-    <section class="panel panel-pad">
-      <div class="panel-head"><h2>${icon('play')}实时预览</h2><select id="animation-type" aria-label="预览类型"><option value="slide">滑动过渡</option><option value="scale">缩放入场</option><option value="fade">淡入淡出</option></select></div>
-      <div class="stage" id="motion-stage"><div class="demo-object" aria-hidden="true">✦</div><span class="stage-caption" id="curve-caption"></span></div>
-      <div class="preview-actions"><button class="primary" id="play">${icon('play')} 播放动效</button><label for="duration">时长</label><input id="duration" type="number" min="50" max="5000" step="10" value="${duration}"><span class="mono">ms</span></div>
-    </section>
-  </div><div class="section-head"><h2>曲线预设</h2><small>按使用场景选择</small></div>
-  <div class="cards">${curves.map((item,index)=>`<button class="panel preset" data-preset="${index}">${mini(item.values)}<strong>${item.name}</strong><span>${item.use}</span></button>`).join('')}</div>`;
+  </div>`;
 }
 function bindMotion() {
   const graph = $('#curve-graph');
@@ -90,8 +93,12 @@ function bindMotion() {
     document.querySelectorAll('[data-preset]').forEach(button => {
       const selected = curves[button.dataset.preset].values.every((value,index)=>value === values[index]);
       button.classList.toggle('selected',selected);
+      button.classList.toggle('active',selected);
       button.setAttribute('aria-pressed',selected);
     });
+    const index=curves.findIndex(item=>item.values.every((value,i)=>value===values[i]));
+    $('#curve-name').textContent=index<0?'自定义曲线':curves[index].name;
+    $('#curve-use').textContent=index<0?'自定义缓动，可用于任意界面过渡。':curves[index].use;
   }
   function sync() {fields.forEach((field,index)=>field.value=values[index]);draw();}
   graph.onpointerdown = event => {
@@ -136,34 +143,38 @@ function bindMotion() {
 }
 
 function colors() {
-  return `<div class="palette-grid">${palettes.map(palette=>`<section class="panel panel-pad"><div class="panel-head"><h2>${palette.name}</h2><button type="button" class="secondary" data-tokens="${palette.id}">复制变量</button></div>
-  ${['light','dark'].map(mode=>`<label>${mode==='light'?'明色':'暗色'}</label><div class="swatches">${palette[mode].map(color=>`<button type="button" style="background:${color}" data-color="${color}" title="${color}" aria-label="复制 ${color}"></button>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+  return `<div class="explorer palette-explorer"><aside class="index-panel"><div class="index-heading"><span>主题目录</span><small>06 PALETTES</small></div><div class="index-list">${palettes.map((palette,index)=>`<button class="index-item palette-index${index===0?' active':''}" data-palette-pick="${palette.id}" aria-pressed="${index===0}"><span class="palette-chip-row">${palette.light.slice(1,5).map(color=>`<i style="--chip:${color}"></i>`).join('')}</span><span><strong>${palette.name}</strong><small>${palette.id.toUpperCase()}</small></span></button>`).join('')}</div></aside><section class="detail-panel" id="palette-detail"></section></div>`;
 }
 function bindColors() {
-  document.querySelectorAll('[data-color]').forEach(button=>button.onclick=()=>copy(button.dataset.color));
-  document.querySelectorAll('[data-tokens]').forEach(button=>button.onclick=()=>{
-    const name = button.dataset.tokens;
-    copy(`:root {\n${tokens(name,'light')}\n}\n[data-theme="dark"] {\n${tokens(name,'dark')}\n}`);
-  });
+  let selected=palettes[0].id;
+  let mode='light';
+  function renderPalette() {
+    const palette=palettes.find(item=>item.id===selected);
+    document.querySelectorAll('[data-palette-pick]').forEach(button=>{
+      const active=button.dataset.palettePick===selected;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',active);
+    });
+    const colors=palette[mode];
+    $('#palette-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">COLOR SYSTEM / ${palette.id.toUpperCase()}</span><h2>${palette.name}</h2><p>一套适配明暗界面的完整主题色板。</p></div><div class="mode-switch" role="group" aria-label="配色模式"><button data-mode="light" class="${mode==='light'?'active':''}" aria-pressed="${mode==='light'}">浅色</button><button data-mode="dark" class="${mode==='dark'?'active':''}" aria-pressed="${mode==='dark'}">深色</button></div></div><div class="color-showcase"><div class="color-ribbon">${colors.map((color,index)=>`<button data-color="${color}" aria-label="复制 ${color}" title="${color}"><i class="swatch-color" style="--swatch:${color}"></i><span>${['SURFACE','CARD','BORDER','PRIMARY','TEXT'][index]}</span><code>${color}</code></button>`).join('')}</div><div class="color-specimen" style="--demo-bg:${colors[0]};--demo-card:${colors[1]};--demo-line:${colors[2]};--demo-accent:${colors[3]};--demo-ink:${colors[4]}"><article class="sample-card"><div class="sample-card-top"><span class="sample-mark">F</span><span>周度概览</span><span class="sample-status">● 运行中</span></div><div class="sample-card-body"><span>本周访问</span><strong>12,480</strong><div class="sample-bar"><i></i></div><small>较上周 <b>+ 18.6%</b></small></div><button class="sample-button">查看报告 <span>↗</span></button></article><div class="sample-caption">主题预览 <span>卡片 · 状态 · 操作按钮</span></div></div></div><div class="detail-foot"><span>点击任意色块复制颜色值。</span><button class="secondary" id="copy-palette">${icon('copy')} 复制 CSS 变量</button></div>`;
+    $('#palette-detail').querySelectorAll('[data-color]').forEach(button=>button.onclick=()=>copy(button.dataset.color));
+    $('#palette-detail').querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{mode=button.dataset.mode;renderPalette();});
+    $('#copy-palette').onclick=()=>copy(`:root {\n${tokens(selected,'light')}\n}\n[data-theme="dark"] {\n${tokens(selected,'dark')}\n}`);
+  }
+  document.querySelectorAll('[data-palette-pick]').forEach(button=>button.onclick=()=>{selected=button.dataset.palettePick;renderPalette();});
+  renderPalette();
 }
 function catalog() {
-  return `<div class="controls" id="filters">${['全部','基础组件','业务实例'].map(name=>`<button type="button" class="secondary" data-filter="${name}">${name}</button>`).join('')}</div><div class="component-grid" id="catalog"></div>`;
+  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
-  function show(filter) {
-    document.querySelectorAll('[data-filter]').forEach(button=>{
-      const selected=button.dataset.filter===filter;
-      button.classList.toggle('primary',selected);
-      button.setAttribute('aria-pressed',selected);
-    });
-    $('#catalog').innerHTML = components.filter(item=>filter==='全部'||item.kind===filter).map(item=>`<article class="panel panel-pad"><div class="panel-head"><h2>${item.name}</h2><span class="tag">${item.kind}</span></div><p>${item.description}</p><div class="stage component-stage">${item.html}</div><button class="secondary" data-component="${item.id}">${icon('copy')} 复制 HTML + CSS</button></article>`).join('');
-    document.querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{
-      const item = components.find(entry=>entry.id===button.dataset.component);
-      const demo = compose(item.name);
-      if (demo.html) copy(demo.html);
-      else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}</style>\n${item.html}`);
-    });
-    $('#catalog').onsubmit = event => {
+  let filter='全部';
+  let selected='button';
+  let query='';
+  function renderDetail(item) {
+    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':'COMPONENT / BASE'}</span><h2>${item.name}</h2><p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>LIVE SPECIMEN</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
+    const demo=$('#component-specimen');
+    demo.onsubmit = event => {
       event.preventDefault();
       const form = event.target;
       if (form.hasAttribute('data-task')) {
@@ -179,10 +190,25 @@ function bindCatalog() {
         output.textContent = form.querySelector('[type=password]') ? '表单验证通过' : '设置已保存';
       }
     };
-    $('#catalog').onclick = event => {if(event.target.matches('[data-action]'))event.target.textContent='已确认';};
+    demo.onclick = event => {if(event.target.matches('[data-action]'))event.target.textContent='已确认';};
+    $('#copy-component').onclick=()=>{
+      const generated=compose(item.name);
+      if (generated.html) copy(generated.html);
+      else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}</style>\n${item.html}`);
+    };
   }
-  document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>show(button.dataset.filter));
-  show('全部');
+  function show() {
+    const matching=components.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description}`.toLowerCase().includes(query));
+    if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
+    $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
+    $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
+    const current=components.find(item=>item.id===selected);
+    if(current) renderDetail(current);
+    $('#component-list').querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
+  }
+  document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show();});
+  $('#component-query').oninput=event=>{query=event.target.value.trim().toLowerCase();show();};
+  show();
 }
 
 function agent() {
@@ -271,7 +297,7 @@ function render() {
   const requested=location.hash.slice(1);
   const page=Object.hasOwn(pages,requested)?requested:'motion';
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=Object.keys(pages).map(id=>navLink(id,page)).join('');
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['motion','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
