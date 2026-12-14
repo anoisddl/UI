@@ -1,6 +1,6 @@
 # FORM UI Studio
 
-中文 UI 设计与原型工作台。需要 Node.js 22 或更新版本，无需安装第三方依赖。
+中文 UI 设计与原型工作台。需要 Node.js 22 或更新版本，无需安装第三方依赖。\n\n公开站点：[FORM UI Studio](https://form-ui-studio.anois-zhao208786.chatgpt.site)
 
 ```sh
 npm start
