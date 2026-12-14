@@ -1,9 +1,12 @@
 import { components, componentCss, compose, curves, escapeHtml, palettes, tokens } from './library.js';
+import { bindStyleLibrary, bindVocabulary, styleLibrary, vocabulary } from './reference-pages.js';
 
 const icons = {
   motion:'<path d="M3 17c5 0 3-10 9-10s4 10 9 10"/>',
   colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
   components:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  styles:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
+  vocabulary:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>',
   agent:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
   upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/>',
   search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/>',
@@ -11,6 +14,8 @@ const icons = {
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
 };
 const pages = {
+  styles:['视觉风格库','VISUAL STYLE LIBRARY','浏览配色、排版与视觉语言组合，复制提示词并交给组件 Agent。'],
+  vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   motion:['动效实验室','MOTION LAB','配置缓动曲线，实时检验界面过渡的节奏。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
@@ -232,6 +237,8 @@ function bindAgent() {
   const button=$('#generate');
   const status=$('#agent-status');
   const copyDemo=$('#copy-demo');
+  const prefill=sessionStorage.getItem('form-agent-prefill');
+  if(prefill){$('#requirements').value=prefill;sessionStorage.removeItem('form-agent-prefill');}
   form.onsubmit = async event => {
     event.preventDefault();
     button.disabled=true;
@@ -292,12 +299,12 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={motion:[motion,bindMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],motion:[motion,bindMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1);
   const page=Object.hasOwn(pages,requested)?requested:'motion';
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['motion','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','motion','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
