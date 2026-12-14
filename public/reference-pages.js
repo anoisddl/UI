@@ -324,10 +324,10 @@ function termDetail(term){
  return `<div class="playground"><div class="mode-switch">${compare? `<button data-state="false">${a}</button><button data-state="true">${b}</button>`:'<button data-state="true">↻ 重置演示</button>'}</div><div class="live"></div><small>${term.id==='edge-fade'?'56px mask-image · 横向滚动查看效果':term.term+'　·　'+(compare?'切换查看效果':'操作上方示例')}</small></div>
  <div class="lex"><h2>${term.translation} <small>${safe(term.term)}</small></h2><p>${safe(term.summary)}</p><hr><div class="prompt-box-head"><span>给 AI 的提示词</span><button class="secondary" id="copy-term">${icon} 复制</button></div><p>${safe(term.prompt)}</p><button class="secondary" id="use-term">在 Agent 中使用 ↗</button></div>`
 }export function vocabulary() {
-  return '<div class="reference-toolbar vocab-toolbar"><div class="filter-track" id="term-categories" aria-label="词汇分类">' +
+  return '<div class="reference-toolbar vocab-toolbar"><div class="vocab-jump"><span class="jump-label">跳转到</span><div class="filter-track" id="term-categories" aria-label="词汇分类">' +
     termCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-term-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
-    '</div><label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="term-query" type="search" placeholder="搜索英文术语或中文释义" aria-label="搜索设计词汇"></label></div>' +
-    '<div class="vocab-explorer"><aside class="term-index"><div class="index-heading"><span>词汇索引</span><small id="term-count">105 TERMS</small></div><div class="term-list" id="term-list"></div></aside><section id="term-detail" class="detail-panel vocab-detail"></section></div>' +
+    '</div></div><label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="term-query" type="search" placeholder="过滤术语…" aria-label="搜索设计词汇"></label></div>' +
+    '<div class="vocab-explorer"><aside class="term-index"><div class="term-index-header"><div class="term-columns"><span>英文术语</span><span>中文释义</span></div><small id="term-count">105 TERMS</small></div><div class="term-list" id="term-list"></div></aside><section id="term-detail" class="detail-panel vocab-detail"></section></div>' +
     '<p class="source-credit vocab-credit">词汇名称参考 <a href="https://topinspo.design/vocabulary?term=edge-fade" target="_blank" rel="noopener">Topinspo Design Vocabulary</a>；中文说明和可复制提示词由 FORM UI Studio 整理。</p>';
 }
 
