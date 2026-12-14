@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "mcp": "node mcp.js"
+    "mcp": "node mcp.js",
+    "build:site": "node scripts/build-site.mjs"
   }
 }
