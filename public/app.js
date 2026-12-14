@@ -179,6 +179,20 @@ function bindCatalog() {
   function renderDetail(item) {
     $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':'COMPONENT / BASE'}</span><h2>${item.name}</h2><p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>LIVE SPECIMEN</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
+    if(item.id==='badge'||item.id==='dashboard'){
+      const toggle=document.createElement('button');
+      toggle.className='secondary';
+      const metric=demo.querySelector('.ui-metric');
+      const badge=demo.querySelector('.ui-badge');
+      let alternate=false;
+      function refresh(){
+        toggle.textContent=metric?(alternate?'查看本周':'查看上周'):(alternate?'恢复进行中':'标记完成');
+        badge.textContent=metric?(alternate?'↑ 6.2%':'↑ 12.8%'):(alternate?'✓ 已完成':'● 进行中');
+        if(metric){metric.textContent=alternate?'22,000':'24,816';demo.querySelector('progress').value=alternate?65:73}
+      }
+      toggle.onclick=()=>{alternate=!alternate;refresh()};
+      refresh();demo.querySelector('.component-demo').append(toggle)
+    }
     demo.onsubmit = event => {
       event.preventDefault();
       const form = event.target;
@@ -195,7 +209,7 @@ function bindCatalog() {
         output.textContent = form.querySelector('[type=password]') ? '表单验证通过' : '设置已保存';
       }
     };
-    demo.onclick = event => {if(event.target.matches('[data-action]'))event.target.textContent='已确认';};
+    demo.onclick = event => {if(event.target.matches('[data-action]'))event.target.textContent=event.target.textContent==='已确认'?'确认操作':'已确认';};
     $('#copy-component').onclick=()=>{
       const generated=compose(item.name);
       if (generated.html) copy(generated.html);
@@ -208,7 +222,7 @@ function bindCatalog() {
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
     $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
     const current=components.find(item=>item.id===selected);
-    if(current) renderDetail(current);
+    if(current) renderDetail(current);else $('#component-detail').textContent='没有匹配的组件';
     $('#component-list').querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
   }
   document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show();});
@@ -301,8 +315,9 @@ function bindUpload() {
 
 const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],motion:[motion,bindMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
-  const requested=location.hash.slice(1);
+  const requested=location.hash.slice(1).split('?')[0];
   const page=Object.hasOwn(pages,requested)?requested:'motion';
+  document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
   $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','motion','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
