@@ -16,8 +16,6 @@ npm start
 - **组件 Agent**根据中文或英文的场景关键词、主题色和明暗偏好，从库中选取并组合组件。网页和 MCP 调用共用组合逻辑。登录实例验证表单输入。
 - **设计稿转 Demo**接受最大 8 MB 的 SVG、PNG、JPEG、WebP、GIF 或 AVIF。页面将原始图像嵌入可独立打开的 HTML。上传稿件不会转换为可编辑或可交互的组件。
 
-视觉风格条目参考 [Stringers Styles](https://stringers.io/styles/) 的公开示例，设计术语名称参考 [Topinspo Design Vocabulary](https://topinspo.design/vocabulary?term=edge-fade)。中文释义、场景说明和提示词由本项目整理撰写，出处与许可证说明见 [ATTRIBUTION.md](./ATTRIBUTION.md)。
-
 ## MCP
 
 服务提供 Streamable HTTP 端点 `/mcp`。可在站内 Agent 页复制端点配置和针对当前需求的调用提示词。客户端需要能访问该端点。
