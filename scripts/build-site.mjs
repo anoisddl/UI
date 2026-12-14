@@ -6,10 +6,12 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const assetFiles={
   '/':['public/index.html','text/html'],
   '/style.css':['public/style.css','text/css'],
+  '/stringer.css':['public/stringer.css','text/css'],
   '/app.js':['public/app.js','text/javascript'],
   '/library.js':['public/library.js','text/javascript'],
   '/reference-content.js':['public/reference-content.js','text/javascript'],
-  '/reference-pages.js':['public/reference-pages.js','text/javascript']
+  '/reference-pages.js':['public/reference-pages.js','text/javascript'],
+  '/style-catalog.js':['public/style-catalog.js','text/javascript']
 };
 const assets={};
 for(const [url,[filename,mime]] of Object.entries(assetFiles)) assets[url]=[mime,await readFile(resolve(root,filename),'utf8')];

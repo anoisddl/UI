@@ -6,7 +6,7 @@ FORM UI Studio contains curated reference material for browsing and prototyping.
 
 - Source: https://stringers.io/styles/
 - Related open-source project: https://github.com/komako-workshop/stringers
-- The 24 displayed style names, categories, and color palettes are curated from public examples shown on Stringers. The Chinese descriptions, previews, and Agent prompts in this project were written for FORM UI Studio.
+- The style names, category labels, design descriptions, reference screen strips, and design specifications for the 301 displayed examples are sourced from the public Stringers Styles collection. The Chinese summaries, category grouping, and Agent prompts in this project were written for FORM UI Studio. Reference images and design specifications are linked from Stringers.
 - The related Stringers repository identifies its license as MIT. The MIT notice is reproduced below.
 
 MIT License

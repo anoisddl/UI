@@ -15,7 +15,7 @@ const icons = {
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
 };
 const pages = {
-  styles:['视觉风格库','VISUAL STYLE LIBRARY','浏览配色、排版与视觉语言组合，复制提示词并交给组件 Agent。'],
+  styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','从真实内容、设计令牌、响应式变体和人机协作中整理可落地的方法，每条都能预览并交给 Agent。'],
   motion:['动效实验室','MOTION LAB','配置缓动曲线，实时检验界面过渡的节奏。'],

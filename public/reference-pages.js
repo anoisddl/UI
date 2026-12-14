@@ -1,7 +1,8 @@
 import { visualStyles, designTerms } from './reference-content.js';
+import { stringersCategoryCounts, stringersStyles } from './style-catalog.js';
 import { escapeHtml } from './library.js';
 
-const categories = ['全部', ...new Set(visualStyles.map(item => item.category))];
+const categories = ['全部', ...Object.keys(stringersCategoryCounts)];
 const termCategories = ['全部','间距布局','文字排版','色彩状态','组件细节','层次滚动','动效','交互模式','AI 交互'];
 const termGroup = term=>termCategories[1+[10,22,30,42,51,64,89].filter(i=>term.index>i).length];
 const icon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/></svg>';
@@ -10,76 +11,101 @@ const swatches = colors => colors.map(color => '<i style="--chip:' + color + '" 
 const modeChip = mode => mode === '浅色' ? 'LIGHT' : 'DARK';
 
 function promptForStyle(item) {
-  return '请以「' + item.name + '」为视觉参考，为当前项目设计一个' + item.category + '风格的界面。' +
-    item.summary + '配色可参考：' + item.palette.join('、') +
-    '。结合项目现有组件与设计令牌实现，适配浅色和深色主题，并保证内容可读、交互完整。';
+  return `请为当前项目应用「${item.name}」视觉风格，并依据现有组件和设计令牌落地。\n\n风格说明：${item.summary}\n适用方向：${item.reskinFits || item.skeleton}\n视觉关键词：${item.mood}；材质 ${item.material}；字体 ${item.typeface}\n配色：${item.palette.join('、') || item.accent}\n\n请保持内容可读、交互完整，并适配${item.variants.includes('dark') ? '浅色与深色' : item.mode === 'dark' ? '深色' : '浅色'}主题。实现时参考该风格的公开屏幕示例和设计规范：${item.refUrl} ${item.specUrl}`;
 }
 
-function styleCard(item){
- const n=visualStyles.indexOf(item),dark=item.mode==='深色',p=item.palette
- const bg=dark?'#151518':'#fffdf8',ink=dark?'#fff':'#181824',accent=['#e59f32','#f44a2b'][n]||p[0]
- const name=['日照','节拍','鸟鸣','吉他','烘焙','影片','花园','播放','日记','作品','故事','海报','相册','跑步','演出','调音','灵感','色轮','手作','播客','训练','搜索','阅读','呼吸'][n]
- function screen(i){
- const headline=[['6h 37m','18:42','8h 52m','3:34 PM'],['Waltz','Playlist','108 bpm','Rehearse']][n]?.[i]||[name,'收藏','统计','计划'][i]
- const motifs=[
-   '<circle cx="60" cy="38" r="34" fill="'+accent+'" opacity=".22"/><path d="M9 67Q20 25 60 40T111 16Q76 77 9 67" fill="'+p[1]+'"/><ellipse cx="54" cy="34" rx="23" ry="15" fill="'+p[0]+'"/><circle cx="68" cy="23" r="11" fill="'+p[3]+'"/><circle cx="72" cy="21" r="2"/><path d="M78 21l12 3-12 3" fill="#ffa926"/>',
-   '<circle cx="60" cy="39" r="32" fill="none" stroke="'+p[0]+'" stroke-width="6" stroke-dasharray="145 55"/><path d="M60 40L'+(34+i*18)+' 15" stroke="'+ink+'" stroke-width="2"/><circle cx="60" cy="40" r="4" fill="'+p[0]+'"/>',
-   '<rect x="10" y="3" width="100" height="70" rx="6" fill="'+p[2]+'"/><circle cx="78" cy="25" r="14" fill="'+p[1]+'"/><path d="M10 69L40 22 66 54 86 37 110 69" fill="'+p[0]+'"/>',
-   Array.from({length:5},(_,j)=>'<ellipse cx="60" cy="39" rx="52" ry="13" fill="none" stroke="'+p[j]+'" stroke-width="4" transform="rotate('+ (j*35+i*12)+' 60 39)"/>').join('')
- ]
- const art=n===0?`<path d="M5 68 Q48 -51 115 68" fill="none" stroke="#c4ab87" stroke-dasharray="2"/><circle cx="${[24,62,83,98][i]}" cy="${[35,9,19,41][i]}" r="6" fill="#ffbc43" stroke="white"/>`:n===1?`<rect width="120" height="77" fill="#d63819" rx="8"/><circle cx="85" cy="27" r="25" fill="#971904"/>`+[0,1,2,3,4].map(j=>`<path d="M0 ${25+j*9} q30 10 60 0 t60 0" stroke="#ffd6af" fill="none"/><circle cx="${(j*31+15+i*16)%115}" cy="${27+j*9}" r="3" fill="#ffe3ca"/>`).join(''):n%5!==1?motifs[((n-2)%4+i)%4]:Array.from({length:10},(_,j)=>`<rect x="${j*12}" y="${8+Math.sin(j+n+i)*8}" width="10" height="${40+18*Math.sin(j*2+i)}" rx="5" fill="${p[(j+i)%5]}"/>`).join('')
- return `<div class="phone" style="background:${n===0?'radial-gradient(circle at 76% 20%,#ffeab3,transparent 21%),linear-gradient(#dce5eb,#faf8f1 65%)':bg};color:${ink}"><small>9:41　 ▬　　 ▪▪</small><p>${item.name}</p><strong>${headline}</strong><svg viewBox="0 0 120 77">${art}</svg><section>${[name+'概览','我的收藏','本周趋势','提醒设置'][i]}　 ↗<hr>${['今日','最近','本月','明天'][i]}　 ·　 ${(12+n+i)%24}:20</section><footer style="color:${accent}">●　 ◇　 ◉　 ☰</footer></div>`
- }
- return `<article class="visual-card"><div class="device" style="background:linear-gradient(140deg,${n===1?'#682319':p[0]},${dark?'#151515':'#f6f4ee'})">${screen(0)}</div><div class="visual-card-body"><small>NO. ${String(n+1).padStart(2,'0')}　${item.mode} · ${item.category}</small><h3>${item.name}</h3><p>${item.summary}</p><div class="thumbs">${[0,1,2,3].map(i=>`<button aria-label="查看第 ${i+1} 屏" aria-pressed="${!i}">${screen(i)}</button>`).join('')}</div><div class="style-swatches">${swatches(p)}</div><div class="visual-card-actions"><button class="secondary" data-style-copy="${item.id}">复制提示词</button><button class="primary" data-style-use="${item.id}">在 Agent 中使用 ↗</button></div></div></article>`
-}export function styleLibrary() {
-  return '<div class="reference-toolbar"><div class="filter-track" id="style-categories" aria-label="风格分类">' +
-    categories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-style-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + ' <small>'+visualStyles.filter(x=>name==='全部'||x.category===name).length+'</small></button>').join('') +
-    '</div><div class="reference-controls"><div class="mode-switch" role="group" aria-label="主题模式"><button class="active" data-style-mode="全部" aria-pressed="true">全部</button><button data-style-mode="浅色" aria-pressed="false">浅色</button><button data-style-mode="深色" aria-pressed="false">深色</button></div>' +
-    '<label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="style-query" type="search" placeholder="搜索风格、场景或色值" aria-label="搜索风格或场景"></label></div></div>' +
-    '<div class="reference-summary"><span>精选视觉方向</span><span id="style-count">24 个条目</span></div><div class="style-grid" id="style-grid"></div>';
+function styleSwatches(colors) { return `<div class="stringer-swatches">${(colors.length ? colors : ['#f0f1f3']).map(color => `<button type="button" data-copy-color="${safe(color)}" style="--swatch:${safe(color)}" title="复制 ${safe(color)}" aria-label="复制颜色 ${safe(color)}"></button>`).join('')}</div>`; }
+function styleImage(item, className = '') { return `<img class="${className}" src="${safe(item.refUrl)}" alt="${safe(item.name)} 四屏移动界面示例" loading="lazy" decoding="async">`; }
+function styleMeta(item, index) { return `<div class="stringer-meta"><span>NO. ${String(index + 1).padStart(2, '0')}</span><span class="stringer-mode"><i></i>${item.mode === 'dark' ? '深色' : '浅色'}</span></div>`; }
+function styleCard(item, index, featured = false) {
+  const cats = item.categories.map(safe).join(' · ');
+  return `<article class="stringer-card${featured ? ' stringer-featured' : ''}" data-style-id="${safe(item.id)}">
+    <a class="stringer-art" href="#styles?style=${encodeURIComponent(item.id)}" data-style-detail="${safe(item.id)}" aria-label="查看 ${safe(item.name)} 详情">${styleImage(item)}</a>
+    <div class="stringer-info">${styleMeta(item, index)}
+      <div class="stringer-card-tools"><button class="icon-action" data-style-share="${safe(item.id)}" title="分享链接" aria-label="分享链接">↗</button><button class="icon-action" data-style-favorite="${safe(item.id)}" title="收藏" aria-label="收藏">☆</button></div>
+      <h2>${safe(item.name)}</h2><p class="stringer-description">${safe(item.summary)}</p><p class="stringer-categories">${cats}</p>
+      <div class="stringer-card-bottom">${styleSwatches(item.palette)}<div class="stringer-actions"><button class="primary" data-style-copy="${safe(item.id)}">${icon} 复制给 AI</button><button class="secondary" data-style-detail="${safe(item.id)}">查看详情 <span aria-hidden="true">→</span></button><button class="stringer-compare" data-style-compare="${safe(item.id)}" aria-pressed="false">对比</button></div></div>
+    </div>
+  </article>`;
+}
+
+export function styleLibrary() {
+  const featured = stringersStyles.slice(0, 2);
+  return `<section class="stringer-library">
+    <header class="stringer-heading"><div><h1>UI 风格</h1><p>301 套高颜值 App 界面 · 挑一套交给 AI 照着做</p></div><a class="stringer-agent-link" href="#agent">▧　把 UI 风格接进你的 AI　<span>给 Agent 安装 ↗</span></a></header>
+    <div class="stringer-toolbar"><div class="stringer-category-list" id="style-categories" aria-label="风格分类">${categories.map((name, index) => `<button class="stringer-category${index === 0 ? ' active' : ''}" data-style-category="${safe(name)}" aria-pressed="${index === 0}">${safe(name)} <small>${name === '全部' ? stringersStyles.length : stringersCategoryCounts[name]}</small></button>`).join('')}</div>
+      <div class="stringer-filters"><div class="stringer-mode-switch" role="group" aria-label="配色模式">${['全部', '浅色', '深色'].map((label, index) => `<button class="${index === 0 ? 'active' : ''}" data-style-mode="${label}" aria-pressed="${index === 0}">${label === '全部' ? '◉ ' : label === '浅色' ? '○ ' : '● '}${label}</button>`).join('')}</div>
+      <label class="stringer-search"><span aria-hidden="true">⌕</span><input id="style-query" type="search" placeholder="搜索风格或色值…" aria-label="搜索风格或色值"><kbd>/</kbd></label></div>
+    </div>
+    <div class="stringer-featured" id="style-featured">${featured.map((item, index) => styleCard(item, index, true)).join('')}</div>
+    <div class="stringer-section-title"><h2>全部风格 <small id="style-count">301 套</small></h2><span id="style-range">03 – 301</span><i></i><p>主屏 + 第二屏并排，一眼看整套是否一致</p></div>
+    <div class="stringer-grid" id="style-grid"></div>
+    <div class="stringer-compare-dock" id="style-compare-dock" hidden><span><b id="compare-count">0</b> 个风格已选</span><div id="compare-names"></div><button class="secondary" id="compare-copy">复制对比提示词</button><button class="quiet" id="compare-clear" aria-label="清空对比">清空</button></div>
+    <dialog class="stringer-detail-dialog" id="style-detail-modal"><button class="detail-close" data-detail-close aria-label="关闭">×</button><div id="style-detail-content"></div></dialog>
+  </section>`;
 }
 
 export function bindStyleLibrary() {
-  let category = '全部';
-  let mode = '全部';
-  let query = '';
+  let category = '全部', mode = '全部', query = '';
+  const favorites = new Set(JSON.parse(localStorage.getItem('stringer-style-favorites') || '[]'));
+  const compared = new Set();
+  const grid = document.querySelector('#style-grid');
+  const modal = document.querySelector('#style-detail-modal');
+  const itemById = id => stringersStyles.find(item => item.id === id);
+  const copyText = async text => { await navigator.clipboard.writeText(text); };
+  function showDetail(item) {
+    if (!item) return;
+    document.querySelector('#style-detail-content').innerHTML = `<div class="stringer-detail-image">${styleImage(item)}</div><div class="stringer-detail-info">${styleMeta(item, stringersStyles.indexOf(item))}<p class="stringer-categories">${item.categories.map(safe).join(' · ')}</p><h2>${safe(item.name)}</h2><p>${safe(item.summary)}</p><div class="stringer-detail-spec"><h3>适用场景</h3><p>${safe(item.reskinFits || item.skeleton)}</p><h3>视觉规范</h3><p>${safe(item.description)}</p><h3>配色</h3>${styleSwatches(item.palette)}</div><div class="stringer-actions"><button class="primary" data-style-copy="${safe(item.id)}">${icon} 复制给 AI</button><button class="secondary" data-style-use="${safe(item.id)}">在站内 Agent 中预览 ↗</button><a class="secondary" href="${safe(item.specUrl)}" target="_blank" rel="noopener">查看完整规范 ↗</a></div></div>`;
+    modal.showModal();
+  }
+  function updateFavorites() {
+    document.querySelectorAll('[data-style-favorite]').forEach(button => {
+      const active = favorites.has(button.dataset.styleFavorite);
+      button.classList.toggle('active', active); button.textContent = active ? '★' : '☆'; button.setAttribute('aria-pressed', String(active)); button.title = active ? '取消收藏' : '收藏';
+    });
+  }
+  function updateCompare() {
+    const dock = document.querySelector('#style-compare-dock');
+    dock.hidden = compared.size === 0;
+    document.querySelector('#compare-count').textContent = compared.size;
+    document.querySelector('#compare-names').textContent = [...compared].map(id => itemById(id)?.name).filter(Boolean).join(' · ');
+    document.querySelectorAll('[data-style-compare]').forEach(button => button.setAttribute('aria-pressed', String(compared.has(button.dataset.styleCompare))));
+  }
   function render() {
-    const matching = visualStyles.filter(item =>
-      (category === '全部' || item.category === category) &&
-      (mode === '全部' || item.mode === mode) &&
-      (item.name + ' ' + item.category + ' ' + item.palette.join(' ') + ' ' + item.summary).toLowerCase().includes(query)
-    );
-    document.querySelectorAll('[data-style-category]').forEach(button => {
-      const active = button.dataset.styleCategory === category;
-      button.classList.toggle('active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
-    document.querySelectorAll('[data-style-mode]').forEach(button => {
-      const active = button.dataset.styleMode === mode;
-      button.classList.toggle('active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
-    document.querySelector('#style-count').textContent = matching.length + ' 个条目';
-    document.querySelector('#style-grid').innerHTML = matching.map(styleCard).join('') || '<div class="empty-results">没有匹配的视觉风格，试试其他关键词。</div>';
-    document.querySelectorAll('.thumbs button').forEach(button=>button.onclick=()=>{
-      button.closest('article').querySelector('.device').innerHTML=button.innerHTML;
-      for(const sibling of button.parentElement.children)sibling.setAttribute('aria-pressed',sibling===button)
-    });
-    document.querySelectorAll('[data-style-copy]').forEach(button => button.onclick = async () => {
-      const item = visualStyles.find(style => style.id === button.dataset.styleCopy);
-      try { await navigator.clipboard.writeText(promptForStyle(item)); button.textContent = '已复制提示词'; }
-      catch { button.textContent = '剪贴板不可用'; }
-    });
-    document.querySelectorAll('[data-style-use]').forEach(button => button.onclick = () => {
-      const item = visualStyles.find(style => style.id === button.dataset.styleUse);
-      sessionStorage.setItem('form-agent-prefill',promptForStyle(item));
-      location.hash = 'agent';
-    });
+    const matching = stringersStyles.filter(item => (category === '全部' || item.categories.includes(category)) && (mode === '全部' || item.mode === (mode === '深色' ? 'dark' : 'light')) && (item.name + ' ' + item.categories.join(' ') + ' ' + item.palette.join(' ') + ' ' + item.summary + ' ' + item.description + ' ' + item.mood).toLowerCase().includes(query));
+    document.querySelectorAll('[data-style-category]').forEach(button => { const active = button.dataset.styleCategory === category; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+    document.querySelectorAll('[data-style-mode]').forEach(button => { const active = button.dataset.styleMode === mode; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+    const featuredIds = new Set(stringersStyles.slice(0, 2).map(item => item.id));
+    const showFeatured = query.length === 0 && category === '全部' && mode === '全部';
+    document.querySelector('#style-featured').hidden = !showFeatured;
+    document.querySelector('#style-count').textContent = `${matching.length} 套`;
+    document.querySelector('#style-range').textContent = matching.length > 2 ? `03 – ${String(matching.length).padStart(3, '0')}` : '';
+    grid.innerHTML = (showFeatured ? matching.filter(item => !featuredIds.has(item.id)) : matching).map(item => styleCard(item, stringersStyles.indexOf(item))).join('') || (matching.length ? '' : '<div class="empty-results">没有匹配的风格，试试其他关键词。</div>');
+    updateFavorites(); updateCompare();
   }
   document.querySelectorAll('[data-style-category]').forEach(button => button.onclick = () => { category = button.dataset.styleCategory; render(); });
   document.querySelectorAll('[data-style-mode]').forEach(button => button.onclick = () => { mode = button.dataset.styleMode; render(); });
   document.querySelector('#style-query').oninput = event => { query = event.target.value.trim().toLowerCase(); render(); };
+  document.querySelector('#style-query').onkeydown = event => { if (event.key === 'Escape') { event.target.value = ''; query = ''; render(); } };
+  document.addEventListener('keydown', event => { if (event.key === '/' && document.body.dataset.page === 'styles' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); document.querySelector('#style-query').focus(); } }, { once: true });
+  document.querySelector('.stringer-library').onclick = async event => {
+    const button = event.target.closest('button, a');
+    if (!button) return;
+    if (button.dataset.styleCopy) { const item = itemById(button.dataset.styleCopy); try { await copyText(promptForStyle(item)); button.textContent = '✓ 已复制'; } catch { button.textContent = '复制失败'; } }
+    if (button.dataset.styleUse) { const item = itemById(button.dataset.styleUse); sessionStorage.setItem('form-agent-prefill', promptForStyle(item)); location.hash = 'agent'; }
+    if (button.dataset.styleDetail) showDetail(itemById(button.dataset.styleDetail));
+    if (button.dataset.styleFavorite) { const id = button.dataset.styleFavorite; favorites.has(id) ? favorites.delete(id) : favorites.add(id); localStorage.setItem('stringer-style-favorites', JSON.stringify([...favorites])); updateFavorites(); }
+    if (button.dataset.styleCompare) { const id = button.dataset.styleCompare; if (compared.has(id)) compared.delete(id); else if (compared.size < 4) compared.add(id); button.setAttribute('aria-pressed', String(compared.has(id))); updateCompare(); }
+    if (button.dataset.styleShare) { const url = new URL(location.href); url.hash = `styles?style=${button.dataset.styleShare}`; try { await copyText(url.href); button.textContent = '✓'; } catch {} }
+    if (button.dataset.copyColor) { try { await copyText(button.dataset.copyColor); button.title = '已复制'; } catch {} }
+    if (button.id === 'compare-clear') { compared.clear(); render(); }
+    if (button.id === 'compare-copy') { const items = [...compared].map(itemById); try { await copyText('请对比以下 UI 风格，并说明它们在布局、材质、色彩、字体与适用场景上的差异：\n' + items.map(item => `${item.name}：${item.summary} 参考：${item.specUrl}`).join('\n')); button.textContent = '已复制'; } catch {} }
+    if (button.hasAttribute('data-detail-close')) modal.close();
+  };
+  modal.onclick = event => { if (event.target === modal) modal.close(); };
   render();
+  const sharedStyle = new URLSearchParams(location.hash.split('?')[1] || '').get('style');
+  if (sharedStyle) showDetail(itemById(sharedStyle));
 }
 
 function termItem(term,selected) {
