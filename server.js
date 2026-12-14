@@ -1,0 +1,102 @@
+import { createServer } from 'node:http';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { compose, renderUpload } from './public/library.js';
+import { handleRpc } from './mcp.js';
+
+const maxUpload = 8 * 1024 * 1024;
+const demos = new URL('./data/', import.meta.url);
+const publicFiles = new Map([
+  ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
+  ['/app.js',['app.js','text/javascript']], ['/library.js',['library.js','text/javascript']]
+]);
+
+function json(response, status, value) {
+  response.writeHead(status, {'Content-Type':'application/json; charset=utf-8'});
+  response.end(JSON.stringify(value));
+}
+
+async function body(request, limit) {
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of request) {
+    length += chunk.length;
+    if (length <= limit) chunks.push(chunk);
+  }
+  if (length > limit) throw Object.assign(new Error('上传内容超过大小限制'),{status:413});
+  try { return JSON.parse(Buffer.concat(chunks)); }
+  catch { throw Object.assign(new Error('请求格式无效'),{status:400}); }
+}
+
+function uploadHtml(input) {
+  const match = /^data:(image\/(?:svg\+xml|png|jpeg|webp|gif|avif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(input?.data ?? '');
+  if (!match) return null;
+  const [,mime,encoded] = match;
+  const bytes = Buffer.from(encoded,'base64');
+  if (!bytes.length || bytes.length > maxUpload) return null;
+  const headers = {
+    'image/svg+xml': /^\uFEFF?\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<svg[\s>]/i,
+    'image/png': /^\x89PNG\r\n\x1a\n/,
+    'image/jpeg': /^\xff\xd8\xff/,
+    'image/webp': /^RIFF[\s\S]{4}WEBP/,
+    'image/gif': /^GIF8[79]a/,
+    'image/avif': /^[\s\S]{4}ftyp(?:avif|avis)/
+  };
+  if (!headers[mime].test(bytes.toString(mime === 'image/svg+xml' ? 'utf8' : 'latin1'))) return null;
+  return renderUpload(String(input.title || '设计稿预览').slice(0,100),mime,encoded);
+}
+
+export async function route(request,response) {
+  try {
+    const path = new URL(request.url,'http://localhost').pathname;
+    if (request.method === 'POST' && path === '/mcp') {
+      const reply = handleRpc(await body(request,128 * 1024));
+      if (reply) return json(response,200,reply);
+      response.writeHead(202).end();
+      return;
+    }
+    if (request.method === 'GET' && path === '/mcp') {
+      response.writeHead(405,{Allow:'POST'}).end();
+      return;
+    }
+    if (request.method === 'POST' && path === '/api/compose') {
+      const {requirements} = await body(request,16 * 1024) ?? {};
+      if (typeof requirements !== 'string' || !requirements.trim()) return json(response,400,{error:'请输入需求'});
+      const result = compose(requirements);
+      return json(response,200,result);
+    }
+    if (request.method === 'POST' && path === '/api/demos') {
+      const input = await body(request,Math.ceil(maxUpload * 4 / 3) + 4096);
+      const html = uploadHtml(input);
+      if (!html) return json(response,400,{error:'文件格式无效。请选择 8 MB 以内的 SVG、PNG、JPEG、WebP、GIF 或 AVIF。'});
+      const id = randomBytes(8).toString('base64url');
+      await mkdir(demos,{recursive:true});
+      await writeFile(new URL(id + '.html', demos),html,{flag:'wx'});
+      return json(response,201,{path:'/d/' + id});
+    }
+    const demo = /^\/d\/([\w-]{11})$/.exec(path);
+    if (request.method === 'GET' && demo) {
+      const html = await readFile(new URL(demo[1] + '.html',demos));
+      response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox",'X-Content-Type-Options':'nosniff'});
+      return response.end(html);
+    }
+    if (request.method === 'GET' && publicFiles.has(path)) {
+      const [filename,mime] = publicFiles.get(path);
+      const contents = await readFile(new URL('./public/' + filename,import.meta.url));
+      response.writeHead(200,{'Content-Type':mime + '; charset=utf-8','X-Content-Type-Options':'nosniff'});
+      return response.end(contents);
+    }
+    json(response,404,{error:'页面不存在'});
+  } catch (error) {
+    if (error.code === 'ENOENT') return json(response,404,{error:'Demo 不存在'});
+    if (error.status) return json(response,error.status,{error:error.message});
+    console.error(error);
+    json(response,500,{error:'服务暂时不可用'});
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const server = createServer(route);
+  server.listen(Number(process.env.PORT || 3000),'0.0.0.0',() => console.log('FORM UI Studio listening on port',server.address().port));
+}

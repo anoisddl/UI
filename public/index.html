@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM / UI Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#motion"><span class="mark">◈</span><span>FORM<small> / UI STUDIO</small></span></a>
+  <div class="nav-label">工作区</div>
+  <nav id="nav"></nav>
+  <div class="side-bottom"><div class="connection"><i></i>MCP 接口可用</div><button class="theme" id="theme" aria-label="切换明暗主题">☼</button></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="crumb">工作区 <span> / </span> <strong id="crumb"></strong></div><button class="quiet" id="command"><span>⌕</span> 快速导航 <kbd>Ctrl K</kbd></button></header>
+<main id="main"></main>
+</div>
+</div>
+<dialog id="palette"><input id="navigation-search" placeholder="搜索页面…"><div id="navigation-results"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
