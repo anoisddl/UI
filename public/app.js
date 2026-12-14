@@ -1,5 +1,7 @@
-import { components, componentCss, compose, curves, escapeHtml, palettes, tokens } from './library.js';
+import { components, componentCss, compose, curves, escapeHtml, palettes, renderUpload, tokens } from './library.js';
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js';
+
+const staticSite = document.documentElement.dataset.hosting === 'static';
 
 const icons = {
   motion:'<path d="M3 17c5 0 3-10 9-10s4 10 9 10"/>',
@@ -22,11 +24,12 @@ const pages = {
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
   agent:['组件 Agent','COMPOSITION AGENT','描述你的页面需求，从组件库生成可交互的预览。'],
-  upload:['设计稿转 Demo','DESIGN TO DEMO','上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
+  upload:['设计稿转 Demo','DESIGN TO DEMO',staticSite ? '选择设计稿，在浏览器中生成可下载的单页 HTML。' : '上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
 };
 const $ = selector => document.querySelector(selector);
 const icon = key => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key] ?? ''}</svg>`;
 const navLink = (id,active) => `<a href="#${id}" class="nav-item${active===id?' active':''}" ${active===id?'aria-current="page"':''}>${icon(id)}${pages[id][0]}</a>`;
+if (staticSite) $('#connection').textContent = 'GitHub Pages';
 let theme = localStorage.getItem('form-theme') === 'dark' ? 'dark' : 'light';
 let toastTimer;
 function toast(message) {
@@ -235,18 +238,20 @@ function bindCatalog() {
 function agent() {
   return `<div class="split"><section class="panel panel-pad stack"><div class="panel-head"><h2>${icon('agent')}描述需求</h2></div><form id="agent-form" class="stack"><textarea id="requirements" required maxlength="3000" aria-label="页面需求" placeholder="例如：做一个紫色暗色登录页，搭配数据概览卡片。"></textarea>
   <div class="controls">${['深海蓝浅色数据概览','暗色登录表单','松林绿任务列表'].map(text=>`<button type="button" class="secondary" data-example="${text}">${text}</button>`).join('')}</div><button class="primary" id="generate">生成预览</button></form>
-  <div class="panel-head"><h2>MCP 接入</h2></div><pre id="mcp-config"></pre><div class="controls"><button class="secondary" id="copy-mcp">${icon('copy')} 复制配置</button><button class="secondary" id="copy-prompt">${icon('copy')} 复制调用提示词</button></div></section>
+  ${staticSite ? '<p>组件在浏览器中生成。MCP 接入需要运行项目的 Node.js 服务。</p>' : `<div class="panel-head"><h2>MCP 接入</h2></div><pre id="mcp-config"></pre><div class="controls"><button class="secondary" id="copy-mcp">${icon('copy')} 复制配置</button><button class="secondary" id="copy-prompt">${icon('copy')} 复制调用提示词</button></div>`}</section>
   <section class="panel panel-pad stack"><div class="panel-head"><h2>组合预览</h2><button class="secondary" id="copy-demo" disabled>复制 HTML</button></div><p id="agent-status" role="status">生成后可在这里操作表单和组件。</p><iframe class="preview-frame" title="组件组合预览" sandbox="allow-scripts"></iframe></section></div>`;
 }
 function bindAgent() {
-  const config = JSON.stringify({mcpServers:{form:{url:location.origin+'/mcp'}}},null,2);
-  $('#mcp-config').textContent = config;
-  $('#copy-mcp').onclick=()=>copy(config);
-  $('#copy-prompt').onclick=()=>{
-    const requirements=$('#requirements').value.trim();
-    if (!requirements) {toast('请先输入页面需求');$('#requirements').focus();return;}
-    copy(`请调用 FORM MCP 的 compose_ui 工具，requirements 参数为 ${JSON.stringify(requirements)}。将返回的 HTML 和 CSS 组件整合到当前项目中，保留项目现有的框架和设计变量。`);
-  };
+  if (!staticSite) {
+    const config = JSON.stringify({mcpServers:{form:{url:location.origin+'/mcp'}}},null,2);
+    $('#mcp-config').textContent = config;
+    $('#copy-mcp').onclick=()=>copy(config);
+    $('#copy-prompt').onclick=()=>{
+      const requirements=$('#requirements').value.trim();
+      if (!requirements) {toast('请先输入页面需求');$('#requirements').focus();return;}
+      copy(`请调用 FORM MCP 的 compose_ui 工具，requirements 参数为 ${JSON.stringify(requirements)}。将返回的 HTML 和 CSS 组件整合到当前项目中，保留项目现有的框架和设计变量。`);
+    };
+  }
   document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>{$('#requirements').value=button.dataset.example;});
   const form=$('#agent-form');
   const frame=$('.preview-frame');
@@ -262,7 +267,8 @@ function bindAgent() {
     frame.srcdoc='';
     status.textContent='正在组合组件…';
     try {
-      const result = await api('/api/compose',{requirements:$('#requirements').value});
+      const requirements = $('#requirements').value;
+      const result = staticSite ? compose(requirements) : await api('/api/compose',{requirements});
       if (!result.html) {status.textContent='没有找到匹配的组件。可以尝试描述登录、数据概览、待办任务或偏好设置。';return;}
       frame.srcdoc=result.html;
       status.textContent=result.title;
@@ -286,6 +292,12 @@ function bindUpload() {
   const actions=$('#upload-actions');
   const frame=$('.preview-frame');
   let pending=false;
+  let downloadUrl;
+  if (staticSite) {
+    window.addEventListener('hashchange', () => {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    }, { once: true });
+  }
   async function submit(file) {
     if (!file || pending) return;
     if (file.size > 8*1024*1024) {status.textContent='文件超过 8 MB';return;}
@@ -293,6 +305,9 @@ function bindUpload() {
     input.disabled=true;
     actions.replaceChildren();
     frame.removeAttribute('src');
+    frame.removeAttribute('srcdoc');
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl = undefined;
     status.textContent='正在生成 Demo…';
     try {
       const data = await new Promise((resolve,reject)=>{
@@ -301,6 +316,17 @@ function bindUpload() {
         reader.onerror=()=>reject(new Error('读取文件失败'));
         reader.readAsDataURL(file);
       });
+      if (staticSite) {
+        const image = /^data:(image\/(?:svg\+xml|png|jpeg|webp|gif|avif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);
+        if (!image) throw new Error('请选择支持的图像文件');
+        const html = renderUpload(file.name, image[1], image[2]);
+        if (!frame.isConnected) return;
+        frame.srcdoc = html;
+        downloadUrl = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+        actions.innerHTML = `<a class="secondary" href="${downloadUrl}" download="demo.html">下载 HTML</a>`;
+        status.textContent = '已生成 · ' + file.name;
+        return;
+      }
       const result=await api('/api/demos',{title:file.name,data});
       const url=new URL(result.path,location.origin);
       frame.src=result.path;
