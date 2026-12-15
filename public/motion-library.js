@@ -173,16 +173,16 @@ const categories = [
 
 const effects = ['press','slide','fade','pop','shake','stretch','flip','shimmer','pulse','draw'];
 const scenes = {
-  touch: (item, index) => `<button class="micro-action"><span>${index % 2 ? '↗' : '✦'}</span>${item.focus.split('，')[0]}</button><small>轻触以继续</small>`,
+  touch: (item, index) => `<div class="micro-action"><span>${index % 2 ? '↗' : '✦'}</span><b data-idle="${item.focus.split('，')[0]}">${item.focus.split('，')[0]}</b></div><small>点击预览以继续</small>`,
   navigation: (item, index) => `<div class="micro-tabs"><span class="active">${['今天','概览','项目','动态','设置'][index % 5]}</span><span>${['动态','统计','保存','收藏','更多'][index % 5]}</span><i></i></div><div class="micro-lines"><b></b><b></b></div>`,
   sheets: (item, index) => `<div class="micro-sheet"><i></i><b>${['快速操作','选择方式','更多选项','确认更改'][index % 4]}</b><span></span><span></span><span></span></div>`,
   lists: (item, index) => `<div class="micro-row"><i>${String(index + 1).padStart(2,'0')}</i><span><b>${item.title}</b><small>刚刚更新 · 2 分钟</small></span><em>›</em></div><div class="micro-row muted"><i>＋</i><span><b>下一项</b><small>轻扫查看操作</small></span></div>`,
   forms: (item, index) => `<div class="micro-field"><small>${['电子邮箱','显示名称','提醒方式','快速搜索'][index % 4]}</small><b>${['hello@example.com','设计灵感','每天 09:00','输入关键词'][index % 4]}</b><i>✓</i></div><div class="micro-toggle"><span>记住我的选择</span><i></i></div>`,
   gestures: (item, index) => `<div class="micro-slider"><small>${['拖动控制点','滑动切换','下拉查看','长按排序'][index % 4]}</small><div><i></i></div><span>拖动以互动</span></div>`,
-  loading: (item, index) => `<div class="micro-progress"><i></i><span><b></b><b></b><b></b></span><small>${['载入内容','正在同步','处理完成','连接恢复'][index % 4]}</small></div>`,
-  media: (item, index) => `<div class="micro-player"><button>▶</button><span><b>${['晨间漫步','稍后再听','Focus Mix','海边电台'][index % 4]}</b><i><em></em></i></span><small>02:18</small></div>`,
-  notices: (item, index) => `<div class="micro-notice"><i>✓</i><span><b>${['已保存','连接成功','已加入列表','操作完成'][index % 4]}</b><small>你的更改已同步</small></span><em>×</em></div>`,
-  transitions: (item, index) => `<div class="micro-page"><small>PROJECT / 0${index + 1}</small><b>${['灵感收集','今日计划','作品集','阅读列表'][index % 4]}</b><span></span><div><i></i><i></i><i></i></div></div>`
+  loading: (item, index) => `<div class="micro-progress"><i></i><span><b></b><b></b><b></b></span><small data-idle="${['载入内容','正在同步','处理完成','连接恢复'][index % 4]}">${['载入内容','正在同步','处理完成','连接恢复'][index % 4]}</small></div>`,
+  media: (item, index) => `<div class="micro-player"><i class="micro-play">▶</i><span><b>${['晨间漫步','稍后再听','Focus Mix','海边电台'][index % 4]}</b><i><em></em></i></span><small>02:18</small></div>`,
+  notices: (item, index) => `<div class="micro-notice"><i>✓</i><span><b data-idle="${['已保存','连接成功','已加入列表','操作完成'][index % 4]}">${['已保存','连接成功','已加入列表','操作完成'][index % 4]}</b><small>你的更改已同步</small></span><em>×</em></div>`,
+  transitions: (item, index) => `<div class="micro-page"><small>PROJECT / 0${index + 1}</small><b data-idle="${['灵感收集','今日计划','作品集','阅读列表'][index % 4]}">${['灵感收集','今日计划','作品集','阅读列表'][index % 4]}</b><span></span><div><i></i><i></i><i></i></div></div>`
 };
 
 export const motionItems = categories.flatMap((category, categoryIndex) => category.items.map(([title, focus], index) => ({
@@ -208,7 +208,7 @@ function card(item) {
   const accent = ['#5477e8','#b16e53','#57856e','#946ab7','#c18449'][item.number % 5];
   return `<article class="motion-card" data-motion-id="${item.id}" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
     <div class="motion-card-preview" data-scene="${item.categoryId}">
-      <div class="motion-preview-target" data-effect="${item.effect}" aria-hidden="true">${item.preview}</div>
+      <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="button" tabindex="0" aria-pressed="false" aria-label="试玩 ${escapeHtml(item.title)}">${item.preview}</div>
       <button type="button" class="motion-replay" data-motion-replay="${item.id}" aria-label="重播 ${escapeHtml(item.title)}">↻</button>
     </div>
     <div class="motion-card-info">
@@ -236,7 +236,7 @@ export function motionGallery() {
         <label class="motion-search"><span aria-hidden="true">⌕</span><input id="motion-query" type="search" placeholder="搜索动效或场景" aria-label="搜索动效或场景"><kbd>/</kbd></label>
       </div>
     </div>
-    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>点击 ↻ 重播，打开说明查看交互意图</span></div>
+    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>点击卡片预览交互，↻ 可重播动效</span></div>
     <div class="motion-grid" id="motion-grid"></div>
     <p class="motion-empty" id="motion-empty" hidden>没有匹配的动效，试试其他关键词或筛选条件。</p>
     <dialog class="motion-detail" id="motion-detail"><button type="button" class="motion-detail-close" aria-label="关闭">×</button><div id="motion-detail-content"></div></dialog>
@@ -271,14 +271,68 @@ export function bindMotionGallery(copy) {
     grid.hidden = visible.length === 0;
   }
 
-  function replay(button) {
-    const item = motionItems.find(entry => entry.id === button.dataset.motionReplay);
-    const target = button.closest('.motion-card')?.querySelector('.motion-preview-target');
-    if (!item || !target) return;
+  function playAnimation(target) {
     target.classList.remove('is-playing');
     void target.offsetWidth;
     target.classList.add('is-playing');
     target.addEventListener('animationend', () => target.classList.remove('is-playing'), {once:true});
+  }
+
+  function updateScene(target, item, active) {
+    target.classList.toggle('is-active', active);
+    target.setAttribute('aria-pressed', String(active));
+
+    if (item.categoryId === 'touch') {
+      const label = target.querySelector('.micro-action b');
+      if (label) label.textContent = active ? '已触发' : label.dataset.idle;
+    }
+
+    if (item.categoryId === 'navigation') {
+      const tabs = [...target.querySelectorAll('.micro-tabs span')];
+      tabs.forEach((tab, index) => tab.classList.toggle('active', index === Number(active)));
+      target.querySelector('.micro-tabs')?.style.setProperty('--selected-tab', active ? '100%' : '0%');
+    }
+
+    if (item.categoryId === 'media') {
+      const play = target.querySelector('.micro-play');
+      if (play) play.textContent = active ? 'Ⅱ' : '▶';
+    }
+
+    if (item.categoryId === 'notices') {
+      const message = target.querySelector('.micro-notice b');
+      if (message) message.textContent = active ? '已处理' : message.dataset.idle;
+    }
+
+    if (item.categoryId === 'transitions') {
+      const heading = target.querySelector('.micro-page > b');
+      if (heading) heading.textContent = active ? '详情预览' : heading.dataset.idle;
+    }
+
+    if (item.categoryId === 'loading') {
+      const message = target.querySelector('.micro-progress small');
+      if (message) message.textContent = active ? '正在处理…' : message.dataset.idle;
+    }
+
+    if (item.categoryId === 'gestures') {
+      target.style.setProperty('--gesture-progress', active ? '72%' : '56%');
+    }
+
+    playAnimation(target);
+  }
+
+  function replay(button) {
+    const target = button.closest('.motion-card')?.querySelector('.motion-preview-target');
+    if (target) playAnimation(target);
+  }
+
+  function updateGesture(target, event) {
+    const track = target.querySelector('.micro-slider > div');
+    if (!track) return;
+    const bounds = track.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    target.style.setProperty('--gesture-progress', `${(progress * 100).toFixed(1)}%`);
+    target.classList.add('is-active');
+    target.setAttribute('aria-pressed', 'true');
   }
 
   function showDetail(item) {
@@ -303,14 +357,43 @@ export function bindMotionGallery(copy) {
   platform.onchange = renderGrid;
   query.oninput = () => {search = query.value.trim().toLowerCase();renderGrid();};
   grid.onclick = event => {
+    const demo = event.target.closest('[data-motion-demo]');
     const replayButton = event.target.closest('[data-motion-replay]');
     const detailButton = event.target.closest('[data-motion-detail]');
+    if (demo) {
+      const item = motionItems.find(entry => entry.id === demo.dataset.motionDemo);
+      if (item) {
+        if (item.categoryId === 'gestures') playAnimation(demo);
+        else updateScene(demo, item, !demo.classList.contains('is-active'));
+      }
+      return;
+    }
     if (replayButton) replay(replayButton);
     if (detailButton) {
       const item = motionItems.find(entry => entry.id === detailButton.dataset.motionDetail);
       if (item) showDetail(item);
     }
   };
+  grid.onkeydown = event => {
+    const demo = event.target.closest('[data-motion-demo]');
+    if (!demo || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    const item = motionItems.find(entry => entry.id === demo.dataset.motionDemo);
+    if (item) updateScene(demo, item, !demo.classList.contains('is-active'));
+  };
+  let draggingDemo = null;
+  grid.onpointerdown = event => {
+    const demo = event.target.closest('[data-motion-demo][data-scene="gestures"]');
+    if (!demo) return;
+    draggingDemo = demo;
+    demo.setPointerCapture(event.pointerId);
+    updateGesture(demo, event);
+  };
+  grid.onpointermove = event => {
+    if (draggingDemo) updateGesture(draggingDemo, event);
+  };
+  grid.onpointerup = () => {draggingDemo = null;};
+  grid.onpointercancel = () => {draggingDemo = null;};
   dialog.querySelector('.motion-detail-close').onclick = () => dialog.close();
   dialog.onclick = event => {if (event.target === dialog) dialog.close();};
   detailContent.onclick = event => {
