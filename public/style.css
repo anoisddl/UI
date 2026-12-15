@@ -47,12 +47,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 button:disabled { opacity: .48; cursor: default; }
 
 .shell {
-  width: min(920px, calc(100% - 48px));
+  width: min(1200px, calc(100% - 48px));
   min-height: 100vh;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
 }
 .sidebar {
   position: sticky;
@@ -262,7 +262,7 @@ dialog input { width: 100%; margin-bottom: 10px; }
 #toast.visible { opacity: 1; }
 
 @media (max-width: 1180px) {
-  .shell { width: min(920px, calc(100% - 64px)); grid-template-columns: 156px minmax(0, 1fr); gap: 24px; }
+  .shell { width: min(1200px, calc(100% - 64px)); grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
   main { padding: 28px 0 46px; }
   .explorer, .component-explorer { grid-template-columns: 220px minmax(0, 1fr); }
   .detail-panel { padding: 19px; }
