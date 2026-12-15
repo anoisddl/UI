@@ -19,8 +19,7 @@ npm start
 - **Three.js 交互预览**可切换 3D 形体、调颜色和灯光，拖动旋转，并保存 PNG 或录制 WebM。Three.js 从 jsDelivr CDN 加载。
 - **Figma 动效代码**可调整动效时长、缓动与位移，预览后复制 CSS keyframes 或 React/Framer Motion 代码；参数需从 Figma 原型中手动填写。
 - **图像素材生成**通过 OpenAI Images API 生成插画、纹理或精灵图。需要单独提供 OpenAI API Key；密钥仅保留在当前页面内存中，并由站点后端转发，不写入站点存储。DeepSeek Chat API 不提供图像生成。
-- **视频导出**可预览界面动效并在浏览器本地录制 WebM，同时提供 Remotion 和 HyperFrames 的起步示例。
-- **组件 Agent**根据中文或英文的场景关键词、主题色和明暗偏好，从库中选取并组合组件。网页和 MCP 调用共用组合逻辑。登录实例验证表单输入。
+- **组件 Agent**根据中文或英文的场景关键词、主题色和明暗偏好生成可交互预览，可复制或下载 HTML，也可将当前预览录制为 WebM。视频在浏览器本地生成；网页和 MCP 调用共用组件组合逻辑。登录实例验证表单输入。
 - **设计稿转 Demo**接受最大 8 MB 的 SVG、PNG、JPEG、WebP、GIF 或 AVIF。页面将原始图像嵌入可独立打开的 HTML。上传稿件不会转换为可编辑或可交互的组件。
 
 ## MCP

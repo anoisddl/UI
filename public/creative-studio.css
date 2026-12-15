@@ -5,10 +5,10 @@
 .studio-actions > * { flex:1; }
 .studio-actions .studio-hint { flex:2; }
 .studio-color-field { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.studio-color-field input[type=color],#video-accent { width:58px; min-width:58px; height:34px; padding:3px; cursor:pointer; }
+.studio-color-field input[type=color] { width:58px; min-width:58px; height:34px; padding:3px; cursor:pointer; }
 .creative-studio { display:grid; grid-template-columns:minmax(250px,310px) minmax(0,1fr); gap:16px; align-items:stretch; }
 .studio-controls { min-width:0; }
-.studio-controls label,.figma-controls label,.asset-controls label,.video-controls label { display:grid; gap:7px; }
+.studio-controls label,.figma-controls label,.asset-controls label { display:grid; gap:7px; }
 .studio-controls output,.figma-controls output,.asset-controls output { color:var(--muted); font:10px "IBM Plex Mono",monospace; }
 .three-stage { position:relative; min-height:520px; overflow:hidden; background:#f3f5fa; }
 .three-host { position:absolute; inset:0; min-height:520px; overflow:hidden; touch-action:none; }
@@ -58,18 +58,18 @@
 .asset-empty > span { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:#5278df; font-size:22px; }
 .asset-empty b { color:var(--ink); font-size:13px; }
 .asset-empty small { max-width:250px; font-size:11px; line-height:1.7; }
-.video-export-page { display:grid; gap:16px; }
-.video-export-layout { display:grid; grid-template-columns:minmax(240px,310px) minmax(0,1fr); gap:16px; align-items:start; }
-.video-controls { min-width:0; }
-.video-canvas-wrap { width:100%; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--well); }
-.video-canvas-wrap canvas { display:block; width:100%; height:auto; }
-.video-preview-panel video { display:block; width:100%; max-height:440px; border-radius:10px; background:#10131a; }
-.video-preview-panel video[hidden] { display:none; }
-.video-code-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.video-code-grid .panel-head button { flex:none; padding:7px 10px; font-size:10px; }
+.agent-result { min-width:0; }
+.agent-code-actions,.agent-video-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.agent-code-actions button,.agent-video-actions > * { flex:none; }
+.agent-video-actions { padding-top:4px; border-top:1px solid var(--line); }
+.agent-video-actions label { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:11px; }
+.agent-video-actions select { width:auto; min-width:94px; }
+.agent-video-actions .primary { margin-left:auto; }
+.agent-video-result { display:block; width:100%; max-height:460px; border:1px solid var(--line); border-radius:10px; background:#111722; }
+.agent-video-result[hidden] { display:none; }
 @media(max-width:1050px) {
-  .creative-studio,.asset-workbench,.video-export-layout { grid-template-columns:1fr; }
-  .studio-controls,.figma-controls,.asset-controls,.video-controls { position:static; }
+  .creative-studio,.asset-workbench { grid-template-columns:1fr; }
+  .studio-controls,.figma-controls,.asset-controls { position:static; }
   .three-stage,.three-host { min-height:440px; }
 }
 @media(max-width:760px) {
@@ -78,7 +78,7 @@
   .figma-controls { position:static; }
   .three-stage,.three-host { min-height:360px; }
   .asset-preview { min-height:340px; }
-  .video-code-grid { grid-template-columns:1fr; }
+  .agent-result > .panel-head { align-items:flex-start; }
 }
 @media(max-width:520px) {
   .figma-preset { align-items:flex-start; flex-direction:column; }
@@ -86,6 +86,10 @@
   .figma-preview-card { padding:18px; }
   .figma-card-stat b { font-size:34px; }
   .figma-code-tabs > button[data-code-copy] { margin-left:0; }
+  .agent-code-actions { flex-wrap:wrap; }
+  .agent-video-actions { align-items:stretch; }
+  .agent-video-actions label { flex:1 1 100%; justify-content:space-between; }
+  .agent-video-actions .primary { margin-left:0; }
   .three-stage,.three-host { min-height:300px; }
   .three-stage-label { font-size:8px; }
   .studio-actions { align-items:stretch; }

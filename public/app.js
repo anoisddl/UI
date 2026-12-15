@@ -2,7 +2,7 @@ import { components, componentCss, compose, curves, escapeHtml, palettes, tokens
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
-import { assetGenerator, bindAssetGenerator, bindFigmaMotion, bindThreeStudio, bindVideoExport, figmaMotion, threeStudio, videoExport } from './creative-studio.js';
+import { assetGenerator, bindAssetGenerator, bindFigmaMotion, bindThreeStudio, figmaMotion, threeStudio } from './creative-studio.js';
 
 const icons = {
   motion:'<path d="M3 17c5 0 3-10 9-10s4 10 9 10"/>',
@@ -33,8 +33,7 @@ const pages = {
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
   assets:['图像素材生成','IMAGE ASSET STUDIO','生成适用于界面的插画、纹理和精灵图，并下载素材。'],
-  video:['视频导出','MOTION VIDEO EXPORT','把界面动效录制成视频，并查看 Remotion 与 HyperFrames 起步模板。'],
-  agent:['组件 Agent','COMPOSITION AGENT','描述你的页面需求，从组件库生成可交互的预览。'],
+  agent:['组件 Agent','COMPOSITION AGENT','描述页面需求，生成可交互预览，并导出代码或录制视频。'],
   upload:['设计稿转 Demo','DESIGN TO DEMO','上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
 };
 const $ = selector => document.querySelector(selector);
@@ -267,11 +266,115 @@ function bindCatalog() {
 }
 
 function agent() {
-  return `<div class="split"><section class="panel panel-pad stack"><div class="panel-head"><h2>${icon('agent')}描述需求</h2></div><form id="agent-form" class="stack"><textarea id="requirements" required maxlength="3000" aria-label="页面需求" placeholder="例如：做一个紫色暗色登录页，搭配数据概览卡片。"></textarea>
+  return `<div class="split agent-workspace"><section class="panel panel-pad stack"><div class="panel-head"><h2>${icon('agent')}描述需求</h2></div><form id="agent-form" class="stack"><textarea id="requirements" required maxlength="3000" aria-label="页面需求" placeholder="例如：做一个紫色暗色登录页，搭配数据概览卡片。"></textarea>
   <div class="controls">${['深海蓝浅色数据概览','暗色登录表单','松林绿任务列表'].map(text=>`<button type="button" class="secondary" data-example="${text}">${text}</button>`).join('')}</div><button class="primary" id="generate">生成预览</button></form>
   <div class="panel-head"><h2>MCP 接入</h2></div><pre id="mcp-config"></pre><div class="controls"><button class="secondary" id="copy-mcp">${icon('copy')} 复制配置</button><button class="secondary" id="copy-prompt">${icon('copy')} 复制调用提示词</button></div></section>
-  <section class="panel panel-pad stack"><div class="panel-head"><h2>组合预览</h2><button class="secondary" id="copy-demo" disabled>复制 HTML</button></div><p id="agent-status" role="status">生成后可在这里操作表单和组件。</p><iframe class="preview-frame" title="组件组合预览" sandbox="allow-scripts"></iframe></section></div>`;
+  <section class="panel panel-pad stack agent-result"><div class="panel-head"><h2>生成结果</h2><div class="agent-code-actions"><button class="secondary" id="copy-demo" disabled>${icon('copy')} 复制 HTML</button><button class="secondary" id="download-demo" disabled>导出代码</button></div></div><p id="agent-status" role="status">生成后可操作预览，并导出 HTML 或录制为 WebM 视频。</p><iframe class="preview-frame" title="组件组合预览" sandbox="allow-scripts"></iframe><div class="agent-video-actions"><label>视频时长<select id="agent-video-duration"><option value="4">4 秒</option><option value="6" selected>6 秒</option><option value="8">8 秒</option></select></label><button class="primary" id="agent-record" disabled>${icon('video')} 录制视频</button><a class="secondary" id="agent-video-download" hidden download="form-ui-agent-preview.webm">下载 WebM</a></div><video class="agent-video-result" id="agent-video-result" controls playsinline hidden></video><small class="studio-hint">录制当前预览画面，视频在浏览器本地生成。部分跨域图片可能无法录入视频。</small></section></div>`;
 }
+
+const agentRecorderScript = String.raw`(() => {
+  let busy = false;
+  function snapshot() {
+    const sourceRoot = document.documentElement;
+    const cloneRoot = sourceRoot.cloneNode(true);
+    const sources = [sourceRoot, ...sourceRoot.querySelectorAll('*')];
+    const clones = [cloneRoot, ...cloneRoot.querySelectorAll('*')];
+    sources.forEach((source, index) => {
+      const clone = clones[index];
+      const computed = getComputedStyle(source);
+      clone.setAttribute('style', Array.from(computed).filter(property => !property.startsWith('animation') && !property.startsWith('transition')).map(property => property + ':' + computed.getPropertyValue(property) + ';').join(''));
+      if (source instanceof HTMLInputElement) clone.setAttribute('value', source.value);
+      if (source instanceof HTMLTextAreaElement) clone.textContent = source.value;
+      if (source instanceof HTMLSelectElement) {
+        source.querySelectorAll('option').forEach((option, optionIndex) => {
+          if (option.selected) clones[index].querySelectorAll('option')[optionIndex]?.setAttribute('selected', 'selected');
+        });
+      }
+      if (source instanceof HTMLCanvasElement) {
+        try {
+          const image = document.createElement('img');
+          image.src = source.toDataURL();
+          image.width = source.width;
+          image.height = source.height;
+          clone.replaceWith(image);
+        } catch {}
+      }
+    });
+    cloneRoot.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    return cloneRoot.outerHTML;
+  }
+  async function drawFrame(canvas) {
+    const width = Math.max(1, Math.min(1920, window.innerWidth || document.documentElement.clientWidth));
+    const height = Math.max(1, Math.min(1080, window.innerHeight || document.documentElement.clientHeight));
+    canvas.width = width;
+    canvas.height = height;
+    const markup = snapshot();
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '"><foreignObject width="100%" height="100%">' + markup + '</foreignObject></svg>';
+    const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml;charset=utf-8'}));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const context = canvas.getContext('2d');
+      context.clearRect(0, 0, width, height);
+      context.drawImage(image, 0, 0, width, height);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  window.addEventListener('message', async event => {
+    if (event.data?.type !== 'form-ui-record' || busy) return;
+    busy = true;
+    let stream;
+    let recorder;
+    let raf = 0;
+    let failureMessage = '';
+    const chunks = [];
+    const fail = message => parent.postMessage({type: 'form-ui-record-error', message}, '*');
+    try {
+      const canvas = document.createElement('canvas');
+      await drawFrame(canvas);
+      stream = canvas.captureStream(30);
+      const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(type => MediaRecorder.isTypeSupported(type));
+      if (!mime) throw new Error('当前浏览器不支持 WebM 录制。');
+      recorder = new MediaRecorder(stream, {mimeType: mime});
+      recorder.ondataavailable = item => { if (item.data.size) chunks.push(item.data); };
+      recorder.onerror = () => { failureMessage = '录制失败，请检查预览内容或重试。'; };
+      recorder.onstop = () => {
+        cancelAnimationFrame(raf);
+        stream.getTracks().forEach(track => track.stop());
+        if (failureMessage) fail(failureMessage);
+        else parent.postMessage({type: 'form-ui-recorded', blob: new Blob(chunks, {type: mime})}, '*');
+        busy = false;
+      };
+      recorder.start(200);
+      const endAt = performance.now() + Math.max(2, Math.min(12, Number(event.data.duration) || 6)) * 1000;
+      const render = async () => {
+        if (!busy) return;
+        try {
+          await drawFrame(canvas);
+        } catch {
+          failureMessage = '预览含有无法录制的跨域素材，请移除该素材后重试。';
+          recorder.stop();
+          return;
+        }
+        if (performance.now() < endAt) raf = requestAnimationFrame(render);
+        else recorder.stop();
+      };
+      raf = requestAnimationFrame(render);
+    } catch (error) {
+      stream?.getTracks().forEach(track => track.stop());
+      fail(error.message || '视频录制失败。');
+      busy = false;
+    }
+  });
+})();`;
+
+function withAgentRecorder(htmlResult) {
+  const script = `<script>${agentRecorderScript}<\/script>`;
+  return /<\/body\s*>/i.test(htmlResult) ? htmlResult.replace(/<\/body\s*>/i, `${script}</body>`) : htmlResult + script;
+}
+
 function bindAgent() {
   const config = JSON.stringify({mcpServers:{form:{url:location.origin+'/mcp'}}},null,2);
   $('#mcp-config').textContent = config;
@@ -287,12 +390,27 @@ function bindAgent() {
   const button=$('#generate');
   const status=$('#agent-status');
   const copyDemo=$('#copy-demo');
+  const downloadDemo=$('#download-demo');
+  const recordButton=$('#agent-record');
+  const videoDownload=$('#agent-video-download');
+  const videoResult=$('#agent-video-result');
+  let generatedHtml='';
+  let videoUrl='';
+  frame.addEventListener('load',()=>{if(generatedHtml)recordButton.disabled=false;});
+  const releaseVideo=()=>{if(videoUrl){URL.revokeObjectURL(videoUrl);videoUrl='';}};
+  const downloadBlob=(blob,name)=>{const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;link.click();window.setTimeout(()=>URL.revokeObjectURL(url),60000);};
   const prefill=sessionStorage.getItem('form-agent-prefill');
   if(prefill){$('#requirements').value=prefill;sessionStorage.removeItem('form-agent-prefill');}
   form.onsubmit = async event => {
     event.preventDefault();
     button.disabled=true;
     copyDemo.disabled=true;
+    downloadDemo.disabled=true;
+    recordButton.disabled=true;
+    videoDownload.hidden=true;
+    videoResult.hidden=true;
+    releaseVideo();
+    generatedHtml='';
     frame.srcdoc='';
     status.textContent='正在组合组件…';
     try {
@@ -305,13 +423,45 @@ function bindAgent() {
         htmlResult=result.html;title=result.title;
       }
       if (!htmlResult) {status.textContent='没有找到匹配的组件。可以尝试描述登录、数据概览、待办任务或偏好设置。';return;}
-      frame.srcdoc=htmlResult;
+      generatedHtml=htmlResult;
+      frame.srcdoc=withAgentRecorder(htmlResult);
       status.textContent=title;
       copyDemo.disabled=false;
+      downloadDemo.disabled=false;
       copyDemo.onclick=()=>copy(htmlResult);
+      downloadDemo.onclick=()=>downloadBlob(new Blob([generatedHtml],{type:'text/html;charset=utf-8'}),'form-ui-agent-demo.html');
     } catch(error) {status.textContent=error.message;}
     finally {button.disabled=false;}
   };
+  recordButton.onclick=()=>{
+    if(!frame.contentWindow||!generatedHtml)return;
+    releaseVideo();
+    videoDownload.hidden=true;
+    videoResult.hidden=true;
+    recordButton.disabled=true;
+    recordButton.textContent='正在录制…';
+    status.textContent='正在录制当前预览，请稍候。';
+    frame.contentWindow.postMessage({type:'form-ui-record',duration:Number($('#agent-video-duration').value)},'*');
+  };
+  window.addEventListener('message',event=>{
+    if(event.source!==frame.contentWindow)return;
+    if(event.data?.type==='form-ui-record-error'){
+      recordButton.disabled=false;
+      recordButton.innerHTML=`${icon('video')} 重新录制`;
+      status.textContent=event.data.message;
+      return;
+    }
+    if(event.data?.type!=='form-ui-recorded'||!(event.data.blob instanceof Blob))return;
+    releaseVideo();
+    videoUrl=URL.createObjectURL(event.data.blob);
+    videoResult.src=videoUrl;
+    videoResult.hidden=false;
+    videoDownload.href=videoUrl;
+    videoDownload.hidden=false;
+    recordButton.disabled=false;
+    recordButton.innerHTML=`${icon('video')} 重新录制`;
+    status.textContent=`视频已生成 · ${(event.data.blob.size/1024/1024).toFixed(1)} MB`;
+  });
 }
 
 function upload() {
@@ -364,13 +514,13 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,bindAssetGenerator],video:[videoExport,bindVideoExport],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,bindAssetGenerator],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0];
   const page=Object.hasOwn(pages,requested)?requested:'motion';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion','motion-gallery','figma','three','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','video','agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion','motion-gallery','figma','three','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
