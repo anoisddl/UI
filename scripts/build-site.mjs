@@ -8,6 +8,8 @@ const assetFiles={
   '/style.css':['public/style.css','text/css'],
   '/stringer.css':['public/stringer.css','text/css'],
   '/model-api.js':['public/model-api.js','text/javascript'],
+  '/motion-library.js':['public/motion-library.js','text/javascript'],
+  '/motion-library.css':['public/motion-library.css','text/css'],
   '/app.js':['public/app.js','text/javascript'],
   '/library.js':['public/library.js','text/javascript'],
   '/reference-content.js':['public/reference-content.js','text/javascript'],

@@ -1,0 +1,324 @@
+const categories = [
+  {
+    id: 'touch',
+    name: '触控反馈',
+    description: '让每次点击都有明确、克制的触觉暗示。',
+    items: [
+      ['轻按回弹', '主按钮压下后带着柔和弹性回到原位'],
+      ['轻触压缩', '次级操作以细微缩放确认触控'],
+      ['长按蓄力', '按住卡片时逐步聚焦并抬升'],
+      ['双击确认', '连续触控后以短促脉冲确认状态'],
+      ['收藏弹起', '收藏图标放大后落入选中状态'],
+      ['按钮涟漪', '触点向外扩散一圈轻量反馈'],
+      ['高光扫过', '主要操作按钮掠过一道微光'],
+      ['边缘拉伸', '按压时按钮横向张开再收回'],
+      ['拖拽吸附', '拖动物件靠近目标后轻轻贴合'],
+      ['撤销回弹', '撤销操作时内容回到上一稳定位置']
+    ]
+  },
+  {
+    id: 'navigation',
+    name: '导航切换',
+    description: '保持页面方位感，让层级切换更连续。',
+    items: [
+      ['指示线滑行', '选中页签的指示线平滑追随当前项'],
+      ['图标状态切换', '导航图标从线框过渡到填充状态'],
+      ['底栏轻抬', '底部导航选中项轻抬并突出显示'],
+      ['标题收缩', '滚动内容时标题栏逐步收拢'],
+      ['页签交叉淡入', '相邻内容在短暂重叠后完成交替'],
+      ['返回手势跟随', '页面边缘拖动时上一页实时露出'],
+      ['侧栏推入', '侧边导航随内容平滑展开'],
+      ['分段控制滑块', '选中底色沿分段选项横向移动'],
+      ['路径渐显', '多级路径中的当前层级逐步显现'],
+      ['导航栏显隐', '向下浏览时导航收起，回滑时重新出现']
+    ]
+  },
+  {
+    id: 'sheets',
+    name: '弹层与菜单',
+    description: '用明确的方向和层级展示临时操作。',
+    items: [
+      ['底部抽屉上滑', '操作面板从屏幕底部进入并停靠'],
+      ['半屏面板扩展', '短面板平滑扩展到完整内容高度'],
+      ['操作菜单弹出', '菜单从触发按钮附近轻弹展开'],
+      ['气泡锚定', '说明气泡围绕目标控件定位出现'],
+      ['弹窗轻弹', '确认弹窗以柔和缩放建立视觉焦点'],
+      ['背景渐虚', '弹层出现时背景逐步降低对比度'],
+      ['键盘伴随上推', '输入面板随键盘出现调整可视区域'],
+      ['菜单逐项入场', '菜单项按顺序短距离滑入'],
+      ['遮罩渐隐', '关闭面板时背景遮罩平顺淡出'],
+      ['下拉关闭', '拖动抽屉向下后回到页面']
+    ]
+  },
+  {
+    id: 'lists',
+    name: '列表与卡片',
+    description: '帮助用户理解内容的增删、移动和展开。',
+    items: [
+      ['列表项左滑', '列表项侧滑后显露次级操作'],
+      ['卡片堆叠', '卡片按层次微移，提示可继续浏览'],
+      ['插入位移', '新列表项进入时周围内容让出空间'],
+      ['删除收拢', '移除一项后列表平稳填补空位'],
+      ['拖动排序', '拖拽中的内容抬高并跟随手指移动'],
+      ['吸顶过渡', '分组标题滚动到顶部时改变样式'],
+      ['分组折叠', '分组内容收起后标题保持定位'],
+      ['列表轻扫', '轻扫动作带动内容短距离位移'],
+      ['刷新回弹', '下拉刷新完成后内容回弹归位'],
+      ['卡片展开', '摘要卡片扩展为完整信息面板']
+    ]
+  },
+  {
+    id: 'forms',
+    name: '表单与输入',
+    description: '以轻量过渡说明焦点、选择和提交状态。',
+    items: [
+      ['输入框聚焦', '获得焦点时边框与提示同时变化'],
+      ['占位标签上浮', '输入开始后标签移至输入框上沿'],
+      ['密码显隐', '密码字符与可见文字平滑切换'],
+      ['勾选描边', '复选框勾选时描边收束成对勾'],
+      ['开关滑动', '开关圆钮滑动并切换底色'],
+      ['步进器计数', '数量变化时数字轻微滚动'],
+      ['选择项过渡', '选择结果在控件内平顺替换'],
+      ['表单校验摇摆', '错误字段短暂摆动并显示原因'],
+      ['输入成功勾', '通过校验后在字段末端画出确认符号'],
+      ['提交加载', '提交按钮暂时切换为进度状态']
+    ]
+  },
+  {
+    id: 'gestures',
+    name: '滑动与手势',
+    description: '让手指动作和屏幕响应保持一致。',
+    items: [
+      ['滑块跟手', '滑块位置随拖动连续响应'],
+      ['横向分页', '页面根据滑动方向切换到相邻内容'],
+      ['下拉刷新', '拉动距离控制刷新提示的展开程度'],
+      ['长按拖动', '长按内容后抬起并进入可排序状态'],
+      ['双指缩放', '图片缩放后缓动到可读倍率'],
+      ['卡片倾斜', '卡片根据手势方向出现轻微倾斜'],
+      ['边缘返回', '从边缘开始的拖动拉出上一页'],
+      ['圆环拖拽', '圆形控制点沿轨道跟随手指'],
+      ['轮播吸附', '松手后卡片吸附到最近的分页位置'],
+      ['摇一摇触发', '设备动作触发后显示短暂确认']
+    ]
+  },
+  {
+    id: 'loading',
+    name: '加载与状态',
+    description: '用清楚的状态变化反馈等待、完成和失败。',
+    items: [
+      ['骨架屏闪光', '占位内容以低对比度扫光提示加载'],
+      ['按钮进度', '操作按钮显示向前推进的进度线'],
+      ['环形加载', '圆环持续旋转提示进行中的任务'],
+      ['点阵呼吸', '状态点依次明暗变化'],
+      ['百分比计数', '进度数字平滑滚动到新数值'],
+      ['进度条缓动', '完成比例平滑推进并保留方向'],
+      ['成功勾绘制', '任务完成后逐步画出勾选标记'],
+      ['错误轻晃', '失败状态短促横移并提示下一步'],
+      ['空状态浮动', '空白插画以很小幅度上下浮动'],
+      ['网络恢复闪现', '连接恢复时状态提示短暂高亮']
+    ]
+  },
+  {
+    id: 'media',
+    name: '媒体与控制',
+    description: '为播放、音量和媒体导航提供即时回应。',
+    items: [
+      ['播放按钮变形', '播放图标在播放与暂停形态间切换'],
+      ['播放头推进', '时间轴指示点沿进度条移动'],
+      ['音量滑块', '拖动音量时数值与填充同步变化'],
+      ['封面缩放', '开始播放时封面轻轻放大'],
+      ['歌词跟随', '当前歌词进入焦点并淡出旧行'],
+      ['迷你播放器收起', '播放器缩为底部控制条'],
+      ['音频波形', '短波形随播放状态轻微变化'],
+      ['倍速提示', '切换倍速后在画面上短暂显示'],
+      ['静音切换', '音量图标随静音状态淡入淡出'],
+      ['媒体控件浮现', '轻点画面后控件渐显并自动收起']
+    ]
+  },
+  {
+    id: 'notices',
+    name: '通知与反馈',
+    description: '短暂提示不打断当前任务，也不丢失上下文。',
+    items: [
+      ['轻提示上浮', '轻提示从底部进入后停留片刻'],
+      ['通知横幅滑入', '顶部消息横幅从边缘滑入'],
+      ['成功消息收拢', '确认消息在操作完成后淡出'],
+      ['错误提示抖动', '错误提示轻晃后保持可读'],
+      ['徽标数字弹出', '未读数量变化时轻微弹起'],
+      ['新消息点亮', '新内容指示点短暂亮起'],
+      ['操作撤销条', '撤销入口滑入并保留操作上下文'],
+      ['提醒震动反馈', '提醒到达时以微小节奏变化强调'],
+      ['状态胶囊变色', '状态标签平滑转为新的语义颜色'],
+      ['轻提示退场', '提示淡出并从布局中收回']
+    ]
+  },
+  {
+    id: 'transitions',
+    name: '页面转场',
+    description: '连接页面状态，避免突兀切断阅读节奏。',
+    items: [
+      ['页面淡入上移', '新页面短距离上移并逐渐清晰'],
+      ['卡片共享过渡', '列表卡片扩展为详情视图'],
+      ['图片推近', '选中的缩略图放大进入媒体视图'],
+      ['列表到详情', '详情页从内容列表一侧滑入'],
+      ['全屏展开', '面板扩展到完整屏幕尺寸'],
+      ['交叉缩放', '前后页面交叉淡入并微微缩放'],
+      ['页面滑入', '新内容沿固定方向进入视野'],
+      ['背景色过渡', '页面切换时背景色平滑变化'],
+      ['分步引导切换', '引导页按步骤切换并更新进度'],
+      ['返回页面恢复', '返回时恢复列表的滚动位置和焦点']
+    ]
+  }
+];
+
+const effects = ['press','slide','fade','pop','shake','stretch','flip','shimmer','pulse','draw'];
+const scenes = {
+  touch: (item, index) => `<button class="micro-action"><span>${index % 2 ? '↗' : '✦'}</span>${item.focus.split('，')[0]}</button><small>轻触以继续</small>`,
+  navigation: (item, index) => `<div class="micro-tabs"><span class="active">${['今天','概览','项目','动态','设置'][index % 5]}</span><span>${['动态','统计','保存','收藏','更多'][index % 5]}</span><i></i></div><div class="micro-lines"><b></b><b></b></div>`,
+  sheets: (item, index) => `<div class="micro-sheet"><i></i><b>${['快速操作','选择方式','更多选项','确认更改'][index % 4]}</b><span></span><span></span><span></span></div>`,
+  lists: (item, index) => `<div class="micro-row"><i>${String(index + 1).padStart(2,'0')}</i><span><b>${item.title}</b><small>刚刚更新 · 2 分钟</small></span><em>›</em></div><div class="micro-row muted"><i>＋</i><span><b>下一项</b><small>轻扫查看操作</small></span></div>`,
+  forms: (item, index) => `<div class="micro-field"><small>${['电子邮箱','显示名称','提醒方式','快速搜索'][index % 4]}</small><b>${['hello@example.com','设计灵感','每天 09:00','输入关键词'][index % 4]}</b><i>✓</i></div><div class="micro-toggle"><span>记住我的选择</span><i></i></div>`,
+  gestures: (item, index) => `<div class="micro-slider"><small>${['拖动控制点','滑动切换','下拉查看','长按排序'][index % 4]}</small><div><i></i></div><span>拖动以互动</span></div>`,
+  loading: (item, index) => `<div class="micro-progress"><i></i><span><b></b><b></b><b></b></span><small>${['载入内容','正在同步','处理完成','连接恢复'][index % 4]}</small></div>`,
+  media: (item, index) => `<div class="micro-player"><button>▶</button><span><b>${['晨间漫步','稍后再听','Focus Mix','海边电台'][index % 4]}</b><i><em></em></i></span><small>02:18</small></div>`,
+  notices: (item, index) => `<div class="micro-notice"><i>✓</i><span><b>${['已保存','连接成功','已加入列表','操作完成'][index % 4]}</b><small>你的更改已同步</small></span><em>×</em></div>`,
+  transitions: (item, index) => `<div class="micro-page"><small>PROJECT / 0${index + 1}</small><b>${['灵感收集','今日计划','作品集','阅读列表'][index % 4]}</b><span></span><div><i></i><i></i><i></i></div></div>`
+};
+
+export const motionItems = categories.flatMap((category, categoryIndex) => category.items.map(([title, focus], index) => ({
+  id: category.id + '-' + (index + 1),
+  number: categoryIndex * 10 + index + 1,
+  category: category.name,
+  categoryId: category.id,
+  categoryIndex,
+  platform: (index + categoryIndex) % 2 === 0 ? 'iOS 原生' : '双端',
+  title,
+  focus,
+  description: `${category.name}场景中，${focus}。动效结束后回到稳定状态，避免视觉反馈妨碍后续操作。`,
+  duration: 160 + ((index * 31 + categoryIndex * 17) % 9) * 20,
+  effect: effects[(index + categoryIndex * 3) % effects.length],
+  scene: scenes[category.id]
+})).map(item => ({...item, preview: item.scene(item, Number(item.id.split('-')[1]) - 1)})));
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function card(item) {
+  const accent = ['#5477e8','#b16e53','#57856e','#946ab7','#c18449'][item.number % 5];
+  return `<article class="motion-card" data-motion-id="${item.id}" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
+    <div class="motion-card-preview" data-scene="${item.categoryId}">
+      <div class="motion-preview-target" data-effect="${item.effect}" aria-hidden="true">${item.preview}</div>
+      <button type="button" class="motion-replay" data-motion-replay="${item.id}" aria-label="重播 ${escapeHtml(item.title)}">↻</button>
+    </div>
+    <div class="motion-card-info">
+      <div class="motion-card-meta"><span>${String(item.number).padStart(2,'0')} / 100</span><span class="motion-platform">${item.platform}</span></div>
+      <h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.focus)}</p>
+      <div class="motion-card-actions"><span>${item.duration} ms · ${escapeHtml(item.category)}</span><button type="button" class="motion-detail-button" data-motion-detail="${item.id}">说明 <span>↗</span></button></div>
+    </div>
+  </article>`;
+}
+
+export function motionGallery() {
+  return `<section class="motion-gallery">
+    <header class="motion-gallery-heading">
+      <div><span class="motion-kicker">MOBILE INTERACTION / ORIGINAL STUDY</span><h2>交互动效</h2><p>从轻触反馈到页面转场，探索可用于移动产品的细节节奏。</p></div>
+      <div class="motion-stats"><span><b>100</b>条原创样例</span><span><b>10</b>类交互场景</span><span><b>60fps</b>目标帧率</span></div>
+    </header>
+    <p class="motion-disclosure">浏览器交互原型 · 帧率目标仅供设计参考，并非真机实录或设备实测</p>
+    <div class="motion-toolbar">
+      <div class="motion-categories" id="motion-categories" aria-label="按交互场景筛选">
+        <button type="button" class="motion-filter active" data-motion-category="all" aria-pressed="true">全部 <small>100</small></button>
+        ${categories.map(category => `<button type="button" class="motion-filter" data-motion-category="${category.id}" aria-pressed="false">${escapeHtml(category.name)}</button>`).join('')}
+      </div>
+      <div class="motion-controls">
+        <select id="motion-platform" aria-label="按平台筛选"><option value="all">全部平台</option><option>iOS 原生</option><option>双端</option></select>
+        <label class="motion-search"><span aria-hidden="true">⌕</span><input id="motion-query" type="search" placeholder="搜索动效或场景" aria-label="搜索动效或场景"><kbd>/</kbd></label>
+      </div>
+    </div>
+    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>点击 ↻ 重播，打开说明查看交互意图</span></div>
+    <div class="motion-grid" id="motion-grid"></div>
+    <p class="motion-empty" id="motion-empty" hidden>没有匹配的动效，试试其他关键词或筛选条件。</p>
+    <dialog class="motion-detail" id="motion-detail"><button type="button" class="motion-detail-close" aria-label="关闭">×</button><div id="motion-detail-content"></div></dialog>
+  </section>`;
+}
+
+export function bindMotionGallery(copy) {
+  const grid = document.querySelector('#motion-grid');
+  const categoryButtons = [...document.querySelectorAll('[data-motion-category]')];
+  const platform = document.querySelector('#motion-platform');
+  const query = document.querySelector('#motion-query');
+  const count = document.querySelector('#motion-result-count');
+  const empty = document.querySelector('#motion-empty');
+  const dialog = document.querySelector('#motion-detail');
+  const detailContent = document.querySelector('#motion-detail-content');
+  let selectedCategory = 'all';
+  let search = '';
+
+  function visibleItems() {
+    return motionItems.filter(item =>
+      (selectedCategory === 'all' || item.categoryId === selectedCategory) &&
+      (platform.value === 'all' || item.platform === platform.value) &&
+      (!search || `${item.title} ${item.category} ${item.focus} ${item.platform}`.toLowerCase().includes(search))
+    );
+  }
+
+  function renderGrid() {
+    const visible = visibleItems();
+    grid.innerHTML = visible.map(card).join('');
+    count.textContent = visible.length + ' 条动效';
+    empty.hidden = visible.length > 0;
+    grid.hidden = visible.length === 0;
+  }
+
+  function replay(button) {
+    const item = motionItems.find(entry => entry.id === button.dataset.motionReplay);
+    const target = button.closest('.motion-card')?.querySelector('.motion-preview-target');
+    if (!item || !target) return;
+    target.classList.remove('is-playing');
+    void target.offsetWidth;
+    target.classList.add('is-playing');
+    target.addEventListener('animationend', () => target.classList.remove('is-playing'), {once:true});
+  }
+
+  function showDetail(item) {
+    detailContent.innerHTML = `<span class="motion-kicker">${String(item.number).padStart(2,'0')} / 100 · ${escapeHtml(item.category)}</span>
+      <h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p>
+      <div class="motion-detail-spec"><span>平台</span><b>${item.platform}</b><span>预览时长</span><b>${item.duration} ms</b>
+      <span>交互建议</span><b>${item.focus}</b></div>
+      <p class="motion-detail-note">在目标设备上录制与测量前，这些示例仅代表浏览器中的设计原型。</p>
+      <button type="button" class="primary" data-detail-replay="${item.id}">重播这个动效</button>`;
+    dialog.showModal();
+  }
+
+  categoryButtons.forEach(button => button.onclick = () => {
+    selectedCategory = button.dataset.motionCategory;
+    categoryButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    renderGrid();
+  });
+  platform.onchange = renderGrid;
+  query.oninput = () => {search = query.value.trim().toLowerCase();renderGrid();};
+  grid.onclick = event => {
+    const replayButton = event.target.closest('[data-motion-replay]');
+    const detailButton = event.target.closest('[data-motion-detail]');
+    if (replayButton) replay(replayButton);
+    if (detailButton) {
+      const item = motionItems.find(entry => entry.id === detailButton.dataset.motionDetail);
+      if (item) showDetail(item);
+    }
+  };
+  dialog.querySelector('.motion-detail-close').onclick = () => dialog.close();
+  dialog.onclick = event => {if (event.target === dialog) dialog.close();};
+  detailContent.onclick = event => {
+    const button = event.target.closest('[data-detail-replay]');
+    if (!button) return;
+    const cardButton = grid.querySelector(`[data-motion-replay="${button.dataset.detailReplay}"]`);
+    dialog.close();
+    cardButton?.click();
+  };
+  renderGrid();
+}
