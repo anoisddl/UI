@@ -232,7 +232,7 @@ function showcase(item) {
 
 function card(item) {
   const accent = ['#5477e8','#b16e53','#57856e','#946ab7','#c18449'][item.number % 5];
-  return `<article class="motion-card" data-motion-id="${item.id}" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
+  return `<article class="motion-card" data-motion-id="${item.id}" tabindex="0" aria-label="${escapeHtml(item.title)}详情，按回车打开" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
     <div class="motion-card-preview" data-scene="${item.categoryId}">
       <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="group" aria-label="${escapeHtml(item.title)} 交互预览">${showcase(item)}</div>
       <button type="button" class="motion-replay" data-motion-replay="${item.id}" aria-label="重播 ${escapeHtml(item.title)}">↻</button>
@@ -240,7 +240,7 @@ function card(item) {
     <div class="motion-card-info">
       <div class="motion-card-meta"><span>${String(item.number).padStart(2,'0')} / 100</span><span class="motion-platform">${item.platform}</span></div>
       <h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.focus)}</p>
-      <div class="motion-card-actions"><span>${item.duration} ms · ${escapeHtml(item.category)}</span><button type="button" class="motion-detail-button" data-motion-detail="${item.id}">说明 <span>↗</span></button></div>
+      <div class="motion-card-actions"><span>${item.duration} ms · ${escapeHtml(item.category)}</span><button type="button" class="motion-detail-button" data-motion-detail="${item.id}">详情 <span>↗</span></button></div>
     </div>
   </article>`;
 }
@@ -262,7 +262,7 @@ export function motionGallery() {
         <label class="motion-search"><span aria-hidden="true">⌕</span><input id="motion-query" type="search" placeholder="搜索动效或场景" aria-label="搜索动效或场景"><kbd>/</kbd></label>
       </div>
     </div>
-    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>在屏幕内的控件直接操作，↻ 可重播动效</span></div>
+    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>操作效果图内控件 · 点卡片看详情 · ↻ 重播</span></div>
     <div class="motion-grid" id="motion-grid"></div>
     <p class="motion-empty" id="motion-empty" hidden>没有匹配的动效，试试其他关键词或筛选条件。</p>
     <dialog class="motion-detail" id="motion-detail"><button type="button" class="motion-detail-close" aria-label="关闭">×</button><div id="motion-detail-content"></div></dialog>
@@ -468,13 +468,23 @@ export function bindMotionGallery(copy) {
     const previewControl = event.target.closest('[data-preview-action]');
     const replayButton = event.target.closest('[data-motion-replay]');
     const detailButton = event.target.closest('[data-motion-detail]');
+    const cardElement = event.target.closest('.motion-card');
     if (previewControl) {
       updatePreviewControl(previewControl);
       return;
     }
-    if (replayButton) replay(replayButton);
+    if (replayButton) {
+      replay(replayButton);
+      return;
+    }
     if (detailButton) {
       const item = motionItems.find(entry => entry.id === detailButton.dataset.motionDetail);
+      if (item) showDetail(item);
+      return;
+    }
+    if (event.target.closest('button, a, input, select, textarea, [role="slider"], [contenteditable="true"]')) return;
+    if (cardElement) {
+      const item = motionItems.find(entry => entry.id === cardElement.dataset.motionId);
       if (item) showDetail(item);
     }
   };
@@ -502,6 +512,13 @@ export function bindMotionGallery(copy) {
   grid.onpointerup = stopDragging;
   grid.onpointercancel = stopDragging;
   grid.onkeydown = event => {
+    const cardElement = event.target.closest('.motion-card');
+    if (cardElement && event.target === cardElement && ['Enter',' '].includes(event.key)) {
+      event.preventDefault();
+      const item = motionItems.find(entry => entry.id === cardElement.dataset.motionId);
+      if (item) showDetail(item);
+      return;
+    }
     const rail = event.target.closest('.gesture-rail');
     if (!rail || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
