@@ -161,8 +161,8 @@
   place-items: center;
   color: var(--ink);
   transform-origin: center;
-  cursor: pointer;
-  touch-action: manipulation;
+  cursor: default;
+  touch-action: auto;
 }
 .motion-preview-target:focus-visible { outline: 2px solid var(--motion-accent); outline-offset: 5px; border-radius: 10px; }
 .motion-card-preview[data-scene="gestures"] .motion-preview-target { touch-action: none; }
@@ -717,7 +717,6 @@ body[data-page="motion-gallery"] #main > .intro { display: none; }
 .collection-item b { font-size: 8px; font-weight: 500; }
 .collection-item small { overflow: hidden; color: #858995; font-size: 6px; text-overflow: ellipsis; white-space: nowrap; }
 .collection-item > small { color: #757985; font: 6px "IBM Plex Mono",monospace; white-space: nowrap; }
-.motion-preview-target.is-active .collection-item:nth-of-type(3) { transform: translateX(4px); background: #ffffff0a; }
 
 .showcase--glass { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 55%,#151922,#050608 70%); }
 .glass-orb { position: relative; display: grid; place-items: center; width: 57%; aspect-ratio: 1; border: 1px solid #ffffff8c; border-radius: 38% 62% 55% 45% / 58% 41% 59% 42%; background: linear-gradient(145deg,#ffffffbd,#9ac9f32b 38%,#ffffff52 68%,#d6f8ff23); box-shadow: inset 0 0 22px #fff8,0 15px 32px #0009,0 0 40px #80bffb2a; backdrop-filter: blur(8px); transition: transform .45s; }
@@ -738,3 +737,60 @@ body[data-page="motion-gallery"] #main > .intro { display: none; }
 @media (max-width: 560px) {
   .motion-card-preview { aspect-ratio: auto; min-height: 180px; }
 }
+
+/* Controls inside the preview behave like controls inside the shown app. */
+.showcase button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.portfolio-range { gap: 3px; padding: 3px; }
+.portfolio-range button { min-width: 0; padding: 5px 12px; border: 0; border-radius: 99px; background: transparent; color: #85838d; font: 8px "IBM Plex Mono",monospace; }
+.portfolio-range button[aria-pressed="true"] { background: #292a35; color: #f4f2f6; }
+.portfolio-range button:focus-visible { outline-color: #f3a08b; }
+.lock-unlock { padding: 5px; border: 0; border-radius: 99px; background: #ffffff15; color: white; font: 5px "IBM Plex Mono",monospace; letter-spacing: .08em; cursor: pointer; }
+.lock-unlock[aria-pressed="true"] { background: #ffffff32; }
+.lock-phone.is-unlocked { background: linear-gradient(180deg,#15213d,#1d4264 48%,#7f758e 100%); }
+.lock-phone.is-unlocked .lock-landscape { opacity: .16; transform: translateY(18px); }
+.metal-object,.blue-orb,.glass-orb { padding: 0; appearance: none; cursor: grab; touch-action: none; }
+.metal-object:active,.blue-orb:active,.glass-orb:active { cursor: grabbing; }
+.metal-object { border: 0; color: transparent; transform: rotate(-25deg) rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)); }
+.motion-preview-target.is-active .metal-object { transform: rotate(-12deg) rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)) scale(1.06); }
+.blue-orb { color: transparent; transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)); }
+.motion-preview-target.is-active .blue-orb { transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)) scale(1.08) rotate(8deg); }
+.map-go { border: 0; cursor: pointer; transition: background .2s,transform .2s; }
+.map-go[aria-pressed="true"] { background: #2861e9; transform: scale(.96); }
+.flight-checkin { width: 100%; border: 0; cursor: pointer; transition: transform .2s,box-shadow .2s,background .2s; }
+.flight-checkin[aria-pressed="true"] { background: linear-gradient(180deg,#b9e18c,#82ba65); }
+.music-play { border: 0; padding: 0; cursor: pointer; transition: transform .2s; }
+.music-albums > button { display: flex; flex-direction: column; justify-content: end; min-width: 0; padding: 5px; border: 1px solid #ffffff24; border-radius: 9px; background: #ffffff16; color: #fff; text-align: left; }
+.music-albums > button > i { flex: 1; min-height: 25px; margin-bottom: 5px; border-radius: 7px; background: radial-gradient(circle at 52% 38%,#fff9 0 8%,transparent 10%),linear-gradient(140deg,#f6af65,#bb59bd); }
+.music-albums > button:nth-child(2) > i { background: radial-gradient(circle at 53% 47%,#fff9 0 12%,transparent 14%),linear-gradient(140deg,#372f9e,#b887ff); }
+.music-albums > button:nth-child(3) > i { background: repeating-linear-gradient(90deg,#11183d 0 5px,#414f99 6px 7px); }
+.music-albums > button[aria-pressed="true"] { border-color: #ffe07a; background: #ffffff2a; }
+.music-albums > button b { overflow: hidden; font-size: 6px; text-overflow: ellipsis; white-space: nowrap; }
+.music-albums > button small { margin-top: 2px; color: #ffffffa6; font-size: 5px; }
+.beam-button { padding: 0; cursor: pointer; }
+.beam-button[aria-pressed="true"] { background: linear-gradient(180deg,#151b36,#060811); }
+.weather-foot > .weather-actions { display: flex; gap: 2px; padding: 2px; border-radius: 99px; background: #f1f0f4; }
+.weather-actions button { display: grid; place-items: center; width: 18px; height: 19px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #85848b; font-size: 8px; }
+.weather-actions button[aria-pressed="true"] { background: #fff; color: #34333a; box-shadow: 0 1px 4px #0002; }
+.weather-card[data-weather="cloud"] .weather-sky { background: linear-gradient(180deg,#7b9ebc,#b5c5ce 62%,#e5d9c9); }
+.weather-card[data-weather="night"] .weather-sky { background: linear-gradient(180deg,#202a54,#5d5c91 62%,#d391aa); }
+.weather-card[data-weather="night"] .weather-sun { background: radial-gradient(circle at 38% 35%,#fff,#d9e3f5 66%,#b6c9ea); }
+.bank-card { position: relative; width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
+.bank-card-back { display: none; }
+.bank-card.is-flipped { transform: rotateY(180deg); }
+.bank-card.is-flipped > :not(.bank-card-back) { visibility: hidden; }
+.bank-card.is-flipped .bank-card-back { position: absolute; inset: 0; display: grid; place-items: center; visibility: visible; font-size: 8px; letter-spacing: .1em; transform: rotateY(180deg); }
+.ticket-quantity { display: flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 99px; background: #18191d; color: #fff; }
+.ticket-quantity button { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #34353a; color: #fff; font-size: 10px; }
+.ticket-quantity > span { min-width: 12px; color: #fff; text-align: center; }
+.ticket-total strong > span { color: inherit; font: inherit; }
+.collection-item { width: 100%; border: 0; border-top: 1px solid #ffffff0b; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; transition: transform .2s,background .2s; }
+.collection-item[aria-pressed="true"] { background: #ffffff12; }
+.glass-orb { color: transparent; transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)); }
+.motion-preview-target.is-active .glass-orb { transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)) rotate(15deg) scale(1.08); }
+.motion-preview-target { cursor: default; }
+.showcase button:focus-visible,.gesture-rail:focus-visible { outline: 2px solid var(--motion-accent); outline-offset: 2px; }
+.gesture-rail { cursor: ew-resize; touch-action: none; }
+.metal-object { transform: rotate(-25deg) rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)); }
+.motion-preview-target.is-active .metal-object { transform: rotate(-12deg) rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)) scale(1.06); }
+.blue-orb { transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)); }
+.motion-preview-target.is-active .blue-orb { transform: rotateX(var(--drag-x,0deg)) rotateY(var(--drag-y,0deg)) scale(1.08) rotate(8deg); }

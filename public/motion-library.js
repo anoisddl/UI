@@ -212,21 +212,21 @@ function showcase(item) {
   const album = ['Low Tide Lanterns','Amber Hours','Violet Static','North Glass'][item.number % 4];
   const project = ['Quiet Objects','Soft Geometry','Field Notes','Afterglow'][item.number % 4];
   const visual = [
-    `<div class="showcase showcase--portfolio"><div class="portfolio-screen"><div class="portfolio-head"><span><i></i> PORTFOLIO VALUE</span><small>Past 30 days</small></div><div class="portfolio-total"><small>$</small><strong>45,208</strong><span>.60</span></div><div class="portfolio-change"><b>‹ −1.24%</b><span>−$579.95</span></div><svg class="portfolio-chart" viewBox="0 0 320 95" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="portfolio-fill-${item.number}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f08b75" stop-opacity=".2"/><stop offset="1" stop-color="#f08b75" stop-opacity="0"/></linearGradient></defs><path class="portfolio-area" style="fill:url(#portfolio-fill-${item.number})" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56 V95 H0Z"/><path class="portfolio-line" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56"/><circle cx="320" cy="56" r="4"/></svg><div class="portfolio-range"><span>1D</span><span>1W</span><b>1M</b></div></div></div>`,
-    `<div class="showcase showcase--lock"><div class="lock-phone"><i class="lock-island"></i><span class="lock-date">Sat 12 Oct</span><strong class="lock-time">7:08</strong><div class="lock-landscape"><i></i><i></i><i></i></div><div class="lock-shortcuts"><b>◉</b><span>SWIPE UP TO UNLOCK</span><b>◈</b></div><i class="lock-home"></i></div></div>`,
-    `<div class="showcase showcase--metal"><div class="metal-object"><i></i><b></b></div><span class="metal-caption">LIQUID METAL / 03</span></div>`,
-    `<div class="showcase showcase--orb"><div class="blue-orb"><i></i><b></b></div></div>`,
-    `<div class="showcase showcase--map"><div class="map-canvas"><i class="map-park"></i><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path class="route-shadow" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><path class="map-route" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><circle cx="60" cy="185" r="5"/><circle cx="257" cy="44" r="5"/></svg><span class="map-place">● Atelier Quay</span><span class="map-compass">↗</span></div><div class="map-arrival"><div><strong>12 min</strong><span>3.4 km<br>Arrive 9:42 · Fastest route</span></div><span class="map-go">Go ↗</span></div></div>`,
-    `<div class="showcase showcase--flight"><div class="flight-board"><div class="flight-meta"><span>✈ BOARDING PASS</span><span>DEP · T2 · NONSTOP</span></div><div class="flight-dest"><div><small>FROM</small><strong>SFO</strong></div><b>✈</b><div><small>TO</small><strong>JFK</strong></div></div><div class="flight-facts"><span>FLIGHT<b>QN417</b></span><span>DEPARTS<b>17:05</b></span><span>GATE<b>B22</b></span><span>ZONE<b>2</b></span></div><div class="flight-status">ON TIME <span>SEAT&nbsp; 14A</span></div><div class="flight-checkin">Check in&nbsp; →</div></div></div>`,
-    `<div class="showcase showcase--music"><div class="music-header"><small>THU · DUSK SESSION</small><span>● 3 new</span></div><h3>Evening Shelf</h3><div class="music-now"><div class="album-cover"><i></i></div><div><small>▥ NOW PLAYING</small><b>${album}</b><span>Halden Coast · Soft Hours</span><i class="music-progress"><b></b></i></div><span class="music-play">✓</span></div><div class="music-albums"><div><i></i><b>Amber Hours</b><small>12 frames</small></div><div><i></i><b>Violet Static</b><small>8 tracks</small></div><div><i></i><b>North Glass</b><small>21 frames</small></div></div></div>`,
-    `<div class="showcase showcase--beam"><div class="beam-screen"><div class="beam-button"><i></i><span>touch beam</span></div><div class="beam-glow"></div></div></div>`,
-    `<div class="showcase showcase--weather"><div class="weather-card"><div class="weather-sky"><small>Sunset · 19:52</small><i class="weather-sun"></i><span>21°</span><b class="weather-horizon"></b></div><div class="weather-foot"><div><strong>Santorini</strong><small>Clear · H 23° &nbsp; L 17°</small></div><span>☼　☁　◉</span></div></div></div>`,
-    `<div class="showcase showcase--wallet"><div class="wallet-phone"><div class="wallet-brand"><span>Sage · Travel</span><i></i></div><strong>$8,214<small>.09</small></strong><div class="bank-card"><span>◉ SAGE <small>TRAVEL</small></span><b>·· 9026</b><small>AVERY LINDQVIST<br>VALID 09/29</small></div><div class="wallet-row"><i>▰</i><span>Fernhollow Lodge<small>Mon · 2 nights</small></span><b>−$318.00</b></div><div class="wallet-row"><i>✈</i><span>Fare refund · Route 12<small>Sun · settled</small></span><b>+$84.20</b></div></div></div>`,
-    `<div class="showcase showcase--ticket"><div class="ticket-card"><div class="ticket-top"><span>SAT<br><b>14</b></span><small>E-ticket</small></div><h3>Evening Session</h3><p>Sat 14 Jun · 19:30 · Hall B</p><hr><div class="ticket-entry"><span>General admission<br><small>$24 each</small></span><div><b>−</b> 4 <b>＋</b></div></div><div class="ticket-total"><small>Subtotal</small><strong>$96<small>.00</small></strong></div></div></div>`,
-    `<div class="showcase showcase--collection"><div class="collection-panel"><div class="collection-kicker">INDEX · 4 WORKS</div><div class="collection-title"><b>${project}</b><span>▦　☷</span></div>${['Ember Vessel','Tidal Study','Moss Relief','Gilt Fragment'].map((name,index)=>`<div class="collection-item"><i class="collection-art collection-art--${index}"></i><span><b>${name}</b><small>${['Fired clay · 2023','Pigment on linen','Carved ash · 2024','Brass leaf, plaster'][index]}</small></span><small>N° ${String(7+index*5).padStart(2,'0')}　›</small></div>`).join('')}</div></div>`,
-    `<div class="showcase showcase--glass"><div class="glass-orb"><i></i><b></b><span>✦</span></div><small>DRAG TO REFRACT</small></div>`
+    `<div class="showcase showcase--portfolio"><div class="portfolio-screen"><div class="portfolio-head"><span><i></i> PORTFOLIO VALUE</span><small>Past 30 days</small></div><div class="portfolio-total"><small>$</small><strong>45,208</strong><span>.60</span></div><div class="portfolio-change"><b>‹ −1.24%</b><span>−$579.95</span></div><svg class="portfolio-chart" viewBox="0 0 320 95" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="portfolio-fill-${item.number}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f08b75" stop-opacity=".2"/><stop offset="1" stop-color="#f08b75" stop-opacity="0"/></linearGradient></defs><path class="portfolio-area" style="fill:url(#portfolio-fill-${item.number})" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56 V95 H0Z"/><path class="portfolio-line" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56"/><circle cx="320" cy="56" r="4"/></svg><div class="portfolio-range" role="group" aria-label="资产曲线时间范围"><button type="button" data-preview-action="portfolio-range" data-range="1D">1D</button><button type="button" data-preview-action="portfolio-range" data-range="1W">1W</button><button type="button" data-preview-action="portfolio-range" data-range="1M" aria-pressed="true">1M</button></div></div></div>`,
+    `<div class="showcase showcase--lock"><div class="lock-phone"><i class="lock-island"></i><span class="lock-date">Sat 12 Oct</span><strong class="lock-time">7:08</strong><div class="lock-landscape"><i></i><i></i><i></i></div><div class="lock-shortcuts"><b>◉</b><button type="button" class="lock-unlock" data-preview-action="unlock">SWIPE UP TO UNLOCK</button><b>◈</b></div><i class="lock-home"></i></div></div>`,
+    `<div class="showcase showcase--metal"><button type="button" class="metal-object" data-preview-drag="metal" data-preview-action="object" aria-label="拖动旋转金属材质"><i></i><b></b></button><span class="metal-caption">DRAG TO REFLECT / 03</span></div>`,
+    `<div class="showcase showcase--orb"><button type="button" class="blue-orb" data-preview-drag="orb" data-preview-action="object" aria-label="拖动旋转液态光球"><i></i><b></b></button></div>`,
+    `<div class="showcase showcase--map"><div class="map-canvas"><i class="map-park"></i><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path class="route-shadow" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><path class="map-route" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><circle cx="60" cy="185" r="5"/><circle cx="257" cy="44" r="5"/></svg><span class="map-place">● Atelier Quay</span><span class="map-compass">↗</span></div><div class="map-arrival"><div><strong>12 min</strong><span>3.4 km<br>Arrive 9:42 · Fastest route</span></div><button type="button" class="map-go" data-preview-action="map-route" aria-pressed="false">Go ↗</button></div></div>`,
+    `<div class="showcase showcase--flight"><div class="flight-board"><div class="flight-meta"><span>✈ BOARDING PASS</span><span>DEP · T2 · NONSTOP</span></div><div class="flight-dest"><div><small>FROM</small><strong>SFO</strong></div><b>✈</b><div><small>TO</small><strong>JFK</strong></div></div><div class="flight-facts"><span>FLIGHT<b>QN417</b></span><span>DEPARTS<b>17:05</b></span><span>GATE<b>B22</b></span><span>ZONE<b>2</b></span></div><div class="flight-status"><span class="flight-status-label">ON TIME</span><span>SEAT&nbsp; 14A</span></div><button type="button" class="flight-checkin" data-preview-action="check-in" aria-pressed="false">Check in&nbsp; →</button></div></div>`,
+    `<div class="showcase showcase--music"><div class="music-header"><small>THU · DUSK SESSION</small><span>● 3 new</span></div><h3>Evening Shelf</h3><div class="music-now"><div class="album-cover"><i></i></div><div><small>▥ NOW PLAYING</small><b>${album}</b><span>Halden Coast · Soft Hours</span><i class="music-progress"><b></b></i></div><button type="button" class="music-play" data-preview-action="music-play" aria-pressed="false">▶</button></div><div class="music-albums"><button type="button" data-preview-action="music-album" data-album="Amber Hours"><i></i><b>Amber Hours</b><small>12 frames</small></button><button type="button" data-preview-action="music-album" data-album="Violet Static"><i></i><b>Violet Static</b><small>8 tracks</small></button><button type="button" data-preview-action="music-album" data-album="North Glass"><i></i><b>North Glass</b><small>21 frames</small></button></div></div>`,
+    `<div class="showcase showcase--beam"><div class="beam-screen"><button type="button" class="beam-button" data-preview-action="beam" aria-pressed="false"><i></i><span>touch beam</span></button><div class="beam-glow"></div></div></div>`,
+    `<div class="showcase showcase--weather"><div class="weather-card"><div class="weather-sky"><small>Sunset · 19:52</small><i class="weather-sun"></i><span>21°</span><b class="weather-horizon"></b></div><div class="weather-foot"><div><strong>Santorini</strong><small>Clear · H 23° &nbsp; L 17°</small></div><div class="weather-actions"><button type="button" data-preview-action="weather" data-weather="sun" aria-label="晴天" aria-pressed="true">☼</button><button type="button" data-preview-action="weather" data-weather="cloud" aria-label="多云" aria-pressed="false">☁</button><button type="button" data-preview-action="weather" data-weather="night" aria-label="夜间" aria-pressed="false">◉</button></div></div></div></div>`,
+    `<div class="showcase showcase--wallet"><div class="wallet-phone"><div class="wallet-brand"><span>Sage · Travel</span><i></i></div><strong>$8,214<small>.09</small></strong><button type="button" class="bank-card" data-preview-action="wallet-card" aria-pressed="false"><span>◉ SAGE <small>TRAVEL</small></span><b>·· 9026</b><small>AVERY LINDQVIST<br>VALID 09/29</small><span class="bank-card-back">ACCOUNT DETAILS　···· 9026</span></button><div class="wallet-row"><i>▰</i><span>Fernhollow Lodge<small>Mon · 2 nights</small></span><b>−$318.00</b></div><div class="wallet-row"><i>✈</i><span>Fare refund · Route 12<small>Sun · settled</small></span><b>+$84.20</b></div></div></div>`,
+    `<div class="showcase showcase--ticket"><div class="ticket-card"><div class="ticket-top"><span>SAT<br><b>14</b></span><small>E-ticket</small></div><h3>Evening Session</h3><p>Sat 14 Jun · 19:30 · Hall B</p><hr><div class="ticket-entry"><span>General admission<br><small>$24 each</small></span><div class="ticket-quantity"><button type="button" data-preview-action="ticket-quantity" data-delta="-1" aria-label="减少票数">−</button><span>4</span><button type="button" data-preview-action="ticket-quantity" data-delta="1" aria-label="增加票数">＋</button></div></div><div class="ticket-total"><small>Subtotal</small><strong>$<span>96</span><small>.00</small></strong></div></div></div>`,
+    `<div class="showcase showcase--collection"><div class="collection-panel"><div class="collection-kicker">INDEX · 4 WORKS</div><div class="collection-title"><b>${project}</b><span>▦　☷</span></div>${['Ember Vessel','Tidal Study','Moss Relief','Gilt Fragment'].map((name,index)=>`<button type="button" class="collection-item" data-preview-action="collection-select" data-item="${name}" aria-pressed="${index===0}"><i class="collection-art collection-art--${index}"></i><span><b>${name}</b><small>${['Fired clay · 2023','Pigment on linen','Carved ash · 2024','Brass leaf, plaster'][index]}</small></span><small>N° ${String(7+index*5).padStart(2,'0')}　›</small></button>`).join('')}</div></div>`,
+    `<div class="showcase showcase--glass"><button type="button" class="glass-orb" data-preview-drag="glass" data-preview-action="object" aria-label="拖动折射光球"><i></i><b></b><span>✦</span></button><small>DRAG TO REFRACT</small></div>`
   ];
-  const gesture = item.categoryId === 'gestures' ? `<div class="gesture-rail" aria-label="拖动预览滑块"><span>DRAG TO PLAY</span><i><b></b></i></div>` : '';
+  const gesture = item.categoryId === 'gestures' ? `<div class="gesture-rail" role="slider" tabindex="0" aria-label="拖动预览滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56"><span>DRAG TO PLAY</span><i><b></b></i></div>` : '';
   return `${visual[item.visualIndex]}${gesture}`;
 }
 
@@ -234,7 +234,7 @@ function card(item) {
   const accent = ['#5477e8','#b16e53','#57856e','#946ab7','#c18449'][item.number % 5];
   return `<article class="motion-card" data-motion-id="${item.id}" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
     <div class="motion-card-preview" data-scene="${item.categoryId}">
-      <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="button" tabindex="0" aria-pressed="false" aria-label="试玩 ${escapeHtml(item.title)}">${showcase(item)}</div>
+      <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="group" aria-label="${escapeHtml(item.title)} 交互预览">${showcase(item)}</div>
       <button type="button" class="motion-replay" data-motion-replay="${item.id}" aria-label="重播 ${escapeHtml(item.title)}">↻</button>
     </div>
     <div class="motion-card-info">
@@ -262,7 +262,7 @@ export function motionGallery() {
         <label class="motion-search"><span aria-hidden="true">⌕</span><input id="motion-query" type="search" placeholder="搜索动效或场景" aria-label="搜索动效或场景"><kbd>/</kbd></label>
       </div>
     </div>
-    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>点击卡片预览交互，↻ 可重播动效</span></div>
+    <div class="motion-results"><span id="motion-result-count">100 条动效</span><span>在屏幕内的控件直接操作，↻ 可重播动效</span></div>
     <div class="motion-grid" id="motion-grid"></div>
     <p class="motion-empty" id="motion-empty" hidden>没有匹配的动效，试试其他关键词或筛选条件。</p>
     <dialog class="motion-detail" id="motion-detail"><button type="button" class="motion-detail-close" aria-label="关闭">×</button><div id="motion-detail-content"></div></dialog>
@@ -304,46 +304,118 @@ export function bindMotionGallery(copy) {
     target.addEventListener('animationend', () => target.classList.remove('is-playing'), {once:true});
   }
 
-  function updateScene(target, item, active) {
-    target.classList.toggle('is-active', active);
-    target.setAttribute('aria-pressed', String(active));
+  function updatePreviewControl(button) {
+    const target = button.closest('[data-motion-demo]');
+    if (!target) return;
+    const pressed = button.getAttribute('aria-pressed') === 'true';
+    const action = button.dataset.previewAction;
 
-    if (item.categoryId === 'touch') {
-      const label = target.querySelector('.micro-action b');
-      if (label) label.textContent = active ? '已触发' : label.dataset.idle;
+    if (action === 'portfolio-range') {
+      const range = button.dataset.range;
+      target.querySelectorAll('[data-preview-action="portfolio-range"]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      const totals = {'1D':'1,284','1W':'23,804','1M':'45,208'};
+      const moves = {'1D':'+2.18%','1W':'+0.63%','1M':'−1.24%'};
+      const curves = {
+        '1D':'M0 64 C22 57 27 35 50 42 S81 70 107 48 S135 21 160 36 S188 66 214 48 S247 28 270 39 S298 59 320 25',
+        '1W':'M0 38 C22 49 32 58 52 52 S83 36 106 45 S136 62 159 54 S190 36 213 42 S245 55 267 44 S299 34 320 39',
+        '1M':'M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56'
+      };
+      target.querySelector('.portfolio-total strong').textContent = totals[range];
+      target.querySelector('.portfolio-change b').textContent = `‹ ${moves[range]}`;
+      const chart = target.querySelector('.portfolio-chart');
+      chart.dataset.range = range;
+      chart.querySelector('.portfolio-line').setAttribute('d', curves[range]);
+      chart.querySelector('.portfolio-area').setAttribute('d', `${curves[range]} V95 H0Z`);
+      chart.querySelector('circle').setAttribute('cy', range === '1D' ? '25' : range === '1W' ? '39' : '56');
+      target.classList.add('is-active');
+      return;
     }
 
-    if (item.categoryId === 'navigation') {
-      const tabs = [...target.querySelectorAll('.micro-tabs span')];
-      tabs.forEach((tab, index) => tab.classList.toggle('active', index === Number(active)));
-      target.querySelector('.micro-tabs')?.style.setProperty('--selected-tab', active ? '100%' : '0%');
+    if (action === 'unlock') {
+      const phone = target.querySelector('.lock-phone');
+      const unlocked = !phone.classList.contains('is-unlocked');
+      phone.classList.toggle('is-unlocked', unlocked);
+      phone.querySelector('.lock-date').textContent = unlocked ? 'Welcome back' : 'Sat 12 Oct';
+      phone.querySelector('.lock-time').textContent = unlocked ? '09:41' : '7:08';
+      button.textContent = unlocked ? 'LOCK SCREEN' : 'SWIPE UP TO UNLOCK';
+      button.setAttribute('aria-pressed', String(unlocked));
+      return;
     }
 
-    if (item.categoryId === 'media') {
-      const play = target.querySelector('.micro-play');
-      if (play) play.textContent = active ? 'Ⅱ' : '▶';
+    if (action === 'map-route') {
+      const active = !pressed;
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '导航中 ✓' : 'Go ↗';
+      target.classList.toggle('is-active', active);
+      target.querySelector('.map-arrival > div > span').innerHTML = active ? '沿蓝色路线前行<br>预计 12 分钟' : '3.4 km<br>Arrive 9:42 · Fastest route';
+      return;
     }
 
-    if (item.categoryId === 'notices') {
-      const message = target.querySelector('.micro-notice b');
-      if (message) message.textContent = active ? '已处理' : message.dataset.idle;
+    if (action === 'check-in') {
+      const active = !pressed;
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? '已完成值机 ✓' : 'Check in　→';
+      target.querySelector('.flight-status-label').textContent = active ? 'CHECKED IN' : 'ON TIME';
+      target.classList.toggle('is-active', active);
+      return;
     }
 
-    if (item.categoryId === 'transitions') {
-      const heading = target.querySelector('.micro-page > b');
-      if (heading) heading.textContent = active ? '详情预览' : heading.dataset.idle;
+    if (action === 'music-play') {
+      const active = !pressed;
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? 'Ⅱ' : '▶';
+      target.classList.toggle('is-active', active);
+      return;
     }
 
-    if (item.categoryId === 'loading') {
-      const message = target.querySelector('.micro-progress small');
-      if (message) message.textContent = active ? '正在处理…' : message.dataset.idle;
+    if (action === 'music-album') {
+      target.querySelector('.music-now b').textContent = button.dataset.album;
+      target.querySelectorAll('[data-preview-action="music-album"]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      target.classList.add('is-active');
+      const play = target.querySelector('[data-preview-action="music-play"]');
+      play.setAttribute('aria-pressed','true');
+      play.textContent = 'Ⅱ';
+      return;
     }
 
-    if (item.categoryId === 'gestures') {
-      target.style.setProperty('--gesture-progress', active ? '72%' : '56%');
+    if (action === 'beam' || action === 'object') {
+      const active = !pressed;
+      button.setAttribute('aria-pressed', String(active));
+      target.classList.toggle('is-active', active);
+      return;
     }
 
-    playAnimation(target);
+    if (action === 'weather') {
+      const mode = button.dataset.weather;
+      const card = target.querySelector('.weather-card');
+      card.dataset.weather = mode;
+      const temperatures = {sun:'21°',cloud:'18°',night:'14°'};
+      target.querySelector('.weather-sky > span').textContent = temperatures[mode];
+      target.querySelectorAll('[data-preview-action="weather"]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      return;
+    }
+
+    if (action === 'wallet-card') {
+      const active = !pressed;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('is-flipped', active);
+      return;
+    }
+
+    if (action === 'ticket-quantity') {
+      const quantity = target.querySelector('.ticket-quantity > span');
+      const next = Math.max(1, Math.min(8, Number(quantity.textContent) + Number(button.dataset.delta)));
+      quantity.textContent = next;
+      target.querySelector('.ticket-total strong > span').textContent = next * 24;
+      target.classList.add('is-active');
+      return;
+    }
+
+    if (action === 'collection-select') {
+      target.querySelectorAll('[data-preview-action="collection-select"]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      target.querySelector('.collection-title > b').textContent = button.dataset.item;
+      target.classList.add('is-active');
+    }
   }
 
   function replay(button) {
@@ -358,8 +430,17 @@ export function bindMotionGallery(copy) {
     if (!bounds.width) return;
     const progress = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
     target.style.setProperty('--gesture-progress', `${(progress * 100).toFixed(1)}%`);
-    target.classList.add('is-active');
-    target.setAttribute('aria-pressed', 'true');
+    target.querySelector('.gesture-rail').setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+  }
+
+  function updateDrag(surface, target, event) {
+    const bounds = surface.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - .5) * 2));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - .5) * 2));
+    surface.style.setProperty('--drag-x', `${(-y * 32).toFixed(1)}deg`);
+    surface.style.setProperty('--drag-y', `${(x * 32).toFixed(1)}deg`);
+    target.classList.add('has-dragged');
   }
 
   function showDetail(item) {
@@ -384,15 +465,11 @@ export function bindMotionGallery(copy) {
   platform.onchange = renderGrid;
   query.oninput = () => {search = query.value.trim().toLowerCase();renderGrid();};
   grid.onclick = event => {
-    const demo = event.target.closest('[data-motion-demo]');
+    const previewControl = event.target.closest('[data-preview-action]');
     const replayButton = event.target.closest('[data-motion-replay]');
     const detailButton = event.target.closest('[data-motion-detail]');
-    if (demo) {
-      const item = motionItems.find(entry => entry.id === demo.dataset.motionDemo);
-      if (item) {
-        if (item.categoryId === 'gestures') playAnimation(demo);
-        else updateScene(demo, item, !demo.classList.contains('is-active'));
-      }
+    if (previewControl) {
+      updatePreviewControl(previewControl);
       return;
     }
     if (replayButton) replay(replayButton);
@@ -401,27 +478,38 @@ export function bindMotionGallery(copy) {
       if (item) showDetail(item);
     }
   };
-  grid.onkeydown = event => {
-    const demo = event.target.closest('[data-motion-demo]');
-    if (!demo || (event.key !== 'Enter' && event.key !== ' ')) return;
-    event.preventDefault();
-    const item = motionItems.find(entry => entry.id === demo.dataset.motionDemo);
-    if (item) updateScene(demo, item, !demo.classList.contains('is-active'));
-  };
   let draggingDemo = null;
+  let draggingSurface = null;
+  let dragKind = null;
   grid.onpointerdown = event => {
-    if (!event.target.closest('.gesture-rail')) return;
-    const demo = event.target.closest('[data-motion-demo][data-scene="gestures"]');
-    if (!demo) return;
-    draggingDemo = demo;
-    demo.setPointerCapture(event.pointerId);
-    updateGesture(demo, event);
+    const surface = event.target.closest('.gesture-rail, [data-preview-drag]');
+    const target = event.target.closest('[data-motion-demo]');
+    const isGestureRail = surface?.classList.contains('gesture-rail');
+    if (!surface || !target || (!isGestureRail && !surface.matches('[data-preview-drag]'))) return;
+    draggingDemo = target;
+    draggingSurface = surface;
+    dragKind = isGestureRail ? 'gesture' : 'object';
+    surface.setPointerCapture(event.pointerId);
+    if (dragKind === 'gesture') updateGesture(target, event);
+    else updateDrag(surface, target, event);
   };
   grid.onpointermove = event => {
-    if (draggingDemo) updateGesture(draggingDemo, event);
+    if (!draggingDemo || !draggingSurface) return;
+    if (dragKind === 'gesture') updateGesture(draggingDemo, event);
+    else updateDrag(draggingSurface, draggingDemo, event);
   };
-  grid.onpointerup = () => {draggingDemo = null;};
-  grid.onpointercancel = () => {draggingDemo = null;};
+  const stopDragging = () => {draggingDemo = null;draggingSurface = null;dragKind = null;};
+  grid.onpointerup = stopDragging;
+  grid.onpointercancel = stopDragging;
+  grid.onkeydown = event => {
+    const rail = event.target.closest('.gesture-rail');
+    if (!rail || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const current = Number(rail.getAttribute('aria-valuenow')) || 56;
+    const progress = Math.max(0, Math.min(100, current + (event.key === 'ArrowRight' ? 5 : -5)));
+    rail.setAttribute('aria-valuenow', String(progress));
+    rail.closest('[data-motion-demo]').style.setProperty('--gesture-progress', `${progress}%`);
+  };
   dialog.querySelector('.motion-detail-close').onclick = () => dialog.close();
   dialog.onclick = event => {if (event.target === dialog) dialog.close();};
   detailContent.onclick = event => {
