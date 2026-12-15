@@ -11,6 +11,7 @@ const publicFiles = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
   ['/stringer.css',['stringer.css','text/css']], ['/style-catalog.js',['style-catalog.js','text/javascript']],
   ['/motion-library.css',['motion-library.css','text/css']], ['/creative-studio.css',['creative-studio.css','text/css']],
+  ['/design-skills.css',['design-skills.css','text/css']], ['/design-skills.js',['design-skills.js','text/javascript']],
   ['/app.js',['app.js','text/javascript']], ['/model-api.js',['model-api.js','text/javascript']],
   ['/motion-library.js',['motion-library.js','text/javascript']], ['/creative-studio.js',['creative-studio.js','text/javascript']], ['/library.js',['library.js','text/javascript']],
   ['/reference-content.js',['reference-content.js','text/javascript']], ['/reference-pages.js',['reference-pages.js','text/javascript']]
@@ -69,6 +70,14 @@ export async function route(request,response) {
       if (typeof requirements !== 'string' || !requirements.trim()) return json(response,400,{error:'请输入需求'});
       const result = compose(requirements);
       return json(response,200,result);
+    }
+    if (request.method === 'GET' && path === '/api/skills') {
+      const upstream = await fetch('https://stringers.io/skills/reports/cards.jsonl');
+      if (!upstream.ok) return json(response,502,{error:'Skill 列表暂不可用'});
+      const source = await upstream.text();
+      const skills = source.split(/\r?\n/).filter(line => line.trim()).map(line => { try { return JSON.parse(line); } catch { return null; } }).filter(skill => skill && typeof skill.slug === 'string' && typeof skill.cat === 'string');
+      response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=900'});
+      return response.end(JSON.stringify({skills}));
     }
     if (request.method === 'POST' && path === '/api/demos') {
       const input = await body(request,Math.ceil(maxUpload * 4 / 3) + 4096);

@@ -99,6 +99,15 @@ async function route(request,env) {
       return json(compose(input.requirements));
     } catch(error) { return json({error:error.message},error.status||400); }
   }
+  if(path==='/api/skills'&&request.method==='GET') {
+    try {
+      const upstream=await fetch('https://stringers.io/skills/reports/cards.jsonl',{cf:{cacheTtl:1800,cacheEverything:true}});
+      if(!upstream.ok) return json({error:'Skill 列表暂不可用'},502,{'Cache-Control':'no-store'});
+      const source=await upstream.text();
+      const skills=source.split(/\r?\n/).filter(line=>line.trim()).map(line=>{try{return JSON.parse(line);}catch{return null;}}).filter(skill=>skill&&typeof skill.slug==='string'&&typeof skill.cat==='string');
+      return json({skills},200,{'Cache-Control':'public, max-age=900'});
+    } catch { return json({error:'Skill 列表暂不可用'},502,{'Cache-Control':'no-store'}); }
+  }
   if(path==='/api/demos'&&request.method==='POST') {
     try {
       const input=await readJson(request,Math.ceil(MAX_UPLOAD*4/3)+4096);

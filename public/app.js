@@ -25,7 +25,7 @@ const pages = {
   styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','从真实内容、设计令牌、响应式变体和人机协作中整理可落地的方法，每条都能预览并交给 Agent。'],
-  skills:['设计 Skill','DESIGN SKILLS','浏览效果、着色器与生成图形相关的设计技能。'],
+  skills:['设计 Skill 库','DESIGN SKILLS','按类别浏览经过实测的开源设计 Skill，查看真实样例、适用场景和安装方式。'],
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
@@ -422,7 +422,7 @@ function bindUpload() {
 
 const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],skills:[designSkillsPage,bindDesignSkills],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
-  const requested=location.hash.slice(1).split('?')[0];
+  const requested=location.hash.slice(1).split('?')[0].split('/')[0];
   const page=Object.hasOwn(pages,requested)?requested:'styles';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];

@@ -24,15 +24,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Source: https://topinspo.design/vocabulary?term=edge-fade
 - This project uses design term names as an index. The Chinese explanations, interface examples, and implementation prompts were independently written for FORM UI Studio.
 
+## Stringers Design Skills
+
+- Source: https://stringers.io/skills/#cat=ui
+- Skill names, categories, evaluation summaries, GitHub links, report links, and demonstration preview URLs are read from Stringers' public tested Skill catalog and its linked `cards.jsonl` index. Skill implementations and demonstration assets remain hosted by their respective authors. Each linked repository's license and terms apply.
+
 ## Paper design workflow inspiration
 
 - Source: https://paper.design/
 - The design methods and interactive examples in FORM UI Studio were independently written from general workflow ideas presented on Paper's public website, including connecting design and code, using real content, reviewing responsive variants, and assigning repetitive work to agents. No Paper copy, brand assets, or product screenshots are included.
 
 FORM UI Studio is not affiliated with Stringers, Topinspo, or Paper.
-
-
-## Topinspo Design Skills
-
-- Source: https://topinspo.design/skills?category=Effects
-- The Effects category names, short summaries, author names, and public GitHub links are reproduced from the public catalog view. Skill implementations remain hosted by their respective authors; each linked repository's license and terms apply.
