@@ -1,20 +1,8 @@
 .studio-badge { flex:none; padding:5px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.06em; }
 .studio-status { min-height:18px; margin:0; color:var(--muted); font-size:11px; line-height:1.6; }
 .studio-hint { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
-.studio-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.studio-actions > * { flex:1; }
-.studio-actions .studio-hint { flex:2; }
-.studio-color-field { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.studio-color-field input[type=color] { width:58px; min-width:58px; height:34px; padding:3px; cursor:pointer; }
-.creative-studio { display:grid; grid-template-columns:minmax(250px,310px) minmax(0,1fr); gap:16px; align-items:stretch; }
-.studio-controls { min-width:0; }
-.studio-controls label,.figma-controls label,.asset-controls label { display:grid; gap:7px; }
-.studio-controls output,.figma-controls output,.asset-controls output { color:var(--muted); font:10px "IBM Plex Mono",monospace; }
-.three-stage { position:relative; min-height:520px; overflow:hidden; background:#f3f5fa; }
-.three-host { position:absolute; inset:0; min-height:520px; overflow:hidden; touch-action:none; }
-.three-host canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
-.three-host canvas:active { cursor:grabbing; }
-.three-stage-label { position:absolute; right:15px; bottom:13px; left:15px; display:flex; justify-content:space-between; color:#697386; font:9px "IBM Plex Mono",monospace; letter-spacing:.08em; pointer-events:none; }
+.figma-controls label,.asset-controls label { display:grid; gap:7px; }
+.figma-controls output,.asset-controls output { color:var(--muted); font:10px "IBM Plex Mono",monospace; }
 .figma-motion-page { display:grid; gap:14px; }
 .figma-preset-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
 .figma-preset { display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); text-align:left; }
@@ -70,15 +58,13 @@
 .agent-video-result { display:block; width:100%; max-height:460px; border:1px solid var(--line); border-radius:10px; background:#111722; }
 .agent-video-result[hidden] { display:none; }
 @media(max-width:1050px) {
-  .creative-studio,.asset-workbench { grid-template-columns:1fr; }
-  .studio-controls,.figma-controls,.asset-controls { position:static; }
-  .three-stage,.three-host { min-height:440px; }
+  .asset-workbench { grid-template-columns:1fr; }
+  .figma-controls,.asset-controls { position:static; }
 }
 @media(max-width:760px) {
   .figma-layout { grid-template-columns:1fr; }
   .figma-preset-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .figma-controls { position:static; }
-  .three-stage,.three-host { min-height:360px; }
   .asset-preview { min-height:340px; }
   .agent-result > .panel-head { align-items:flex-start; }
 }
@@ -92,7 +78,4 @@
   .agent-video-actions { align-items:stretch; }
   .agent-video-actions label { flex:1 1 100%; justify-content:space-between; }
   .agent-video-actions .primary { margin-left:0; }
-  .three-stage,.three-host { min-height:300px; }
-  .three-stage-label { font-size:8px; }
-  .studio-actions { align-items:stretch; }
 }

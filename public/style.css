@@ -132,11 +132,6 @@ p { margin: 0; color: var(--muted); line-height: 1.7; }
 .index-item > span:last-child { display: grid; min-width: 0; gap: 4px; }
 .index-item strong { color: var(--ink); font-size: 12px; font-weight: 600; }
 .index-item small { overflow: hidden; color: var(--muted); font-size: 10px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
-.index-item-icon { width: 44px; height: 34px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--line); border-radius: 7px; }
-.index-item-icon svg { display: block; width: 36px; height: 22px; }
-.index-item-icon path { stroke: var(--green); fill: none; stroke-width: 2; }
-.index-note { display: flex; gap: 8px; margin: 15px 8px; color: var(--muted); font-size: 10px; line-height: 1.6; }
-.note-mark { display: grid; place-items: center; border: 1px solid var(--line); width: 17px; height: 17px; border-radius: 50%; flex: none; font: 10px "IBM Plex Mono", monospace; }
 .detail-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; }
 .specimen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; padding: 0 1px 20px; }
 .specimen-kicker { color: var(--muted); font: 10px "IBM Plex Mono", monospace; letter-spacing: .1em; }
@@ -147,35 +142,11 @@ p { margin: 0; color: var(--muted); line-height: 1.7; }
 .detail-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .detail-foot .secondary { font-size: 11px; padding: 8px 12px; white-space: nowrap; }
 
-.motion-workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.subpanel { padding: 14px; background: var(--bg); border-radius: 12px; }
-.subpanel .panel-head { margin-bottom: 10px; }
-.graph, .stage { height: 224px; background-color: var(--well); border: 1px solid var(--line); border-radius: 9px; position: relative; overflow: hidden; }
-.graph { display: grid; place-items: center; touch-action: none; }
-.graph svg { width: 100%; height: 100%; overflow: visible; }
-.graph text { fill: var(--muted); font: 9px "IBM Plex Mono", monospace; }
-.graph circle[data-point] { cursor: grab; }
-.graph circle[data-point]:active { cursor: grabbing; }
-.stage { display: grid; place-items: center; background-image: radial-gradient(var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
-.stage:before { content: ""; position: absolute; width: 240px; height: 185px; background: radial-gradient(ellipse, color-mix(in srgb, var(--green) 14%, transparent), transparent 70%); }
-.demo-object { position: relative; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 18px; background: linear-gradient(145deg, #e9e8df, #b6c9b1 72%); color: #2b4931; box-shadow: 0 8px 34px #7694793a, inset 0 0 0 1px #ffffff9c; font-size: 28px; }
-.stage-caption { position: absolute; bottom: 11px; left: 12px; color: var(--muted); font: 9px "IBM Plex Mono", monospace; }
-.form-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
-.value-field { display: grid; gap: 5px; color: var(--muted); font: 9px "IBM Plex Mono", monospace; }
-.value-field input { width: 100%; padding: 7px; font-size: 11px; }
-.preview-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.preview-actions label { margin-left: auto; }
-.preview-actions input { width: 66px; }
-.preview-actions .primary { padding: 8px 12px; font-size: 11px; }
-.preview-actions .mono { color: var(--muted); font-size: 10px; }
 
 input, textarea, select { border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); padding: 8px 10px; min-width: 0; }
 select { font-size: 11px; }
 input[type=range] { accent-color: var(--green); padding: 0; }
 label { color: var(--muted); font-size: 12px; }
-.value-field input { background: var(--panel); }
-.motion-detail .detail-foot { margin-top: 15px; }
-.preset path { stroke: var(--green); fill: none; }
 
 .palette-index { min-height: 53px; }
 .palette-chip-row { display: flex; align-items: center; padding-left: 3px; }
@@ -270,8 +241,6 @@ dialog input { width: 100%; margin-bottom: 10px; }
   main { padding: 30px 25px 46px; }
   .explorer, .component-explorer { grid-template-columns: 220px minmax(0, 1fr); }
   .detail-panel { padding: 19px; }
-  .motion-workspace { grid-template-columns: 1fr; }
-  .graph, .stage { height: 200px; }
 }
 @media (max-width: 820px) {
   .shell { display: block; }
@@ -295,9 +264,7 @@ dialog input { width: 100%; margin-bottom: 10px; }
   .index-list::-webkit-scrollbar { display: none; }
   .index-item { width: max-content; max-width: 225px; flex: none; }
   .index-item small { max-width: 150px; }
-  .index-note { margin: 9px 4px 0; }
   .component-index-icon { display: none; }
-  .index-item-icon { width: 35px; }
   .catalog-toolbar { align-items: stretch; flex-direction: column; }
   .catalog-search { min-width: 0; }
   .split { grid-template-columns: 1fr; }
@@ -319,9 +286,6 @@ dialog input { width: 100%; margin-bottom: 10px; }
   .color-showcase { min-width: 0; }
   .color-specimen { min-height: 230px; padding: 16px; }
   .mode-switch { align-self: flex-start; }
-  .preview-actions label { margin-left: auto; }
-  .preview-actions { gap: 6px; }
-  .preview-actions input { width: 58px; }
 }
 
 .reference-toolbar { display: grid; gap: 13px; margin: 0 0 14px; }

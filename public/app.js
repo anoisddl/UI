@@ -1,11 +1,10 @@
-import { components, componentCss, compose, curves, escapeHtml, palettes, tokens } from './library.js';
+import { components, componentCss, compose, escapeHtml, palettes, tokens } from './library.js';
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
-import { assetGenerator, bindAssetGenerator, bindFigmaMotion, bindThreeStudio, figmaMotion, threeStudio } from './creative-studio.js';
+import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
 
 const icons = {
-  motion:'<path d="M3 17c5 0 3-10 9-10s4 10 9 10"/>',
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
   colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
   components:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -14,21 +13,17 @@ const icons = {
   inspiration:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/>',
   agent:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
   upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/>',
-  three:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
   figma:'<rect x="8" y="2" width="8" height="7" rx="4"/><rect x="8" y="9" width="8" height="7" rx="4"/><circle cx="12" cy="19" r="3"/><circle cx="19" cy="12" r="3"/>',
   assets:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/>',
   video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
   search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/>',
-  play:'<path d="m8 5 12 7-12 7z"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
 };
 const pages = {
   styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','从真实内容、设计令牌、响应式变体和人机协作中整理可落地的方法，每条都能预览并交给 Agent。'],
-  motion:['动效实验室','MOTION LAB','配置缓动曲线，实时检验界面过渡的节奏。'],
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
-  three:['3D 交互预览','THREE.JS PLAYGROUND','调整形体、颜色、旋转和灯光，导出截图或录制 WebM。'],
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
@@ -89,98 +84,6 @@ apiForm.onsubmit=event=>{
 const style = document.createElement('style');
 style.textContent = componentCss;
 document.head.append(style);
-
-let values = [...curves[0].values];
-let duration = 480;
-let animationType = 'slide';
-const curveString = () => `cubic-bezier(${values.join(', ')})`;
-const mini = ([x1,y1,x2,y2]) => `<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 30 C ${2+x1*96} ${30-y1*24}, ${2+x2*96} ${30-y2*24}, 98 6"/></svg>`;
-
-function motion() {
-  return `<div class="explorer motion-explorer">
-    <aside class="index-panel">
-      <div class="index-heading"><span>缓动曲线</span><small>04 PRESETS</small></div>
-      <div class="index-list">${curves.map((item,index)=>`<button class="index-item${index===0?' active':''}" data-preset="${index}" aria-pressed="${index===0}"><span class="index-item-icon">${mini(item.values)}</span><span><strong>${item.name}</strong><small>${item.use}</small></span></button>`).join('')}</div>
-      <div class="index-note"><span class="note-mark">i</span><span>拖动图表控制点，或直接编辑坐标。</span></div>
-    </aside>
-    <section class="detail-panel motion-detail">
-      <div class="specimen-head"><div><span class="specimen-kicker">MOTION / CUBIC BEZIER</span><h2 id="curve-name">标准缓动</h2><p id="curve-use">${curves[0].use}</p></div><span class="state-pill"><i></i> 实时预览</span></div>
-      <div class="motion-workspace">
-        <section class="panel subpanel"><div class="panel-head"><h3>曲线编辑器</h3><small>DRAG TO ADJUST</small></div><div class="graph"><svg id="curve-graph" viewBox="0 0 440 246" aria-label="三次贝塞尔曲线。可拖动控制点，也可编辑下方数值"></svg></div><div class="form-row">${values.map((value,index)=>`<label class="value-field"><span>${['X1','Y1','X2','Y2'][index]}</span><input type="number" step=".01" ${index%2?'':'min="0" max="1"'} value="${value}" aria-label="${['X1','Y1','X2','Y2'][index]}"></label>`).join('')}</div></section>
-        <section class="panel subpanel"><div class="panel-head"><h3>预览舞台</h3><select id="animation-type" aria-label="预览类型"><option value="slide">滑动过渡</option><option value="scale">缩放入场</option><option value="fade">淡入淡出</option></select></div><div class="stage" id="motion-stage"><div class="demo-object" aria-hidden="true">✦</div><span class="stage-caption" id="curve-caption"></span></div><div class="preview-actions"><button class="primary" id="play">${icon('play')} 播放动效</button><label for="duration">时长</label><input id="duration" type="number" min="50" max="5000" step="10" value="${duration}"><span class="mono">ms</span></div></section>
-      </div>
-      <div class="detail-foot"><span>适用于界面状态变化、内容入场与操作反馈。</span><button class="secondary" id="copy-curve">${icon('copy')} 复制 CSS 曲线</button></div>
-    </section>
-  </div>`;
-}
-function bindMotion() {
-  const graph = $('#curve-graph');
-  const fields = [...document.querySelectorAll('.form-row input')];
-  const X = x => 39 + x*365;
-  const Y = y => 204 - y*147;
-  let dragging = null;
-  function draw() {
-    const [x1,y1,x2,y2] = values;
-    graph.innerHTML = `<path d="${Array.from({length:11},(_,i)=>`M${X(i/10)} 34V204 M39 ${Y(i/10)}H404`).join(' ')}" stroke="var(--grid)" fill="none"/>
-      <path d="M39 34V204H404" fill="none" stroke="var(--muted)" opacity=".55"/>
-      <text x="27" y="208">0</text><text x="27" y="60">1</text><text x="400" y="220">1</text>
-      <text x="195" y="233">TIME</text><text x="15" y="141" transform="rotate(-90 15 141)">PROGRESS</text>
-      <path d="M39 204L${X(x1)} ${Y(y1)} M404 57L${X(x2)} ${Y(y2)}" stroke="var(--accent)" stroke-dasharray="4 4" opacity=".55" fill="none"/>
-      <path d="M39 204 C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} 404 57" stroke="var(--accent)" stroke-width="3" fill="none"/>
-      <circle cx="39" cy="204" r="3" fill="var(--accent)"/><circle cx="404" cy="57" r="3" fill="var(--accent)"/>
-      ${[0,2].map((index)=>`<circle data-point="${index}" cx="${X(values[index])}" cy="${Y(values[index+1])}" r="7" fill="var(--well)" stroke="var(--accent)" stroke-width="2"/>`).join('')}`;
-    $('#curve-caption').textContent = curveString();
-    document.querySelectorAll('[data-preset]').forEach(button => {
-      const selected = curves[button.dataset.preset].values.every((value,index)=>value === values[index]);
-      button.classList.toggle('selected',selected);
-      button.classList.toggle('active',selected);
-      button.setAttribute('aria-pressed',selected);
-    });
-    const index=curves.findIndex(item=>item.values.every((value,i)=>value===values[i]));
-    $('#curve-name').textContent=index<0?'自定义曲线':curves[index].name;
-    $('#curve-use').textContent=index<0?'自定义缓动，可用于任意界面过渡。':curves[index].use;
-  }
-  function sync() {fields.forEach((field,index)=>field.value=values[index]);draw();}
-  graph.onpointerdown = event => {
-    if (event.target.dataset.point === undefined) return;
-    dragging = Number(event.target.dataset.point);
-    graph.setPointerCapture(event.pointerId);
-  };
-  graph.onpointermove = event => {
-    if (dragging === null) return;
-    const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(graph.getScreenCTM().inverse());
-    values[dragging] = Math.round(Math.min(1,Math.max(0,(point.x-39)/365))*100)/100;
-    values[dragging+1] = Math.round(Math.min(1.7,Math.max(-.2,(204-point.y)/147))*100)/100;
-    sync();
-  };
-  graph.onlostpointercapture = () => {dragging=null;};
-  fields.forEach((field,index) => field.onchange = () => {
-    if (Number.isFinite(field.valueAsNumber)) values[index] = index%2 ? field.valueAsNumber : Math.min(1,Math.max(0,field.valueAsNumber));
-    sync();
-  });
-  document.querySelectorAll('[data-preset]').forEach(button => button.onclick = () => {values=[...curves[button.dataset.preset].values];sync();play();});
-  $('#copy-curve').onclick = () => copy(curveString());
-  $('#animation-type').value = animationType;
-  $('#animation-type').onchange = event => {animationType=event.target.value;play();};
-  $('#duration').onchange = event => {
-    duration = Math.min(5000,Math.max(50,event.target.valueAsNumber||480));
-    event.target.value = duration;
-  };
-  function play() {
-    const node = $('.demo-object');
-    node.getAnimations().forEach(animation=>animation.cancel());
-    const distance = Math.min(125,$('#motion-stage').clientWidth*.29);
-    const frames = {
-      slide:[{transform:`translateX(-${distance}px)`},{transform:`translateX(${distance}px)`}],
-      scale:[{transform:'scale(.45)',opacity:.35},{transform:'scale(1)',opacity:1}],
-      fade:[{opacity:0},{opacity:1}]
-    };
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    node.animate(reduced ? frames.fade : frames[animationType],{duration:reduced?100:duration,easing:curveString(),fill:'both'});
-  }
-  $('#play').onclick = play;
-  draw();
-}
 
 function colors() {
   return `<div class="explorer palette-explorer"><aside class="index-panel"><div class="index-heading"><span>主题目录</span><small>06 PALETTES</small></div><div class="index-list">${palettes.map((palette,index)=>`<button class="index-item palette-index${index===0?' active':''}" data-palette-pick="${palette.id}" aria-pressed="${index===0}"><span class="palette-chip-row">${palette.light.slice(1,5).map(color=>`<i style="--chip:${color}"></i>`).join('')}</span><span><strong>${palette.name}</strong><small>${palette.id.toUpperCase()}</small></span></button>`).join('')}</div></aside><section class="detail-panel" id="palette-detail"></section></div>`;
@@ -514,13 +417,13 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0];
-  const page=Object.hasOwn(pages,requested)?requested:'motion';
+  const page=Object.hasOwn(pages,requested)?requested:'styles';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion','motion-gallery','figma','three','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
