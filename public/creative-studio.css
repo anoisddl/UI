@@ -1,0 +1,92 @@
+.studio-badge { flex:none; padding:5px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.06em; }
+.studio-status { min-height:18px; margin:0; color:var(--muted); font-size:11px; line-height:1.6; }
+.studio-hint { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
+.studio-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.studio-actions > * { flex:1; }
+.studio-actions .studio-hint { flex:2; }
+.studio-color-field { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.studio-color-field input[type=color],#video-accent { width:58px; min-width:58px; height:34px; padding:3px; cursor:pointer; }
+.creative-studio { display:grid; grid-template-columns:minmax(250px,310px) minmax(0,1fr); gap:16px; align-items:stretch; }
+.studio-controls { min-width:0; }
+.studio-controls label,.figma-controls label,.asset-controls label,.video-controls label { display:grid; gap:7px; }
+.studio-controls output,.figma-controls output,.asset-controls output { color:var(--muted); font:10px "IBM Plex Mono",monospace; }
+.three-stage { position:relative; min-height:520px; overflow:hidden; background:#f3f5fa; }
+.three-host { position:absolute; inset:0; min-height:520px; overflow:hidden; touch-action:none; }
+.three-host canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
+.three-host canvas:active { cursor:grabbing; }
+.three-stage-label { position:absolute; right:15px; bottom:13px; left:15px; display:flex; justify-content:space-between; color:#697386; font:9px "IBM Plex Mono",monospace; letter-spacing:.08em; pointer-events:none; }
+.figma-motion-page { display:grid; gap:14px; }
+.figma-preset-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.figma-preset { display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); text-align:left; }
+.figma-preset:hover,.figma-preset.active { border-color:color-mix(in srgb,#5278df 56%,var(--line)); box-shadow:0 0 0 2px #5278df14; }
+.figma-preset strong { font-size:12px; font-weight:600; }
+.figma-preset small { flex:none; color:var(--muted); font:9px "IBM Plex Mono",monospace; }
+.figma-layout { display:grid; grid-template-columns:minmax(245px,.7fr) minmax(0,1.5fr); gap:14px; align-items:start; }
+.figma-controls { position:sticky; top:84px; }
+.figma-controls label { margin:3px 0 5px; }
+.figma-spec { display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--well); }
+.figma-spec > span { color:var(--muted); font-size:10px; }
+.figma-spec > div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.figma-spec b { overflow:hidden; color:var(--ink); font-size:11px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
+.figma-spec small { flex:none; color:var(--muted); font:9px "IBM Plex Mono",monospace; }
+.figma-right { min-width:0; }
+.figma-preview { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+.figma-preview > .panel-head { padding:15px 17px 0; }
+.figma-preview-stage { display:grid; place-items:center; min-height:310px; padding:25px; background-color:var(--well); background-image:radial-gradient(var(--grid) 1px,transparent 1px); background-size:18px 18px; }
+.figma-preview-card { width:min(100%,360px); padding:24px; border:1px solid #e8ebf0; border-radius:18px; background:#fff; color:#222938; box-shadow:0 15px 45px #202a4215; }
+.figma-card-kicker { color:#8790a0; font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
+.figma-preview-card > strong { display:block; margin:15px 0 21px; font-size:19px; }
+.figma-card-stat { display:flex; align-items:baseline; gap:9px; }
+.figma-card-stat b { font-size:42px; letter-spacing:-.06em; }
+.figma-card-stat span,.figma-preview-card > small { color:#828b9b; font-size:11px; }
+.figma-progress { height:8px; margin:15px 0 10px; overflow:hidden; border-radius:9px; background:#edf0f6; }
+.figma-progress i { display:block; width:86%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#7898f4,#5278df); }
+.figma-code-tabs { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.figma-code-tabs > button[data-code-tab] { padding:7px 12px; border:1px solid var(--line); border-radius:8px; background:var(--well); color:var(--muted); font-size:11px; }
+.figma-code-tabs > button[data-code-tab].active { background:var(--accent); color:var(--accent-ink); }
+.figma-code-tabs > button[data-code-copy] { margin-left:auto; }
+.creative-code { max-height:310px; margin:0; padding:14px; overflow:auto; border:1px solid var(--line); border-radius:10px; background:#111722; color:#dce6fa; font:10px/1.7 "IBM Plex Mono",monospace; white-space:pre; }
+.asset-workbench { display:grid; grid-template-columns:minmax(290px,390px) minmax(0,1fr); gap:16px; align-items:stretch; }
+.asset-controls,.asset-result { min-width:0; }
+.asset-controls textarea { width:100%; min-height:120px; resize:vertical; line-height:1.65; }
+.asset-prompt-presets { display:flex; gap:6px; flex-wrap:wrap; }
+.asset-prompt-presets button { padding:7px 9px; font-size:10px; }
+.asset-preview { display:grid; place-items:center; min-height:480px; padding:20px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--well); background-image:radial-gradient(var(--grid) 1px,transparent 1px); background-size:18px 18px; }
+.asset-preview img { display:block; max-width:100%; max-height:68vh; object-fit:contain; border-radius:8px; box-shadow:0 10px 34px #0002; }
+.asset-preview img[hidden],.asset-empty[hidden] { display:none; }
+.asset-empty { display:grid; justify-items:center; gap:10px; padding:24px; color:var(--muted); text-align:center; }
+.asset-empty > span { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:#5278df; font-size:22px; }
+.asset-empty b { color:var(--ink); font-size:13px; }
+.asset-empty small { max-width:250px; font-size:11px; line-height:1.7; }
+.video-export-page { display:grid; gap:16px; }
+.video-export-layout { display:grid; grid-template-columns:minmax(240px,310px) minmax(0,1fr); gap:16px; align-items:start; }
+.video-controls { min-width:0; }
+.video-canvas-wrap { width:100%; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--well); }
+.video-canvas-wrap canvas { display:block; width:100%; height:auto; }
+.video-preview-panel video { display:block; width:100%; max-height:440px; border-radius:10px; background:#10131a; }
+.video-preview-panel video[hidden] { display:none; }
+.video-code-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.video-code-grid .panel-head button { flex:none; padding:7px 10px; font-size:10px; }
+@media(max-width:1050px) {
+  .creative-studio,.asset-workbench,.video-export-layout { grid-template-columns:1fr; }
+  .studio-controls,.figma-controls,.asset-controls,.video-controls { position:static; }
+  .three-stage,.three-host { min-height:440px; }
+}
+@media(max-width:760px) {
+  .figma-layout { grid-template-columns:1fr; }
+  .figma-preset-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .figma-controls { position:static; }
+  .three-stage,.three-host { min-height:360px; }
+  .asset-preview { min-height:340px; }
+  .video-code-grid { grid-template-columns:1fr; }
+}
+@media(max-width:520px) {
+  .figma-preset { align-items:flex-start; flex-direction:column; }
+  .figma-preview-stage { min-height:270px; padding:14px; }
+  .figma-preview-card { padding:18px; }
+  .figma-card-stat b { font-size:34px; }
+  .figma-code-tabs > button[data-code-copy] { margin-left:0; }
+  .three-stage,.three-host { min-height:300px; }
+  .three-stage-label { font-size:8px; }
+  .studio-actions { align-items:stretch; }
+}

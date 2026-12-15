@@ -1,6 +1,8 @@
 import { components, componentCss, compose, curves, escapeHtml, palettes, tokens } from './library.js';
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
+import { chatEndpoint, generateHtml } from './model-api.js';
+import { assetGenerator, bindAssetGenerator, bindFigmaMotion, bindThreeStudio, bindVideoExport, figmaMotion, threeStudio, videoExport } from './creative-studio.js';
 
 const icons = {
   motion:'<path d="M3 17c5 0 3-10 9-10s4 10 9 10"/>',
@@ -12,6 +14,10 @@ const icons = {
   inspiration:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/>',
   agent:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
   upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/>',
+  three:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
+  figma:'<rect x="8" y="2" width="8" height="7" rx="4"/><rect x="8" y="9" width="8" height="7" rx="4"/><circle cx="12" cy="19" r="3"/><circle cx="19" cy="12" r="3"/>',
+  assets:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
   search:'<circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   play:'<path d="m8 5 12 7-12 7z"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
@@ -22,8 +28,12 @@ const pages = {
   inspiration:['设计灵感','DESIGN INSPIRATION','从真实内容、设计令牌、响应式变体和人机协作中整理可落地的方法，每条都能预览并交给 Agent。'],
   motion:['动效实验室','MOTION LAB','配置缓动曲线，实时检验界面过渡的节奏。'],
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
+  three:['3D 交互预览','THREE.JS PLAYGROUND','调整形体、颜色、旋转和灯光，导出截图或录制 WebM。'],
+  figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
+  assets:['图像素材生成','IMAGE ASSET STUDIO','生成适用于界面的插画、纹理和精灵图，并下载素材。'],
+  video:['视频导出','MOTION VIDEO EXPORT','把界面动效录制成视频，并查看 Remotion 与 HyperFrames 起步模板。'],
   agent:['组件 Agent','COMPOSITION AGENT','描述你的页面需求，从组件库生成可交互的预览。'],
   upload:['设计稿转 Demo','DESIGN TO DEMO','上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
 };
@@ -32,6 +42,7 @@ const icon = key => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="c
 const navLink = (id,active) => `<a href="#${id}" class="nav-item${active===id?' active':''}" ${active===id?'aria-current="page"':''}>${icon(id)}${pages[id][0]}</a>`;
 let theme = localStorage.getItem('form-theme') === 'dark' ? 'dark' : 'light';
 let toastTimer;
+let modelApiConfig = null;
 function toast(message) {
   const notice = $('#toast');
   notice.textContent = message;
@@ -56,6 +67,26 @@ function setTheme() {
 }
 $('#theme').onclick = () => {theme = theme === 'light' ? 'dark' : 'light';setTheme();};
 setTheme();
+const apiDialog=$('#api-dialog');
+const apiForm=$('#api-form');
+const apiStatus=$('#api-status');
+$('#api-settings').onclick=()=>apiDialog.showModal();
+$('#api-cancel').onclick=()=>apiDialog.close();
+$('#api-clear').onclick=()=>{modelApiConfig=null;apiForm.reset();$('#api-clear').hidden=true;apiStatus.hidden=false;apiStatus.textContent='已清除 API 设置。';};
+apiForm.onsubmit=event=>{
+  event.preventDefault();
+  const fields=new FormData(apiForm);
+  try {
+    const endpoint=chatEndpoint(String(fields.get('endpoint')||'').trim());
+    const model=String(fields.get('model')||'').trim();
+    const key=String(fields.get('key')||'').trim();
+    if(!model||!key)throw new Error('请填写模型名称和 API 密钥。');
+    modelApiConfig={endpoint,model,key};
+    apiStatus.hidden=false;apiStatus.textContent='设置已保存到当前页面内存。';
+    $('#api-clear').hidden=false;
+    apiDialog.close();
+  } catch(error) {apiStatus.hidden=false;apiStatus.textContent=error.message;}
+};
 const style = document.createElement('style');
 style.textContent = componentCss;
 document.head.append(style);
@@ -265,12 +296,19 @@ function bindAgent() {
     frame.srcdoc='';
     status.textContent='正在组合组件…';
     try {
-      const result = await api('/api/compose',{requirements:$('#requirements').value});
-      if (!result.html) {status.textContent='没有找到匹配的组件。可以尝试描述登录、数据概览、待办任务或偏好设置。';return;}
-      frame.srcdoc=result.html;
-      status.textContent=result.title;
+      let htmlResult,title;
+      if(modelApiConfig){
+        htmlResult=await generateHtml(modelApiConfig,'你是 FORM UI Studio 的页面生成助手。以简约浅色界面为主，用少量蓝色作为辅助色。优先使用语义化 HTML 和 CSS，生成适配移动端的完整页面。', $('#requirements').value.trim());
+        title='AI 预览 · '+modelApiConfig.model;
+      }else{
+        const result=await api('/api/compose',{requirements:$('#requirements').value});
+        htmlResult=result.html;title=result.title;
+      }
+      if (!htmlResult) {status.textContent='没有找到匹配的组件。可以尝试描述登录、数据概览、待办任务或偏好设置。';return;}
+      frame.srcdoc=htmlResult;
+      status.textContent=title;
       copyDemo.disabled=false;
-      copyDemo.onclick=()=>copy(result.html);
+      copyDemo.onclick=()=>copy(htmlResult);
     } catch(error) {status.textContent=error.message;}
     finally {button.disabled=false;}
   };
@@ -326,13 +364,13 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],colors:[colors,bindColors],components:[catalog,bindCatalog],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,bindAssetGenerator],video:[videoExport,bindVideoExport],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0];
   const page=Object.hasOwn(pages,requested)?requested:'motion';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion','motion-gallery','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion','motion-gallery','figma','three','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','video','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;

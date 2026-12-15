@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FORM / UI Studio</title>
-<link rel="stylesheet" href="./style.css?v=nav-top-2">
-<link rel="stylesheet" href="./stringer.css">
-<link rel="stylesheet" href="./motion-library.css?v=1">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/stringer.css">
+<link rel="stylesheet" href="/motion-library.css?v=1">
+<link rel="stylesheet" href="/creative-studio.css">
 </head>
 <body>
 <div class="shell">
@@ -14,7 +15,7 @@
   <a class="brand" href="#motion"><span class="mark">◈</span><span>FORM<small> / UI STUDIO</small></span></a>
   <div class="nav-label">LIBRARY</div>
   <nav id="nav"></nav>
-  <div class="side-bottom"><div class="connection" id="connection"><i></i>MCP 接口可用</div><span class="version">V 1.0</span></div>
+  <div class="side-bottom"><div class="connection"><i></i>MCP 接口可用</div><span class="version">V 1.0</span></div>
 </aside>
 <div class="workspace">
 <header class="topbar"><div class="crumb"><span class="crumb-origin">FORM / UI LIBRARY</span><span> / </span><strong id="crumb"></strong></div><div class="topbar-actions"><button class="quiet search-trigger" id="command"><span>⌕</span> 搜索组件、颜色与动效 <kbd>⌘ K</kbd></button><button type="button" class="secondary api-trigger" id="api-settings" aria-haspopup="dialog">API 设置</button><button class="theme" id="theme" aria-label="切换明暗主题">◐</button></div></header>
@@ -25,9 +26,9 @@
 <dialog id="api-dialog" aria-labelledby="api-title">
   <form id="api-form" class="stack">
     <h2 id="api-title">自定义 API</h2>
-    <p>使用支持 Chat Completions 的 OpenAI 兼容 API。服务商须允许本站跨域请求，设计稿生成需要支持图片输入的模型。</p>
-    <label>API 地址<input name="endpoint" type="url" placeholder="https://api.openai.com/v1" required></label>
-    <label>模型<input name="model" type="text" placeholder="gpt-4.1-mini" required></label>
+    <p>填写支持 Chat Completions 的 OpenAI 兼容 API，例如 DeepSeek。此设置用于组件 Agent；图像素材生成需要单独的 OpenAI Images API Key。</p>
+    <label>API 地址<input name="endpoint" type="url" placeholder="https://api.deepseek.com" required></label>
+    <label>模型<input name="model" type="text" placeholder="deepseek-chat" required></label>
     <label>API 密钥<input name="key" type="password" autocomplete="off" spellcheck="false" required></label>
     <p>密钥仅在当前页面内存中保留，刷新后清除。</p>
     <p id="api-status" role="status" hidden></p>
@@ -35,6 +36,6 @@
   </form>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
