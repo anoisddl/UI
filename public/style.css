@@ -70,7 +70,7 @@ button:disabled { opacity: .48; cursor: default; }
   font-family: var(--display); font-size: 20px;
 }
 .nav-label, .nav-group-title { color: var(--muted); font: 10px "IBM Plex Mono", monospace; letter-spacing: .12em; }
-.nav-label { margin: 40px 10px 14px; }
+.nav-label { margin: 16px 10px 14px; }
 nav { display: grid; gap: 4px; }
 .nav-group-title { padding: 13px 10px 5px; }
 .create-group { margin-top: 18px; }
