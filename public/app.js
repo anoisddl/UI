@@ -3,9 +3,11 @@ import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLi
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
+import { bindDesignSkills, designSkillsPage } from './design-skills.js';
 
 const icons = {
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
+  skills:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="19" r="2"/>',
   colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
   components:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   styles:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
@@ -23,6 +25,7 @@ const pages = {
   styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','从真实内容、设计令牌、响应式变体和人机协作中整理可落地的方法，每条都能预览并交给 Agent。'],
+  skills:['设计 Skill','DESIGN SKILLS','浏览效果、着色器与生成图形相关的设计技能。'],
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
@@ -417,13 +420,13 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],skills:[designSkillsPage,bindDesignSkills],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0];
   const page=Object.hasOwn(pages,requested)?requested:'styles';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','skills','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · FORM UI Studio';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
