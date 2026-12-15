@@ -198,17 +198,43 @@ export const motionItems = categories.flatMap((category, categoryIndex) => categ
   duration: 160 + ((index * 31 + categoryIndex * 17) % 9) * 20,
   effect: effects[(index + categoryIndex * 3) % effects.length],
   scene: scenes[category.id]
-})).map(item => ({...item, preview: item.scene(item, Number(item.id.split('-')[1]) - 1)})));
+})).map(item => ({
+  ...item,
+  preview: item.scene(item, Number(item.id.split('-')[1]) - 1),
+  visualIndex: (item.number - 1) % 12
+})));
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function showcase(item) {
+  const album = ['Low Tide Lanterns','Amber Hours','Violet Static','North Glass'][item.number % 4];
+  const project = ['Quiet Objects','Soft Geometry','Field Notes','Afterglow'][item.number % 4];
+  const visual = [
+    `<div class="showcase showcase--portfolio"><div class="portfolio-screen"><div class="portfolio-head"><span><i></i> PORTFOLIO VALUE</span><small>Past 30 days</small></div><div class="portfolio-total"><small>$</small><strong>45,208</strong><span>.60</span></div><div class="portfolio-change"><b>‹ −1.24%</b><span>−$579.95</span></div><svg class="portfolio-chart" viewBox="0 0 320 95" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="portfolio-fill-${item.number}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f08b75" stop-opacity=".2"/><stop offset="1" stop-color="#f08b75" stop-opacity="0"/></linearGradient></defs><path class="portfolio-area" style="fill:url(#portfolio-fill-${item.number})" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56 V95 H0Z"/><path class="portfolio-line" d="M0 31 C20 20 23 50 46 34 S73 53 95 38 S119 55 145 44 S178 69 205 56 S241 70 267 61 S294 42 320 56"/><circle cx="320" cy="56" r="4"/></svg><div class="portfolio-range"><span>1D</span><span>1W</span><b>1M</b></div></div></div>`,
+    `<div class="showcase showcase--lock"><div class="lock-phone"><i class="lock-island"></i><span class="lock-date">Sat 12 Oct</span><strong class="lock-time">7:08</strong><div class="lock-landscape"><i></i><i></i><i></i></div><div class="lock-shortcuts"><b>◉</b><span>SWIPE UP TO UNLOCK</span><b>◈</b></div><i class="lock-home"></i></div></div>`,
+    `<div class="showcase showcase--metal"><div class="metal-object"><i></i><b></b></div><span class="metal-caption">LIQUID METAL / 03</span></div>`,
+    `<div class="showcase showcase--orb"><div class="blue-orb"><i></i><b></b></div></div>`,
+    `<div class="showcase showcase--map"><div class="map-canvas"><i class="map-park"></i><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path class="route-shadow" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><path class="map-route" d="M60 185 L60 142 L111 142 L111 80 L204 80 L204 44 L257 44"/><circle cx="60" cy="185" r="5"/><circle cx="257" cy="44" r="5"/></svg><span class="map-place">● Atelier Quay</span><span class="map-compass">↗</span></div><div class="map-arrival"><div><strong>12 min</strong><span>3.4 km<br>Arrive 9:42 · Fastest route</span></div><span class="map-go">Go ↗</span></div></div>`,
+    `<div class="showcase showcase--flight"><div class="flight-board"><div class="flight-meta"><span>✈ BOARDING PASS</span><span>DEP · T2 · NONSTOP</span></div><div class="flight-dest"><div><small>FROM</small><strong>SFO</strong></div><b>✈</b><div><small>TO</small><strong>JFK</strong></div></div><div class="flight-facts"><span>FLIGHT<b>QN417</b></span><span>DEPARTS<b>17:05</b></span><span>GATE<b>B22</b></span><span>ZONE<b>2</b></span></div><div class="flight-status">ON TIME <span>SEAT&nbsp; 14A</span></div><div class="flight-checkin">Check in&nbsp; →</div></div></div>`,
+    `<div class="showcase showcase--music"><div class="music-header"><small>THU · DUSK SESSION</small><span>● 3 new</span></div><h3>Evening Shelf</h3><div class="music-now"><div class="album-cover"><i></i></div><div><small>▥ NOW PLAYING</small><b>${album}</b><span>Halden Coast · Soft Hours</span><i class="music-progress"><b></b></i></div><span class="music-play">✓</span></div><div class="music-albums"><div><i></i><b>Amber Hours</b><small>12 frames</small></div><div><i></i><b>Violet Static</b><small>8 tracks</small></div><div><i></i><b>North Glass</b><small>21 frames</small></div></div></div>`,
+    `<div class="showcase showcase--beam"><div class="beam-screen"><div class="beam-button"><i></i><span>touch beam</span></div><div class="beam-glow"></div></div></div>`,
+    `<div class="showcase showcase--weather"><div class="weather-card"><div class="weather-sky"><small>Sunset · 19:52</small><i class="weather-sun"></i><span>21°</span><b class="weather-horizon"></b></div><div class="weather-foot"><div><strong>Santorini</strong><small>Clear · H 23° &nbsp; L 17°</small></div><span>☼　☁　◉</span></div></div></div>`,
+    `<div class="showcase showcase--wallet"><div class="wallet-phone"><div class="wallet-brand"><span>Sage · Travel</span><i></i></div><strong>$8,214<small>.09</small></strong><div class="bank-card"><span>◉ SAGE <small>TRAVEL</small></span><b>·· 9026</b><small>AVERY LINDQVIST<br>VALID 09/29</small></div><div class="wallet-row"><i>▰</i><span>Fernhollow Lodge<small>Mon · 2 nights</small></span><b>−$318.00</b></div><div class="wallet-row"><i>✈</i><span>Fare refund · Route 12<small>Sun · settled</small></span><b>+$84.20</b></div></div></div>`,
+    `<div class="showcase showcase--ticket"><div class="ticket-card"><div class="ticket-top"><span>SAT<br><b>14</b></span><small>E-ticket</small></div><h3>Evening Session</h3><p>Sat 14 Jun · 19:30 · Hall B</p><hr><div class="ticket-entry"><span>General admission<br><small>$24 each</small></span><div><b>−</b> 4 <b>＋</b></div></div><div class="ticket-total"><small>Subtotal</small><strong>$96<small>.00</small></strong></div></div></div>`,
+    `<div class="showcase showcase--collection"><div class="collection-panel"><div class="collection-kicker">INDEX · 4 WORKS</div><div class="collection-title"><b>${project}</b><span>▦　☷</span></div>${['Ember Vessel','Tidal Study','Moss Relief','Gilt Fragment'].map((name,index)=>`<div class="collection-item"><i class="collection-art collection-art--${index}"></i><span><b>${name}</b><small>${['Fired clay · 2023','Pigment on linen','Carved ash · 2024','Brass leaf, plaster'][index]}</small></span><small>N° ${String(7+index*5).padStart(2,'0')}　›</small></div>`).join('')}</div></div>`,
+    `<div class="showcase showcase--glass"><div class="glass-orb"><i></i><b></b><span>✦</span></div><small>DRAG TO REFRACT</small></div>`
+  ];
+  const gesture = item.categoryId === 'gestures' ? `<div class="gesture-rail" aria-label="拖动预览滑块"><span>DRAG TO PLAY</span><i><b></b></i></div>` : '';
+  return `${visual[item.visualIndex]}${gesture}`;
 }
 
 function card(item) {
   const accent = ['#5477e8','#b16e53','#57856e','#946ab7','#c18449'][item.number % 5];
   return `<article class="motion-card" data-motion-id="${item.id}" style="--motion-accent:${accent};--motion-time:${item.duration}ms">
     <div class="motion-card-preview" data-scene="${item.categoryId}">
-      <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="button" tabindex="0" aria-pressed="false" aria-label="试玩 ${escapeHtml(item.title)}">${item.preview}</div>
+      <div class="motion-preview-target" data-motion-demo="${item.id}" data-effect="${item.effect}" data-scene="${item.categoryId}" role="button" tabindex="0" aria-pressed="false" aria-label="试玩 ${escapeHtml(item.title)}">${showcase(item)}</div>
       <button type="button" class="motion-replay" data-motion-replay="${item.id}" aria-label="重播 ${escapeHtml(item.title)}">↻</button>
     </div>
     <div class="motion-card-info">
@@ -326,9 +352,10 @@ export function bindMotionGallery(copy) {
   }
 
   function updateGesture(target, event) {
-    const track = target.querySelector('.micro-slider > div');
+    const track = target.querySelector('.gesture-rail > i');
     if (!track) return;
     const bounds = track.getBoundingClientRect();
+    if (!bounds.width) return;
     const progress = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
     target.style.setProperty('--gesture-progress', `${(progress * 100).toFixed(1)}%`);
     target.classList.add('is-active');
@@ -383,6 +410,7 @@ export function bindMotionGallery(copy) {
   };
   let draggingDemo = null;
   grid.onpointerdown = event => {
+    if (!event.target.closest('.gesture-rail')) return;
     const demo = event.target.closest('[data-motion-demo][data-scene="gestures"]');
     if (!demo) return;
     draggingDemo = demo;
