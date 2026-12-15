@@ -48,3 +48,38 @@ export async function generateHtml(config, instructions, content) {
   if (!head.test(html) || !/<\/html>$/i.test(html)) throw new Error('模型未返回完整的 HTML，请重试。');
   return html.replace(head, opening => opening + '<meta charset="utf-8">' + previewPolicy);
 }
+
+export async function classifyMaterial(config, {title = '', sourceUrl = '', imageData = ''} = {}) {
+  if (!config) throw new Error('请先在右上角 API 设置中配置支持视觉输入的模型。');
+  const content = [{type:'text',text:`素材标题：${title || '未命名'}\n来源网址：${sourceUrl || '无'}\n请判断素材最适合归入哪个分类，并返回 JSON：{"category":"inspiration|motion|styles","tags":["标签"],"summary":"一句话说明"}。分类含义：inspiration=设计灵感/参考，motion=交互动效/转场，styles=UI风格/配色/界面设计。只返回 JSON。`}];
+  if (imageData) content.push({type:'image_url',image_url:{url:imageData,detail:'low'}});
+  let response;
+  try {
+    response = await fetch(config.endpoint, {
+      method:'POST', credentials:'omit', redirect:'error',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+config.key},
+      body:JSON.stringify({model:config.model,messages:[
+        {role:'system',content:'你是视觉素材管理员。根据图片和标题归类素材，输出符合要求的 JSON，不要猜测图片中不存在的内容。'},
+        {role:'user',content}
+      ]}),
+      signal:AbortSignal.timeout(45000)
+    });
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('视觉分类请求超时。');
+    throw new Error('无法连接当前 API；也可以使用关键词推荐或手动选择分类。');
+  }
+  if (!response.ok) throw new Error(`视觉分类 API 请求失败（HTTP ${response.status}）。`);
+  const payload = await response.json().catch(() => null);
+  const message = payload?.choices?.[0]?.message?.content;
+  const text = typeof message === 'string' ? message : Array.isArray(message) ? message.map(part => part.text || '').join('') : '';
+  const json = text.match(/\{[\s\S]*\}/)?.[0];
+  if (!json) throw new Error('模型没有返回有效的分类结果。');
+  const result = JSON.parse(json);
+  const categories = new Set(['inspiration','motion','styles']);
+  if (!categories.has(result.category)) throw new Error('模型返回了未知分类。');
+  return {
+    category:result.category,
+    tags:Array.isArray(result.tags) ? result.tags.map(tag => String(tag).trim().slice(0,32)).filter(Boolean).slice(0,8) : [],
+    summary:String(result.summary || '').trim().slice(0,300)
+  };
+}
