@@ -15,10 +15,10 @@ npm start
 - **设计词汇**整理 105 个界面设计术语，提供中文说明、界面示例和可复制的 Agent 提示词。
 - **设计灵感**整理 6 个可落地的界面工作方法，提供分类搜索、交互预览、适用场景和可复制的 Agent 提示词。
 - **交互动效库**收录 100 个原创移动端交互样例，按场景和平台筛选，可逐条重播并查看说明。
-- **自定义模型 API**支持 OpenAI 兼容的 Chat Completions 服务，可为组件 Agent 配置 DeepSeek。密钥仅保存在当前页面内存中；未配置时使用站内组件组合逻辑。
+- **自定义模型 API**支持 OpenAI 兼容的 Chat Completions 服务，可为组件 Agent 和素材 HTML 生成配置 DeepSeek。密钥仅保存在当前页面内存中；未配置时组件 Agent 使用站内组合逻辑。
 - **Three.js 交互预览**可切换 3D 形体、调颜色和灯光，拖动旋转，并保存 PNG 或录制 WebM。Three.js 从 jsDelivr CDN 加载。
 - **Figma 动效代码**可调整动效时长、缓动与位移，预览后复制 CSS keyframes 或 React/Framer Motion 代码；参数需从 Figma 原型中手动填写。
-- **图像素材生成**通过 OpenAI Images API 生成插画、纹理或精灵图。需要单独提供 OpenAI API Key；密钥仅保留在当前页面内存中，并由站点后端转发，不写入站点存储。DeepSeek Chat API 不提供图像生成。
+- **素材 HTML 生成**使用自定义模型 API 把素材描述渲染成可预览、可下载的 HTML/CSS 与内联 SVG，不调用图像生成接口。支持正方形、横向和纵向预览比例。
 - **组件 Agent**根据中文或英文的场景关键词、主题色和明暗偏好生成可交互预览，可复制或下载 HTML，也可将当前预览录制为 WebM。视频在浏览器本地生成；网页和 MCP 调用共用组件组合逻辑。登录实例验证表单输入。
 - **设计稿转 Demo**接受最大 8 MB 的 SVG、PNG、JPEG、WebP、GIF 或 AVIF。页面将原始图像嵌入可独立打开的 HTML。上传稿件不会转换为可编辑或可交互的组件。
 

@@ -32,7 +32,7 @@ const pages = {
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
   components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
-  assets:['图像素材生成','IMAGE ASSET STUDIO','生成适用于界面的插画、纹理和精灵图，并下载素材。'],
+  assets:['素材 HTML 生成','HTML ASSET STUDIO','用 DeepSeek 生成可编辑的图标、纹理与界面素材 HTML，并在站内预览。'],
   agent:['组件 Agent','COMPOSITION AGENT','描述页面需求，生成可交互预览，并导出代码或录制视频。'],
   upload:['设计稿转 Demo','DESIGN TO DEMO','上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
 };
@@ -514,7 +514,7 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,bindAssetGenerator],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],motion:[motion,bindMotion],'motion-gallery':[motionGallery,bindMotionGallery],three:[threeStudio,bindThreeStudio],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0];
   const page=Object.hasOwn(pages,requested)?requested:'motion';

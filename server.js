@@ -70,21 +70,6 @@ export async function route(request,response) {
       const result = compose(requirements);
       return json(response,200,result);
     }
-    if (request.method === 'POST' && path === '/api/images') {
-      const apiKey=(request.headers.authorization||'').replace(/^Bearer\s+/i,'').trim();
-      if (!apiKey.startsWith('sk-') || apiKey.length>512) return json(response,401,{error:{message:'请提供有效的 OpenAI API Key。'}});
-      const input=await body(request,16*1024);
-      const sizes=new Set(['1024x1024','1536x1024','1024x1536']);
-      const qualities=new Set(['low','medium','high']);
-      if(typeof input?.prompt!=='string'||!input.prompt.trim()||input.prompt.length>3000)return json(response,400,{error:{message:'请填写不超过 3000 字的图像描述。'}});
-      if(!sizes.has(input.size)||!qualities.has(input.quality))return json(response,400,{error:{message:'图像尺寸或质量选项无效。'}});
-      try {
-        const upstream=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt:input.prompt,size:input.size,quality:input.quality,n:1})});
-        const result=await upstream.text();
-        response.writeHead(upstream.status,{'Content-Type':upstream.headers.get('content-type')||'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
-        return response.end(result);
-      } catch { return json(response,502,{error:{message:'无法连接 OpenAI Images API，请稍后重试。'}}); }
-    }
     if (request.method === 'POST' && path === '/api/demos') {
       const input = await body(request,Math.ceil(maxUpload * 4 / 3) + 4096);
       const html = uploadHtml(input);

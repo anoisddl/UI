@@ -99,19 +99,6 @@ async function route(request,env) {
       return json(compose(input.requirements));
     } catch(error) { return json({error:error.message},error.status||400); }
   }
-  if(path==='/api/images'&&request.method==='POST') {
-    const apiKey=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'').trim();
-    if(!apiKey.startsWith('sk-')||apiKey.length>512)return json({error:{message:'请提供有效的 OpenAI API Key。'}},401,{'Cache-Control':'no-store'});
-    try {
-      const input=await readJson(request,16*1024);
-      const sizes=['1024x1024','1536x1024','1024x1536'];
-      const qualities=['low','medium','high'];
-      if(typeof input?.prompt!=='string'||!input.prompt.trim()||input.prompt.length>3000)return json({error:{message:'请填写不超过 3000 字的图像描述。'}},400,{'Cache-Control':'no-store'});
-      if(!sizes.includes(input.size)||!qualities.includes(input.quality))return json({error:{message:'图像尺寸或质量选项无效。'}},400,{'Cache-Control':'no-store'});
-      const upstream=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt:input.prompt,size:input.size,quality:input.quality,n:1})});
-      return new Response(upstream.body,{status:upstream.status,headers:{'Content-Type':upstream.headers.get('content-type')||'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-    } catch(error) { return json({error:{message:error.message||'图像生成请求失败。'}},error.status||502,{'Cache-Control':'no-store'}); }
-  }
   if(path==='/api/demos'&&request.method==='POST') {
     try {
       const input=await readJson(request,Math.ceil(MAX_UPLOAD*4/3)+4096);

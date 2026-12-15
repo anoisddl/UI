@@ -1,3 +1,5 @@
+import { generateHtml } from './model-api.js';
+
 const html = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const copyValue = async value => navigator.clipboard.writeText(value);
 
@@ -163,54 +165,51 @@ export function bindFigmaMotion() {
   refresh();replay();
 }
 
-let imageApiKey='';
-let generatedImageUrl='';
 export function assetGenerator() {
   return `<div class="asset-workbench">
-    <section class="panel panel-pad stack asset-controls"><div class="panel-head"><h2>素材描述</h2><span class="studio-badge">OPENAI IMAGES</span></div>
-      <label>图像 API Key<input id="image-api-key" type="password" autocomplete="off" placeholder="sk-…" value="${imageApiKey ? '••••••••••••' : ''}"></label>
-      <div class="studio-actions"><button class="secondary" id="image-key-clear">清除密钥</button><span class="studio-hint">仅在本页内存使用，不会保存。</span></div>
-      <label>生成内容<textarea id="image-prompt" rows="5" maxlength="3000" placeholder="例如：为浅色健康应用生成一组简洁的太阳与天气图标，透明背景，柔和蓝色描边…"></textarea></label>
-      <div class="asset-prompt-presets"><button class="secondary" data-asset-prompt="一组适用于浅色 UI 的 3D 玻璃质感天气图标，简洁轮廓，柔和蓝白配色，干净纯色背景。">天气图标</button><button class="secondary" data-asset-prompt="一张细腻的浅蓝色纸张纤维纹理，低对比、无文字、可平铺，用作 UI 卡片背景。">浅色纹理</button><button class="secondary" data-asset-prompt="一张可爱的像素风小植物角色精灵图，8 列 9 行网格，透明背景，角色尺寸统一。">精灵图</button></div>
-      <label>画面比例<select id="image-size"><option value="1024x1024">正方形 · 1:1</option><option value="1536x1024">横向 · 3:2</option><option value="1024x1536">纵向 · 2:3</option></select></label>
-      <label>生成质量<select id="image-quality"><option value="medium">标准</option><option value="high">高</option><option value="low">快速草图</option></select></label>
-      <button class="primary" id="image-generate">生成图像</button><p id="image-status" class="studio-status" role="status">需要 OpenAI Images API Key。DeepSeek 的 Chat API 不提供图像生成。</p>
-      <p class="studio-hint">图像生成会按 OpenAI API 用量计费。Key 会通过当前站点转发后端请求，不会写入站点存储。</p>
+    <section class="panel panel-pad stack asset-controls"><div class="panel-head"><h2>素材描述</h2><span class="studio-badge">DEEPSEEK · HTML</span></div>
+      <label>描述你要的素材<textarea id="asset-prompt" rows="5" maxlength="3000" placeholder="例如：为浅色天气应用设计一组太阳、云朵和雨滴图标，使用柔和蓝白配色和清晰的线条风格。"></textarea></label>
+      <div class="asset-prompt-presets"><button class="secondary" data-asset-prompt="设计一组适用于浅色天气应用的太阳、云朵和雨滴图标，柔和蓝白配色，统一线宽，放在简洁的预览卡片中。">天气图标</button><button class="secondary" data-asset-prompt="设计一张可以用作 UI 卡片背景的浅蓝色纹理展示，低对比、无文字，用 CSS 渐变和细线表现纸张纤维感。">浅色纹理</button><button class="secondary" data-asset-prompt="设计一个 8 列 9 行的像素风小植物精灵图展示，每个格子尺寸一致，用 HTML、CSS 和内联 SVG 绘制，不引用图片文件。">精灵图</button></div>
+      <label>预览比例<select id="asset-ratio"><option value="1:1">正方形 · 1:1</option><option value="16:9" selected>横向 · 16:9</option><option value="9:16">纵向 · 9:16</option></select></label>
+      <button class="primary" id="asset-generate">生成素材 HTML</button><p id="asset-status" class="studio-status" role="status">请先在右上角「API 设置」配置 DeepSeek 或其他兼容模型。</p>
+      <p class="studio-hint">生成结果是可编辑的 HTML/CSS 和内联 SVG，不会请求图像生成服务。模型密钥沿用 API 设置，仅保留在当前页面内存。</p>
     </section>
-    <section class="panel panel-pad stack asset-result"><div class="panel-head"><h2>素材预览</h2><a class="secondary" id="image-download" hidden download="form-ui-asset.png">下载 PNG</a></div><div class="asset-preview" id="asset-preview"><div class="asset-empty" id="asset-empty"><span>✦</span><b>生成的素材会显示在这里</b><small>生成后可以保存并放进你的设计稿或 Demo。</small></div><img id="generated-asset" alt="生成的 UI 设计素材" hidden></div></section>
+    <section class="panel panel-pad stack asset-result"><div class="panel-head"><h2>HTML 预览</h2><div class="agent-code-actions"><button class="secondary" id="asset-copy" disabled>复制 HTML</button><button class="secondary" id="asset-download" disabled>下载 HTML</button></div></div><div class="asset-preview" id="asset-preview" data-ratio="16:9"><div class="asset-empty" id="asset-empty"><span>✦</span><b>生成的素材会显示在这里</b><small>用 API 设置中的 DeepSeek 将描述转换为可预览的 HTML。</small></div><iframe id="asset-frame" title="素材 HTML 预览" sandbox="" hidden></iframe></div></section>
   </div>`;
 }
 
-export function bindAssetGenerator() {
-  const keyInput=document.querySelector('#image-api-key');
-  const prompt=document.querySelector('#image-prompt');
-  const button=document.querySelector('#image-generate');
-  const status=document.querySelector('#image-status');
-  const image=document.querySelector('#generated-asset');
-  const download=document.querySelector('#image-download');
-  if(imageApiKey)keyInput.value=imageApiKey;
-  keyInput.oninput=()=>{imageApiKey=keyInput.value.trim();};
-  document.querySelector('#image-key-clear').onclick=()=>{imageApiKey='';keyInput.value='';status.textContent='密钥已清除。';};
+export function bindAssetGenerator(getModelConfig) {
+  const prompt=document.querySelector('#asset-prompt');
+  const button=document.querySelector('#asset-generate');
+  const status=document.querySelector('#asset-status');
+  const preview=document.querySelector('#asset-preview');
+  const frame=document.querySelector('#asset-frame');
+  const copy=document.querySelector('#asset-copy');
+  const download=document.querySelector('#asset-download');
+  let generatedHtml='';
+  let downloadUrl='';
   document.querySelectorAll('[data-asset-prompt]').forEach(chip=>chip.onclick=()=>{prompt.value=chip.dataset.assetPrompt;prompt.focus();});
-  button.onclick=async()=>{
-    imageApiKey=keyInput.value.trim();
-    const text=prompt.value.trim();
-    if(!imageApiKey){status.textContent='请先粘贴 OpenAI API Key。';keyInput.focus();return;}
-    if(!text){status.textContent='请先描述要生成的素材。';prompt.focus();return;}
-    button.disabled=true;button.textContent='正在生成…';status.textContent='正在调用 OpenAI Images API，通常需要几十秒。';download.hidden=true;image.hidden=true;
-    try{
-      const response=await fetch('/api/images',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${imageApiKey}`},body:JSON.stringify({prompt:text,size:document.querySelector('#image-size').value,quality:document.querySelector('#image-quality').value})});
-      const result=await response.json();
-      if(!response.ok)throw new Error(result.error?.message||result.message||`图像生成失败（${response.status}）`);
-      const first=result.data?.[0];
-      if(first?.b64_json){generatedImageUrl=`data:image/png;base64,${first.b64_json}`;}
-      else if(first?.url){generatedImageUrl=first.url;}
-      else throw new Error('接口未返回图像。请检查模型权限和 API 账户余额。');
-      image.src=generatedImageUrl;image.hidden=false;document.querySelector('#asset-empty').hidden=true;download.href=generatedImageUrl;download.hidden=false;status.textContent='素材已生成。';
-    }catch(error){status.textContent=error.message.includes('Failed to fetch')?'请求失败。请检查站点连接和 API 配置。':error.message;}
-    finally{button.disabled=false;button.textContent='再生成一张';}
+  document.querySelector('#asset-ratio').onchange=event=>{preview.dataset.ratio=event.target.value;};
+  copy.onclick=async()=>{try{await copyValue(generatedHtml);copy.textContent='已复制';}catch{copy.textContent='复制失败';}};
+  download.onclick=()=>{
+    if(downloadUrl)URL.revokeObjectURL(downloadUrl);
+    downloadUrl=URL.createObjectURL(new Blob([generatedHtml],{type:'text/html;charset=utf-8'}));
+    const link=document.createElement('a');link.href=downloadUrl;link.download='form-ui-asset.html';link.click();
+    window.setTimeout(()=>{if(downloadUrl){URL.revokeObjectURL(downloadUrl);downloadUrl='';}},60000);
   };
-  if(generatedImageUrl){image.src=generatedImageUrl;image.hidden=false;document.querySelector('#asset-empty').hidden=true;download.href=generatedImageUrl;download.hidden=false;}
-  if(download.hidden)button.textContent='生成图像';
+  button.onclick=async()=>{
+    const config=getModelConfig?.();
+    const description=prompt.value.trim();
+    if(!config){status.textContent='请先打开右上角「API 设置」，填写 DeepSeek 的 API 地址、模型和密钥。';return;}
+    if(!description){status.textContent='请先描述要生成的素材。';prompt.focus();return;}
+    button.disabled=true;button.textContent='正在生成…';status.textContent='正在请求 '+config.model+' 生成 HTML…';
+    copy.disabled=true;download.disabled=true;frame.hidden=true;document.querySelector('#asset-empty').hidden=false;
+    try{
+      generatedHtml=await generateHtml(config,'你是 FORM UI Studio 的 HTML 素材设计助手。根据用户描述制作一份完整、精致、适合直接预览的 HTML 素材页。画布以浅色和少量蓝色为主，突出素材本身；可使用 CSS 图形、渐变和内联 SVG 绘制图标、纹理或精灵图。禁止生成或引用 PNG/JPEG/WebP 图片，不要使用外部资源。',description);
+      frame.srcdoc=generatedHtml;frame.hidden=false;document.querySelector('#asset-empty').hidden=true;
+      copy.disabled=false;download.disabled=false;status.textContent='HTML 素材已生成 · '+config.model;
+    }catch(error){status.textContent=error.message;}
+    finally{button.disabled=false;button.textContent='重新生成';}
+  };
 }
 
