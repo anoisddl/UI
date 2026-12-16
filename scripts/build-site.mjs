@@ -10,6 +10,7 @@ const assetFiles={
   '/motion-library.css':['public/motion-library.css','text/css'],
   '/creative-studio.css':['public/creative-studio.css','text/css'],
   '/design-skills.css':['public/design-skills.css','text/css'],
+  '/sound-effects.css':['public/sound-effects.css','text/css'],
   '/app.js':['public/app.js','text/javascript'],
   '/model-api.js':['public/model-api.js','text/javascript'],
   '/motion-library.js':['public/motion-library.js','text/javascript'],
@@ -19,6 +20,7 @@ const assetFiles={
   '/reference-pages.js':['public/reference-pages.js','text/javascript'],
   '/style-catalog.js':['public/style-catalog.js','text/javascript'],
   '/design-skills.js':['public/design-skills.js','text/javascript'],
+  '/sound-effects.js':['public/sound-effects.js','text/javascript'],
   '/assets/inspiration/light-glow-01.png':['public/assets/inspiration/light-glow-01.png','image/png'],
   '/assets/inspiration/light-glow-02.png':['public/assets/inspiration/light-glow-02.png','image/png'],
   '/assets/inspiration/light-glow-03.png':['public/assets/inspiration/light-glow-03.png','image/png']
