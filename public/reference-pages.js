@@ -497,7 +497,7 @@ function aestheticGallery() {
   ).join('') + '</div>';
 }
 
-function inspiration() {
+export function inspiration() {
   return '<nav class="inspo-section-tabs" aria-label="设计灵感板块">' +
     '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
