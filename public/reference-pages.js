@@ -484,29 +484,36 @@ function inspirationDetail(item) {
 }
 
 const aestheticImages = [
-  {id:'light-glow-01',number:'01',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',src:'/assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
-  {id:'light-glow-02',number:'02',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',src:'/assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
-  {id:'light-glow-03',number:'03',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',src:'/assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'}
+  {id:'light-glow-01',number:'01',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',scenarios:'产品介绍卡片、文件上传进度、品牌与产品展示。',focus:'让不同光色承担明确的视觉角色；把高亮集中在关键操作和主体物件周围，文字区域保持清楚。',prompt:'请为深色产品界面加入克制的局部光效：以近黑或深蓝为底，用紫蓝渐变点亮主视觉和关键操作；保留清晰的文字对比，避免整张卡片均匀泛光。',src:'/assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
+  {id:'light-glow-02',number:'02',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',scenarios:'运动数据卡片、地图导航、进度与方向提示。',focus:'先确定一个视觉焦点，再让光束顺着阅读和移动方向延展；主数字清楚，背景亮度逐渐衰减。',prompt:'请用局部暖橙聚光强调界面中的一个重点，例如步数或导航方向。让光源从焦点附近向外衰减，保持暗色区域承载文字，并避免光束遮住数据。',src:'/assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
+  {id:'light-glow-03',number:'03',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',scenarios:'增长与转化指标、数据概览、图表趋势卡片。',focus:'暖色用于需要关注的变化，冷色用于稳定趋势；让亮度集中在关键数字、曲线节点和当前状态。',prompt:'请在深色数据面板中用暖橙强调增长指标，用冷蓝表达稳定趋势。渐变只出现在卡片局部与图表焦点，正文和小字号保持高对比。',src:'/assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'}
 ];
 
 function aestheticGallery() {
   return '<div class="aesthetic-grid">' + aestheticImages.map(image =>
-    '<article class="aesthetic-card"><button type="button" class="aesthetic-image-button" data-aesthetic-image="' + safe(image.id) + '" aria-label="放大查看：' + safe(image.title) + '">' +
-      '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async"></button>' +
-      '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><button type="button" class="aesthetic-zoom" data-aesthetic-image="' + safe(image.id) + '" aria-label="查看原图">↗</button></div></article>'
+    '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' +
+      '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async"></a>' +
+      '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>'
   ).join('') + '</div>';
+}
+
+function aestheticDetail(image) {
+  return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">← 返回审美灵感</a>' +
+    '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art"><img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440"><figcaption>' + safe(image.number) + ' / 光效参考图</figcaption></figure>' +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · 光效</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' +
+    '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
+    '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用 ↗</button></div></section></div></div>';
 }
 
 export function inspiration() {
   return '<nav class="inspo-section-tabs" aria-label="设计灵感板块">' +
     '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
-    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>光效</h2></div><p>从你提供的参考图中，查看光效在产品卡片、导航与数据界面中的不同表达。</p></header>' + aestheticGallery() + '</section>' +
+    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>光效</h2></div><p>从你提供的参考图中，查看光效在产品卡片、导航与数据界面中的不同表达。</p></header><div id="aesthetic-content"></div></section>' +
     '<section class="methods-section" id="methods-section" hidden><div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="设计方法分类">' +
     inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
     '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
-    '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div></section>' +
-    '<dialog class="aesthetic-lightbox" id="aesthetic-lightbox" aria-label="审美灵感原图"><form method="dialog"><button class="aesthetic-lightbox-close" aria-label="关闭原图">×</button></form><img alt=""><p></p></dialog>';
+    '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div></section>';
 }
 
 export function bindInspiration() {
@@ -515,12 +522,30 @@ export function bindInspiration() {
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   let section = params.get('section') === 'methods' ? 'methods' : 'aesthetic';
   let selected = params.get('tip') || 'content-first';
-  const lightbox = document.querySelector('#aesthetic-lightbox');
+  let selectedImage = params.get('image') || '';
+  const aestheticContent = document.querySelector('#aesthetic-content');
   function updateHash() {
-    history.replaceState(null,'','#inspiration?section=' + section + (section === 'methods' && selected ? '&tip=' + encodeURIComponent(selected) : ''));
+    const detail = section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage);
+    const query = section === 'methods' && selected ? '&tip=' + encodeURIComponent(selected) : detail ? '&image=' + encodeURIComponent(selectedImage) : '';
+    history.replaceState(null,'','#inspiration?section=' + section + query);
   }
-  function setSection(next) {
+  function renderAesthetic() {
+    const image = aestheticImages.find(entry => entry.id === selectedImage);
+    aestheticContent.innerHTML = image ? aestheticDetail(image) : aestheticGallery();
+    if (!image) return;
+    aestheticContent.querySelector('[data-aesthetic-copy]').onclick = async event => {
+      const button = event.currentTarget;
+      try { await navigator.clipboard.writeText(image.prompt); button.textContent = '已复制'; }
+      catch { button.textContent = '剪贴板不可用'; }
+    };
+    aestheticContent.querySelector('[data-aesthetic-use]').onclick = () => {
+      sessionStorage.setItem('form-agent-prefill', image.prompt);
+      location.hash = 'agent';
+    };
+  }
+  function setSection(next, resetImage = true) {
     section = next;
+    if (resetImage) selectedImage = '';
     document.querySelector('#aesthetic-section').hidden = section !== 'aesthetic';
     document.querySelector('#methods-section').hidden = section !== 'methods';
     document.querySelectorAll('[data-inspo-section]').forEach(button => {
@@ -529,6 +554,7 @@ export function bindInspiration() {
       button.setAttribute('aria-pressed',String(active));
     });
     updateHash();
+    renderAesthetic();
   }
   function render() {
     const matching = inspirationItems.filter(item => (category === '全部' || item.category === category) &&
@@ -584,17 +610,8 @@ export function bindInspiration() {
     document.querySelectorAll('[data-inspiration]').forEach(button=>button.onclick=()=>{selected=button.dataset.inspiration;render();document.querySelector('.inspiration-item.active')?.focus({preventScroll:true});});
   }
   document.querySelectorAll('[data-inspo-section]').forEach(button=>button.onclick=()=>setSection(button.dataset.inspoSection));
-  document.querySelectorAll('[data-aesthetic-image]').forEach(button=>button.onclick=()=>{
-    const image = aestheticImages.find(entry => entry.id === button.dataset.aestheticImage);
-    if (!image) return;
-    lightbox.querySelector('img').src = image.src;
-    lightbox.querySelector('img').alt = image.alt;
-    lightbox.querySelector('p').textContent = image.title;
-    lightbox.showModal();
-  });
-  lightbox.addEventListener('click',event=>{if(event.target===lightbox) lightbox.close();});
   document.querySelectorAll('[data-inspiration-category]').forEach(button=>button.onclick=()=>{category=button.dataset.inspirationCategory;render();});
   document.querySelector('#inspiration-query').oninput=event=>{query=event.target.value.trim().toLowerCase();render();};
-  setSection(section);
+  setSection(section, false);
   render();
 }

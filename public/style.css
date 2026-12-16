@@ -655,23 +655,39 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .aesthetic-heading p { max-width:440px; margin:0; color:var(--muted); font-size:12px; line-height:1.7; }
 .aesthetic-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
 .aesthetic-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px #00000008; }
-.aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:zoom-in; }
+.aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:pointer; }
 .aesthetic-image-button img { width:100%; height:100%; object-fit:contain; }
 .aesthetic-card-copy { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:11px; padding:14px 15px 16px; }
 .aesthetic-card-copy > span { padding-top:2px; color:#8a8a8a; font:10px "IBM Plex Mono",monospace; }
 .aesthetic-card-copy h3 { margin:0; font-size:14px; font-weight:600; letter-spacing:-.02em; }
 .aesthetic-card-copy p { margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.6; }
-.aesthetic-zoom { width:28px; height:28px; display:grid; place-items:center; margin-top:-3px; border:1px solid var(--line); border-radius:50%; background:#fff; color:#555; font-size:15px; cursor:zoom-in; }
-.aesthetic-lightbox { position:relative; max-width:92vw; max-height:94vh; padding:12px; overflow:visible; border:1px solid #ddd; border-radius:12px; background:#fff; color:#222; box-shadow:0 16px 60px #0004; }
-.aesthetic-lightbox::backdrop { background:#1119; backdrop-filter:blur(3px); }
-.aesthetic-lightbox form { position:absolute; z-index:1; top:17px; right:17px; margin:0; }
-.aesthetic-lightbox-close { width:34px; height:34px; border:1px solid #ddd; border-radius:50%; background:#fff; color:#222; font-size:22px; line-height:1; cursor:pointer; }
-.aesthetic-lightbox img { display:block; width:auto; max-width:88vw; height:auto; max-height:82vh; margin:0 auto; object-fit:contain; }
-.aesthetic-lightbox p { margin:10px 3px 0; color:#656565; font-size:12px; }
+.aesthetic-zoom { width:28px; height:28px; display:grid; place-items:center; margin-top:-3px; border:1px solid var(--line); border-radius:50%; background:#fff; color:#555; font-size:15px; text-decoration:none; }
+.aesthetic-detail { width:100%; }
+.aesthetic-detail-back { display:inline-flex; align-items:center; gap:7px; margin:0 0 18px; color:var(--muted); font-size:12px; text-decoration:none; }
+.aesthetic-detail-back:hover { color:var(--ink); }
+.aesthetic-detail-layout { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr); gap:24px; align-items:start; }
+.aesthetic-detail-art { display:grid; justify-items:center; align-content:start; margin:0; padding:20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.aesthetic-detail-art img { display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - 190px); object-fit:contain; }
+.aesthetic-detail-art figcaption { width:100%; margin-top:12px; color:var(--muted); font:10px "IBM Plex Mono",monospace; text-align:center; }
+.aesthetic-detail-copy { padding:10px 3px; }
+.aesthetic-detail-kicker { color:#858a91; font:10px "IBM Plex Mono",monospace; letter-spacing:.1em; }
+.aesthetic-detail-copy h2 { margin:10px 0 8px; font-size:26px; letter-spacing:-.04em; }
+.aesthetic-detail-description { margin:0 0 22px; color:var(--muted); font-size:13px; line-height:1.7; }
+.aesthetic-detail-note { padding:14px 0; border-top:1px solid var(--line); }
+.aesthetic-detail-note > span,.aesthetic-detail-prompt-head > span { color:var(--muted); font-size:11px; }
+.aesthetic-detail-note p,.aesthetic-detail-prompt > p { margin:7px 0 0; font-size:12px; line-height:1.8; }
+.aesthetic-detail-prompt { margin-top:12px; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fbfbfa; }
+.aesthetic-detail-prompt-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.aesthetic-detail-prompt-head .secondary { padding:6px 11px; font-size:11px; }
+.aesthetic-detail-prompt > .primary { margin-top:14px; }
 @media(max-width:1000px) { .aesthetic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) {
   .inspo-section-tabs { margin-bottom:22px; }
   .aesthetic-heading { align-items:flex-start; flex-direction:column; gap:8px; }
   .aesthetic-grid { grid-template-columns:1fr; gap:15px; }
   .aesthetic-card-copy { padding:12px 13px 14px; }
+  .aesthetic-detail-layout { grid-template-columns:1fr; gap:15px; }
+  .aesthetic-detail-art { padding:12px; }
+  .aesthetic-detail-art img { max-height:70vh; }
+  .aesthetic-detail-copy h2 { font-size:22px; }
 }
