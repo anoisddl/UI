@@ -1,5 +1,5 @@
-import { components, componentCss, compose, escapeHtml, palettes, tokens } from './library.js';
-import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=14';
+import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js';
+import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=15';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
@@ -8,6 +8,7 @@ import { bindDesignSkills, designSkillsPage } from './design-skills.js';
 const icons = {
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
   skills:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="19" r="2"/>',
+  chart:'<path d="M3 3v18h18M7 14l4-4 3 3 6-7"/><circle cx="20" cy="6" r="1.5"/>',
   colors:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
   components:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   styles:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
@@ -29,7 +30,7 @@ const pages = {
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],
   colors:['配色方案','COLOR SYSTEM','选择主题并对照明暗模式，点击色块复制颜色值。'],
-  components:['标准组件库','COMPONENT LIBRARY','浏览基础组件和由它们组合而成的业务实例。'],
+  components:['标准组件库','COMPONENT LIBRARY','浏览基础组件、业务实例和数据可视化图表。'],
   assets:['素材 HTML 生成','HTML ASSET STUDIO','用 DeepSeek 生成可编辑的图标、纹理与界面素材 HTML，并在站内预览。'],
   agent:['组件 Agent','COMPOSITION AGENT','描述页面需求，生成可交互预览，并导出代码或录制视频。'],
   upload:['设计稿转 Demo','DESIGN TO DEMO','上传高保真设计稿，生成可下载的单页 HTML 和站内短链。']
@@ -93,7 +94,7 @@ apiForm.onsubmit=event=>{
   } catch(error) {apiStatus.hidden=false;apiStatus.textContent=error.message;}
 };
 const style = document.createElement('style');
-style.textContent = componentCss;
+style.textContent = componentCss + dataVisualizationCss;
 document.head.append(style);
 
 function colors() {
@@ -119,14 +120,14 @@ function bindColors() {
   renderPalette();
 }
 function catalog() {
-  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
+  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
   let filter='全部';
   let selected='button';
   let query='';
   function renderDetail(item) {
-    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':'COMPONENT / BASE'}</span><h2>${item.name}</h2><p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>LIVE SPECIMEN</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
+    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2><p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
     if(item.id==='badge'||item.id==='dashboard'){
       const toggle=document.createElement('button');
@@ -162,14 +163,14 @@ function bindCatalog() {
     $('#copy-component').onclick=()=>{
       const generated=compose(item.name);
       if (generated.html) copy(generated.html);
-      else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}</style>\n${item.html}`);
+      else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}${dataVisualizationCss}</style>\n${item.html}`);
     };
   }
   function show() {
     const matching=components.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description}`.toLowerCase().includes(query));
     if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
-    $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
+    $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
     const current=components.find(item=>item.id===selected);
     if(current) renderDetail(current);else $('#component-detail').textContent='没有匹配的组件';
     $('#component-list').querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
