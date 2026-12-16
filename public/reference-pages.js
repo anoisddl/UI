@@ -7,6 +7,16 @@ const termCategories = ['全部','间距布局','文字排版','色彩状态','�
 const termGroup = term=>termCategories[1+[10,22,30,42,51,64,89].filter(i=>term.index>i).length];
 const icon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/></svg>';
 const safe = value => escapeHtml(String(value));
+function readStyleFavorites() {
+  try {
+    const values = JSON.parse(localStorage.getItem('stringer-style-favorites') || '[]');
+    return Array.isArray(values) ? values : [];
+  } catch { return []; }
+}
+function saveStyleFavorites(values) {
+  try { localStorage.setItem('stringer-style-favorites',JSON.stringify(values)); }
+  catch { /* Favorites remain usable for the current page session. */ }
+}
 const swatches = colors => colors.map(color => '<i style="--chip:' + color + '" title="' + color + '"></i>').join('');
 const modeChip = mode => mode === '浅色' ? 'LIGHT' : 'DARK';
 
@@ -47,7 +57,7 @@ export function styleLibrary() {
 
 export function bindStyleLibrary() {
   let category = '全部', mode = '全部', query = '';
-  const favorites = new Set(JSON.parse(localStorage.getItem('stringer-style-favorites') || '[]'));
+  const favorites = new Set(readStyleFavorites());
   const compared = new Set();
   const grid = document.querySelector('#style-grid');
   const modal = document.querySelector('#style-detail-modal');
@@ -94,7 +104,7 @@ export function bindStyleLibrary() {
     if (button.dataset.styleCopy) { const item = itemById(button.dataset.styleCopy); try { await copyText(promptForStyle(item)); button.textContent = '✓ 已复制'; } catch { button.textContent = '复制失败'; } }
     if (button.dataset.styleUse) { const item = itemById(button.dataset.styleUse); sessionStorage.setItem('form-agent-prefill', promptForStyle(item)); location.hash = 'agent'; }
     if (button.dataset.styleDetail) showDetail(itemById(button.dataset.styleDetail));
-    if (button.dataset.styleFavorite) { const id = button.dataset.styleFavorite; favorites.has(id) ? favorites.delete(id) : favorites.add(id); localStorage.setItem('stringer-style-favorites', JSON.stringify([...favorites])); updateFavorites(); }
+    if (button.dataset.styleFavorite) { const id = button.dataset.styleFavorite; favorites.has(id) ? favorites.delete(id) : favorites.add(id); saveStyleFavorites([...favorites]); updateFavorites(); }
     if (button.dataset.styleCompare) { const id = button.dataset.styleCompare; if (compared.has(id)) compared.delete(id); else if (compared.size < 4) compared.add(id); button.setAttribute('aria-pressed', String(compared.has(id))); updateCompare(); }
     if (button.dataset.styleShare) { const url = new URL(location.href); url.hash = `styles?style=${button.dataset.styleShare}`; try { await copyText(url.href); button.textContent = '✓'; } catch {} }
     if (button.dataset.copyColor) { try { await copyText(button.dataset.copyColor); button.title = '已复制'; } catch {} }

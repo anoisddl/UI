@@ -37,7 +37,15 @@ const pages = {
 const $ = selector => document.querySelector(selector);
 const icon = key => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key] ?? ''}</svg>`;
 const navLink = (id,active) => `<a href="#${id}" class="nav-item${active===id?' active':''}" ${active===id?'aria-current="page"':''}>${icon(id)}${pages[id][0]}</a>`;
-let theme = localStorage.getItem('form-theme') === 'dark' ? 'dark' : 'light';
+function readPreference(key) {
+  try { return localStorage.getItem(key); }
+  catch { return null; }
+}
+function writePreference(key,value) {
+  try { localStorage.setItem(key,value); }
+  catch { /* Keep the interface usable when browser storage is unavailable. */ }
+}
+let theme = readPreference('form-theme') === 'dark' ? 'dark' : 'light';
 let toastTimer;
 let modelApiConfig = null;
 function toast(message) {
@@ -60,7 +68,7 @@ async function api(path,payload) {
 function setTheme() {
   document.documentElement.dataset.theme = theme;
   $('#theme').textContent = theme === 'light' ? '◐' : '◑';
-  localStorage.setItem('form-theme',theme);
+  writePreference('form-theme',theme);
 }
 $('#theme').onclick = () => {theme = theme === 'light' ? 'dark' : 'light';setTheme();};
 setTheme();
