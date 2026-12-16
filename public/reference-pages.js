@@ -398,7 +398,7 @@ export function bindVocabulary() {
   render();
 }
 
-const inspirationCategories = ['全部','审美灵感','内容与层级','设计到代码','响应式适配','真实上下文','AI 协作'];
+const inspirationCategories = ['全部','内容与层级','设计到代码','响应式适配','真实上下文','AI 协作'];
 const inspirationItems = [
   {
     id:'content-first',term:'内容先行',translation:'Content-first layout',category:'内容与层级',
@@ -448,30 +448,6 @@ const inspirationItems = [
     prompt:'请把界面按语义区域命名和分组，例如顶部导航、主内容、统计卡片和操作栏。保持可复用组件边界清楚；修改目标区域时，检查相关状态和响应式布局。',
     caption:'选择一个语义图层，观察对应区域被定位。'
   },
-  {
-    id:'ambient-glow',term:'氛围光晕',translation:'Ambient glow',category:'审美灵感',
-    summary:'用局部柔光在深色表面上建立空间感，把亮度留给产品主视觉、上传进度和重点操作。',
-    scenarios:'产品卡片、上传进度、品牌主视觉、深色弹窗',
-    points:['用径向渐变做局部光源，避免整张卡片泛白。','让暗色底面与少量强调色形成层次。','检查文字和按钮落在光晕上时仍有足够对比。'],
-    prompt:'请为深色产品界面加入克制的氛围光效：以近黑或深蓝为底，用局部径向渐变点亮主视觉和关键操作；保留清晰的文字对比，避免均匀铺满的彩色渐变。提供紫蓝、琥珀和冰蓝三种预览。',
-    caption:'切换色光方案，观察同一组卡片的氛围变化。'
-  },
-  {
-    id:'spotlight-focus',term:'聚光突出重点',translation:'Directional spotlight',category:'审美灵感',
-    summary:'用集中光源引导视线到关键数字、路线或下一步动作，亮度变化也能传递方向与进度。',
-    scenarios:'运动指标、导航引导、上传进度、完成状态',
-    points:['先确定一个视觉焦点，再安排光源位置。','让光束或渐变顺着阅读和操作方向延展。','用强度控制层级，别让背景比内容更亮。'],
-    prompt:'请用聚光效果强调页面上的一个关键信息，例如步数、到达距离或进度值。让光源从焦点附近向外衰减，保留干净的暗色区域承载文字，并提供可调强度。',
-    caption:'拖动强度滑块，比较柔光与高亮聚焦效果。'
-  },
-  {
-    id:'glow-metrics',term:'冷暖光效平衡',translation:'Warm and cool glow balance',category:'审美灵感',
-    summary:'在数据卡片中用冷暖两种光色区分内容角色，让颜色服务于阅读顺序而不是装饰。',
-    scenarios:'数据看板、增长指标、转化分析、状态总览',
-    points:['冷色适合传递稳定与清晰，暖色适合强调变化和行动。','把高亮限制在关键数值、曲线节点或选中状态。','同时检查渐变边缘、图表线条和小字号的辨识度。'],
-    prompt:'请为深色数据面板设计一组冷暖光效卡片：冷蓝用于稳定的趋势数据，暖橙用于需要关注的增长指标。渐变只在卡片局部和图表焦点出现，正文保持高对比。提供冷色主导与暖色主导预览。',
-    caption:'切换冷暖配色，观察同一数据层级的变化。'
-  }
 ];
 
 function inspirationItem(item,selected) {
@@ -486,9 +462,6 @@ function inspirationPreview(item) {
     case 'responsive-variants': return '<div class="responsive-frame" id="responsive-frame" data-size="desktop"><div class="responsive-app"><div class="responsive-nav"><b>Northstar</b><span>工作区</span><span>项目</span><span>团队</span><i>Lin</i></div><div class="responsive-body"><div><small>MONDAY, 14 DEC</small><h3>早上好，Lin</h3><p>这是你的团队本周概况。</p></div><button class="responsive-action">＋ 新建项目</button><div class="responsive-metrics"><div><small>活跃项目</small><b>12</b><span>↑ 2 本周新增</span></div><div><small>待处理任务</small><b>08</b><span>3 项今天到期</span></div><div><small>团队成员</small><b>06</b><span>最近活跃 4 人</span></div></div></div></div></div><div class="inspo-control-row"><button class="filter-chip active" data-inspo-size="desktop" aria-pressed="true">桌面</button><button class="filter-chip" data-inspo-size="tablet" aria-pressed="false">平板</button><button class="filter-chip" data-inspo-size="mobile" aria-pressed="false">手机</button></div>';
     case 'real-context': return '<div class="state-preview" id="state-preview" data-state="ready"><div class="inspo-card-top"><span class="inspo-avatar">C</span><span><b>内容库</b><small>更新于 10 分钟前</small></span><span class="state-badge">已同步</span></div><div class="state-ready-content"><div class="state-row"><span class="state-thumb thumb-blue">A</span><span><b>春季品牌手册</b><small>版本 4 · 由 Lin 更新</small></span><strong>12 页</strong></div><div class="state-row"><span class="state-thumb thumb-green">P</span><span><b>产品发布计划</b><small>版本 2 · 由 Mei 更新</small></span><strong>8 页</strong></div></div><div class="state-empty-content"><span class="empty-art">⌕</span><b>还没有匹配内容</b><small>调整筛选条件，或新建一个内容集合。</small><button>新建内容集合</button></div><div class="state-preview-foot">实际数据、空状态与下一步操作</div></div><div class="inspo-control-row"><button class="filter-chip active" data-state-preview="ready" aria-pressed="true">有内容</button><button class="filter-chip" data-state-preview="empty" aria-pressed="false">空状态</button></div>';
     case 'agent-variants': return '<div class="variant-preview"><div class="inspo-card-top"><span><b>界面变体任务</b><small>基于现有组件与令牌</small></span><span class="state-badge">待审阅</span></div><div class="variant-base"><span class="variant-icon">▦</span><span><b>团队数据面板</b><small>基础组件 · 浅色 · 桌面端</small></span><span>✓</span></div><div class="variant-results" data-variant-results hidden><div><b>手机端</b><small>侧栏折叠为底部导航</small></div><div><b>深色主题</b><small>使用现有暗色令牌</small></div><div><b>加载状态</b><small>添加统计卡骨架屏</small></div></div><button class="primary inspo-inline-action" data-variants-toggle aria-expanded="false">生成 3 个待审阅变体</button></div>';
-    case 'ambient-glow': return '<div class="glow-study" id="glow-board" data-glow="violet"><div class="glow-toolbar"><span>LIGHT STUDY / 01</span><div><button class="active" data-glow-preset="violet" aria-pressed="true">紫蓝</button><button data-glow-preset="amber" aria-pressed="false">琥珀</button><button data-glow-preset="ice" aria-pressed="false">冰蓝</button></div></div><div class="glow-grid"><article class="glow-tile glow-feature"><span class="glow-star">✦</span><small>01 / PRODUCT</small><h3>AI-Powered<br>Inbox Sorting</h3><p>OpenMail keeps everyday work clear and focused.</p><b>Learn More ↗</b></article><article class="glow-tile glow-upload"><div class="glow-file"><span>TXT</span><div><b>Project Brief.txt</b><small>97.45 KB</small></div><i>×</i></div><div class="glow-progress"><span>Uploading… <b>74%</b></span><i><b></b></i></div></article><article class="glow-tile glow-object glow-aura"><small>02 / OBJECT</small><strong>aurō</strong></article><article class="glow-tile glow-object glow-vacoil"><small>03 / PRODUCT</small><strong>VACOIL</strong><span>Vacuum Pump Oil</span></article></div></div>';
-    case 'spotlight-focus': return '<div class="spotlight-board" id="spotlight-board" style="--glow-strength:.72"><div class="spotlight-card spotlight-walk"><div class="spotlight-label"><b>◉　Walk</b><span>4:24 AM</span></div><small>30 days</small><div class="spotlight-stats"><span><b>5.21</b><small>km</small></span><span><b>413</b><small>min</small></span><span><b>1343</b><small>kcal</small></span></div><div class="spotlight-bar"><i></i></div><strong>4,151 <small>steps</small></strong></div><div class="spotlight-card spotlight-route"><div class="route-top"><b>↱　600 m</b><span>60</span></div><small>New York St.</small><div class="route-road"><i>▲</i></div></div><label class="glow-intensity">光效强度 <input type="range" min="35" max="100" value="72" data-glow-intensity><output>72%</output></label></div>';
-    case 'glow-metrics': return '<div class="metrics-board" id="glow-metrics-board" data-palette="balanced"><div class="metrics-head"><span>INSIGHTS / 03</span><div><button class="active" data-metric-palette="balanced" aria-pressed="true">平衡</button><button data-metric-palette="warm" aria-pressed="false">暖色</button><button data-metric-palette="cool" aria-pressed="false">冷色</button></div></div><div class="metrics-grid"><article class="metric-light metric-warm"><small>Revenue Growth <span>Weekly⌄</span></small><strong>75% <i>↗</i></strong><div class="metric-chart"><i></i><i></i><i></i><i></i></div><p>Expect your revenue to rise before this month closes.</p></article><article class="metric-light metric-cool"><small>Conversion Rate <span>Weekly⌄</span></small><strong>250% <i>↗</i></strong><div class="metric-wave"><svg viewBox="0 0 260 74" aria-hidden="true"><path d="M0 55 C32 58 43 24 76 38 S120 69 147 42 S181 4 203 23 S235 59 260 31"/></svg><i></i></div><p>Conversions set to rise this month.</p></article></div><div class="metrics-foot">局部渐变 · 高对比文字 · 清楚的数据层级</div></div><div class="inspo-control-row"><button class="filter-chip active" data-metric-palette="balanced" aria-pressed="true">平衡</button><button class="filter-chip" data-metric-palette="warm" aria-pressed="false">暖色主导</button><button class="filter-chip" data-metric-palette="cool" aria-pressed="false">冷色主导</button></div>';
     default: return '<div class="layers-preview"><div class="layers-tree"><small>页面结构</small><button class="active" data-layer-focus="hero"><span>⌄</span>主内容区</button><button data-layer-focus="stats"><span>▦</span>统计卡片</button><button data-layer-focus="list"><span>☷</span>最近项目</button></div><div class="layers-canvas" id="layers-canvas" data-focus="hero"><div class="layer-section" data-layer-section="hero"><small>WORKSPACE / OVERVIEW</small><b>Northstar Studio</b><span>本周项目与团队活动</span></div><div class="layer-section layer-stats" data-layer-section="stats"><i>活跃项目　<b>12</b></i><i>待处理　<b>08</b></i></div><div class="layer-section layer-list" data-layer-section="list"><span>最近项目</span><b>品牌系统更新　 ↗</b><b>移动端原型　 ↗</b></div></div></div>';
   }
 }
@@ -500,17 +473,53 @@ function inspirationDetail(item) {
     '<hr><div class="prompt-box-head"><span>给 Agent 的实践提示词</span><button class="secondary" id="copy-inspiration">' + icon + ' 复制</button></div><p>' + safe(item.prompt) + '</p><button class="secondary" id="use-inspiration">在 Agent 中使用 ↗</button></div>';
 }
 
-export function inspiration() {
-  return '<div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="灵感分类">' +
+const aestheticImages = [
+  {id:'light-glow-01',number:'01',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',src:'/assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
+  {id:'light-glow-02',number:'02',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',src:'/assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
+  {id:'light-glow-03',number:'03',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',src:'/assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'}
+];
+
+function aestheticGallery() {
+  return '<div class="aesthetic-grid">' + aestheticImages.map(image =>
+    '<article class="aesthetic-card"><button type="button" class="aesthetic-image-button" data-aesthetic-image="' + safe(image.id) + '" aria-label="放大查看：' + safe(image.title) + '">' +
+      '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async"></button>' +
+      '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><button type="button" class="aesthetic-zoom" data-aesthetic-image="' + safe(image.id) + '" aria-label="查看原图">↗</button></div></article>'
+  ).join('') + '</div>';
+}
+
+function inspiration() {
+  return '<nav class="inspo-section-tabs" aria-label="设计灵感板块">' +
+    '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
+    '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
+    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>光效</h2></div><p>从你提供的参考图中，查看光效在产品卡片、导航与数据界面中的不同表达。</p></header>' + aestheticGallery() + '</section>' +
+    '<section class="methods-section" id="methods-section" hidden><div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="设计方法分类">' +
     inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
-    '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计灵感"></label></div>' +
-    '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div>';
+    '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
+    '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div></section>' +
+    '<dialog class="aesthetic-lightbox" id="aesthetic-lightbox" aria-label="审美灵感原图"><form method="dialog"><button class="aesthetic-lightbox-close" aria-label="关闭原图">×</button></form><img alt=""><p></p></dialog>';
 }
 
 export function bindInspiration() {
   let category = '全部';
   let query = '';
-  let selected = new URLSearchParams(location.hash.split('?')[1]).get('tip') || 'content-first';
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  let section = params.get('section') === 'methods' ? 'methods' : 'aesthetic';
+  let selected = params.get('tip') || 'content-first';
+  const lightbox = document.querySelector('#aesthetic-lightbox');
+  function updateHash() {
+    history.replaceState(null,'','#inspiration?section=' + section + (section === 'methods' && selected ? '&tip=' + encodeURIComponent(selected) : ''));
+  }
+  function setSection(next) {
+    section = next;
+    document.querySelector('#aesthetic-section').hidden = section !== 'aesthetic';
+    document.querySelector('#methods-section').hidden = section !== 'methods';
+    document.querySelectorAll('[data-inspo-section]').forEach(button => {
+      const active = button.dataset.inspoSection === section;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    updateHash();
+  }
   function render() {
     const matching = inspirationItems.filter(item => (category === '全部' || item.category === category) &&
       (item.term + ' ' + item.translation + ' ' + item.category + ' ' + item.summary + ' ' + item.scenarios).toLowerCase().includes(query));
@@ -525,7 +534,7 @@ export function bindInspiration() {
     const item = inspirationItems.find(entry => entry.id === selected);
     if (!item) { document.querySelector('#inspiration-detail').innerHTML = '<div class="empty-results">选择一个设计方法查看示例。</div>'; return; }
     document.querySelector('#inspiration-detail').innerHTML = inspirationDetail(item);
-    history.replaceState(null,'','#inspiration?tip='+selected);
+    updateHash();
     document.querySelector('#copy-inspiration').onclick = async () => {
       try { await navigator.clipboard.writeText(item.prompt); document.querySelector('#copy-inspiration').textContent = '已复制'; }
       catch { document.querySelector('#copy-inspiration').textContent = '剪贴板不可用'; }
@@ -548,18 +557,6 @@ export function bindInspiration() {
       demo.querySelector('#responsive-frame').dataset.size=button.dataset.inspoSize;
       demo.querySelectorAll('[data-inspo-size]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
     });
-    demo.querySelectorAll('[data-glow-preset]').forEach(button=>button.onclick=()=>{
-      demo.querySelector('#glow-board').dataset.glow=button.dataset.glowPreset;
-      demo.querySelectorAll('[data-glow-preset]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
-    });
-    demo.querySelector('[data-glow-intensity]')?.addEventListener('input',event=>{
-      demo.querySelector('#spotlight-board').style.setProperty('--glow-strength',String(Number(event.currentTarget.value)/100));
-      demo.querySelector('.glow-intensity output').textContent=event.currentTarget.value+'%';
-    });
-    demo.querySelectorAll('[data-metric-palette]').forEach(button=>button.onclick=()=>{
-      demo.querySelector('#glow-metrics-board').dataset.palette=button.dataset.metricPalette;
-      demo.querySelectorAll('[data-metric-palette]').forEach(chip=>{const active=chip.dataset.metricPalette===button.dataset.metricPalette;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
-    });
     demo.querySelectorAll('[data-state-preview]').forEach(button=>button.onclick=()=>{
       demo.querySelector('#state-preview').dataset.state=button.dataset.statePreview;
       demo.querySelectorAll('[data-state-preview]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});
@@ -576,7 +573,18 @@ export function bindInspiration() {
     });
     document.querySelectorAll('[data-inspiration]').forEach(button=>button.onclick=()=>{selected=button.dataset.inspiration;render();document.querySelector('.inspiration-item.active')?.focus({preventScroll:true});});
   }
+  document.querySelectorAll('[data-inspo-section]').forEach(button=>button.onclick=()=>setSection(button.dataset.inspoSection));
+  document.querySelectorAll('[data-aesthetic-image]').forEach(button=>button.onclick=()=>{
+    const image = aestheticImages.find(entry => entry.id === button.dataset.aestheticImage);
+    if (!image) return;
+    lightbox.querySelector('img').src = image.src;
+    lightbox.querySelector('img').alt = image.alt;
+    lightbox.querySelector('p').textContent = image.title;
+    lightbox.showModal();
+  });
+  lightbox.addEventListener('click',event=>{if(event.target===lightbox) lightbox.close();});
   document.querySelectorAll('[data-inspiration-category]').forEach(button=>button.onclick=()=>{category=button.dataset.inspirationCategory;render();});
   document.querySelector('#inspiration-query').oninput=event=>{query=event.target.value.trim().toLowerCase();render();};
+  setSection(section);
   render();
 }

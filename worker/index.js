@@ -132,8 +132,9 @@ async function route(request,env) {
     return new Response(object.body,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox",'X-Content-Type-Options':'nosniff'}});
   }
   if((request.method==='GET'||request.method==='HEAD')&&Object.hasOwn(ASSETS,path)) {
-    const [contentType,content]=ASSETS[path];
-    return new Response(request.method==='HEAD'?null:content,{status:200,headers:{'Content-Type':contentType+'; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':path==='/'?'no-cache':'public, max-age=300'}});
+    const [contentType,content,encoding='utf8']=ASSETS[path];
+    const responseBody=encoding==='base64'?Uint8Array.from(atob(content),character=>character.charCodeAt(0)):content;
+    return new Response(request.method==='HEAD'?null:responseBody,{status:200,headers:{'Content-Type':contentType+(encoding==='base64'?'':'; charset=utf-8'),'X-Content-Type-Options':'nosniff','Cache-Control':path==='/'?'no-cache':'public, max-age=300'}});
   }
   return json({error:'页面不存在'},404);
 }

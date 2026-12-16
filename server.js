@@ -14,7 +14,10 @@ const publicFiles = new Map([
   ['/design-skills.css',['design-skills.css','text/css']], ['/design-skills.js',['design-skills.js','text/javascript']],
   ['/app.js',['app.js','text/javascript']], ['/model-api.js',['model-api.js','text/javascript']],
   ['/motion-library.js',['motion-library.js','text/javascript']], ['/creative-studio.js',['creative-studio.js','text/javascript']], ['/library.js',['library.js','text/javascript']],
-  ['/reference-content.js',['reference-content.js','text/javascript']], ['/reference-pages.js',['reference-pages.js','text/javascript']]
+  ['/reference-content.js',['reference-content.js','text/javascript']], ['/reference-pages.js',['reference-pages.js','text/javascript']],
+  ['/assets/inspiration/light-glow-01.png',['assets/inspiration/light-glow-01.png','image/png']],
+  ['/assets/inspiration/light-glow-02.png',['assets/inspiration/light-glow-02.png','image/png']],
+  ['/assets/inspiration/light-glow-03.png',['assets/inspiration/light-glow-03.png','image/png']]
 ]);
 
 function json(response, status, value) {
@@ -102,7 +105,7 @@ export async function route(request,response) {
     if (request.method === 'GET' && publicFiles.has(path)) {
       const [filename,mime] = publicFiles.get(path);
       const contents = await readFile(new URL('./public/' + filename,import.meta.url));
-      response.writeHead(200,{'Content-Type':mime + '; charset=utf-8','X-Content-Type-Options':'nosniff'});
+      response.writeHead(200,{'Content-Type':mime + (mime.startsWith('image/') ? '' : '; charset=utf-8'),'X-Content-Type-Options':'nosniff'});
       return response.end(contents);
     }
     json(response,404,{error:'页面不存在'});
