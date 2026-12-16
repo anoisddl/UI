@@ -59,6 +59,10 @@ export async function route(request,response) {
   try {
     const url = new URL(request.url,'http://localhost');
     const path = url.pathname;
+    if ((request.method === 'GET' || request.method === 'HEAD') && /^\/inspiration\/?$/.test(path)) {
+      response.writeHead(302,{Location:'/#inspiration?section=aesthetic'}).end();
+      return;
+    }
     if ((request.method === 'GET' || request.method === 'HEAD') && /^\/skills\/?$/.test(path)) {
       response.writeHead(302,{Location:'/#skills?cat=ui'}).end();
       return;
