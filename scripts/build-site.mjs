@@ -12,6 +12,7 @@ const assetFiles={
   '/design-skills.css':['public/design-skills.css','text/css'],
   '/sound-effects.css':['public/sound-effects.css','text/css'],
   '/app.js':['public/app.js','text/javascript'],
+  '/chart-catalog.js':['public/chart-catalog.js','text/javascript'],
   '/model-api.js':['public/model-api.js','text/javascript'],
   '/motion-library.js':['public/motion-library.js','text/javascript'],
   '/creative-studio.js':['public/creative-studio.js','text/javascript'],

@@ -5,6 +5,9 @@ import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
 import { bindDesignSkills, designSkillsPage } from './design-skills.js';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
+import { chartCases } from './chart-catalog.js';
+
+const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...chartCases];
 
 const icons = {
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
@@ -130,7 +133,7 @@ function bindCatalog() {
   let selected='button';
   let query='';
   function renderDetail(item) {
-    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2><p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
+    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
     if(item.id==='badge'||item.id==='dashboard'){
       const toggle=document.createElement('button');
@@ -163,18 +166,29 @@ function bindCatalog() {
       }
     };
     demo.onclick = event => {if(event.target.matches('[data-action]'))event.target.textContent=event.target.textContent==='已确认'?'确认操作':'已确认';};
+    demo.querySelectorAll('[data-chart-period]').forEach(button=>button.onclick=()=>{
+      demo.querySelectorAll('[data-chart-period]').forEach(period=>{const active=period===button;period.classList.toggle('active',active);period.setAttribute('aria-pressed',active);});
+      const label=demo.querySelector('[data-chart-range-label]');
+      if(label)label.textContent=button.dataset.rangeLabel;
+    });
+    demo.querySelectorAll('[data-chart-series]').forEach(button=>button.onclick=()=>{
+      const active=!button.classList.contains('muted');
+      button.classList.toggle('muted',active);
+      const series=demo.querySelectorAll(`[data-series="${button.dataset.chartSeries}"]`);
+      series.forEach(node=>{node.style.opacity=active?'.18':'';});
+    });
     $('#copy-component').onclick=()=>{
-      const generated=compose(item.name);
-      if (generated.html) copy(generated.html);
+      const generated=item.kind==='数据可视化'?null:compose(item.name);
+      if (generated?.html) copy(generated.html);
       else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}${dataVisualizationCss}</style>\n${item.html}`);
     };
   }
   function show() {
-    const matching=components.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description}`.toLowerCase().includes(query));
+    const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
     if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
     $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
-    const current=components.find(item=>item.id===selected);
+    const current=catalogComponents.find(item=>item.id===selected);
     if(current) renderDetail(current);else $('#component-detail').textContent='没有匹配的组件';
     $('#component-list').querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
   }
