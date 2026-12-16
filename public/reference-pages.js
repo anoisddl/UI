@@ -484,32 +484,44 @@ function inspirationDetail(item) {
 }
 
 const aestheticImages = [
-  {id:'light-glow-01',number:'01',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',scenarios:'产品介绍卡片、文件上传进度、品牌与产品展示。',focus:'让不同光色承担明确的视觉角色；把高亮集中在关键操作和主体物件周围，文字区域保持清楚。',prompt:'请为深色产品界面加入克制的局部光效：以近黑或深蓝为底，用紫蓝渐变点亮主视觉和关键操作；保留清晰的文字对比，避免整张卡片均匀泛光。',src:'/assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
-  {id:'light-glow-02',number:'02',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',scenarios:'运动数据卡片、地图导航、进度与方向提示。',focus:'先确定一个视觉焦点，再让光束顺着阅读和移动方向延展；主数字清楚，背景亮度逐渐衰减。',prompt:'请用局部暖橙聚光强调界面中的一个重点，例如步数或导航方向。让光源从焦点附近向外衰减，保持暗色区域承载文字，并避免光束遮住数据。',src:'/assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
-  {id:'light-glow-03',number:'03',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',scenarios:'增长与转化指标、数据概览、图表趋势卡片。',focus:'暖色用于需要关注的变化，冷色用于稳定趋势；让亮度集中在关键数字、曲线节点和当前状态。',prompt:'请在深色数据面板中用暖橙强调增长指标，用冷蓝表达稳定趋势。渐变只出现在卡片局部与图表焦点，正文和小字号保持高对比。',src:'/assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'}
+  {id:'light-glow-01',number:'01',category:'光效',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',scenarios:'产品介绍卡片、文件上传进度、品牌与产品展示。',focus:'让不同光色承担明确的视觉角色；把高亮集中在关键操作和主体物件周围，文字区域保持清楚。',prompt:'请为深色产品界面加入克制的局部光效：以近黑或深蓝为底，用紫蓝渐变点亮主视觉和关键操作；保留清晰的文字对比，避免整张卡片均匀泛光。',src:'/assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
+  {id:'light-glow-02',number:'02',category:'光效',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',scenarios:'运动数据卡片、地图导航、进度与方向提示。',focus:'先确定一个视觉焦点，再让光束顺着阅读和移动方向延展；主数字清楚，背景亮度逐渐衰减。',prompt:'请用局部暖橙聚光强调界面中的一个重点，例如步数或导航方向。让光源从焦点附近向外衰减，保持暗色区域承载文字，并避免光束遮住数据。',src:'/assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
+  {id:'light-glow-03',number:'03',category:'光效',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',scenarios:'增长与转化指标、数据概览、图表趋势卡片。',focus:'暖色用于需要关注的变化，冷色用于稳定趋势；让亮度集中在关键数字、曲线节点和当前状态。',prompt:'请在深色数据面板中用暖橙强调增长指标，用冷蓝表达稳定趋势。渐变只出现在卡片局部与图表焦点，正文和小字号保持高对比。',src:'/assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'},
+  {id:'ning-huang-25',number:'04',category:'个人作品集',title:'NING HUANG ’25 · 银幕聚光',description:'银灰颗粒、巨幅字标与中心悬浮物件组成作品集首屏。',scenarios:'设计师个人主页、视觉作品集封面、品牌活动开场页。',focus:'以宽幅径向聚光制造空间感，再叠加细颗粒噪点；标题贴近画布边缘，中央物件刻意缩小，底部说明保持轻量。',prompt:'创建一个单屏个人设计师作品集首屏：全屏银灰到近黑的放射聚光背景叠加细颗粒噪点；顶部用超大无衬线与斜体衬线混排展示姓名和年份；中央放一枚缓慢旋转、可随指针改变角度的微型 3D 作品方体；底部以小号等宽字体放置简短身份介绍。保持大量留白、单色高反差和克制动效，并支持窄屏与减少动态效果设置。',kind:'ning-hero',alt:'NING HUANG 2025 作品集首屏：颗粒银灰聚光、超大字标和中央悬浮 3D 方体'}
 ];
 
+function ningHeroPreview(size) {
+  return '<div class="ning-art ning-art--' + size + '" data-ning-art role="img" aria-label="' + safe(aestheticImages[3].alt) + '">' +
+    '<div class="ning-wordmark"><span>NING</span><span>HUANG<em>’25</em></span></div>' +
+    '<div class="ning-cube-stage" aria-hidden="true"><div class="ning-cube-shell"><div class="ning-cube">' +
+    '<i class="ning-cube-face ning-cube-front"></i><i class="ning-cube-face ning-cube-back"></i><i class="ning-cube-face ning-cube-right"></i><i class="ning-cube-face ning-cube-left"></i><i class="ning-cube-face ning-cube-top"></i><i class="ning-cube-face ning-cube-bottom"></i>' +
+    '</div></div></div><p class="ning-footer">I’M A DIGITAL DESIGNER BASED IN MELBOURNE, AU<br>FOCUSED ON WEB EXPERIENCE &amp; MOTION DESIGN.</p></div>';
+}
+
 function aestheticGallery() {
-  return '<div class="aesthetic-grid">' + aestheticImages.map(image =>
-    '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' +
-      '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async"></a>' +
-      '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>'
-  ).join('') + '</div>';
+  const categories = [...new Set(aestheticImages.map(image => image.category))];
+  return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + ' STYLES</span></header><div class="aesthetic-grid">' +
+    aestheticImages.filter(image => image.category === category).map(image => {
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+      return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
+        '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
+    }).join('') + '</div></section>').join('');
 }
 
 function aestheticDetail(image) {
-  return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">← 返回审美灵感</a>' +
-    '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art"><img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440"><figcaption>' + safe(image.number) + ' / 光效参考图</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · 光效</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' +
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">返回审美灵感</a>' +
+    '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + (image.kind === 'ning-hero' ? '<a class="aesthetic-source-link" href="https://ning-h.com/" target="_blank" rel="noopener noreferrer">打开参考网站</a>' : '') +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
-    '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用 ↗</button></div></section></div></div>';
+    '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }
 
 export function inspiration() {
   return '<nav class="inspo-section-tabs" aria-label="设计灵感板块">' +
     '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
-    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>光效</h2></div><p>从你提供的参考图中，查看光效在产品卡片、导航与数据界面中的不同表达。</p></header><div id="aesthetic-content"></div></section>' +
+    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>审美灵感</h2></div><p>从完整页面与视觉作品中提取风格语言，并通过预览观察版式、材质和动效的组合。</p></header><div id="aesthetic-content"></div></section>' +
     '<section class="methods-section" id="methods-section" hidden><div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="设计方法分类">' +
     inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
     '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
@@ -542,6 +554,19 @@ export function bindInspiration() {
       sessionStorage.setItem('form-agent-prefill', image.prompt);
       location.hash = 'agent';
     };
+    const art = aestheticContent.querySelector('.ning-art--large');
+    art?.addEventListener('pointermove', event => {
+      const bounds = art.getBoundingClientRect();
+      const x = Math.max(0,Math.min(100,((event.clientX - bounds.left) / bounds.width) * 100));
+      const y = Math.max(0,Math.min(100,((event.clientY - bounds.top) / bounds.height) * 100));
+      art.style.setProperty('--spot-x',x + '%');
+      art.style.setProperty('--spot-y',y + '%');
+      art.style.setProperty('--cube-rx',((50 - y) * .28) + 'deg');
+      art.style.setProperty('--cube-ry',((x - 50) * .36) + 'deg');
+    });
+    art?.addEventListener('pointerleave',() => {
+      ['--spot-x','--spot-y','--cube-rx','--cube-ry'].forEach(property => art.style.removeProperty(property));
+    });
   }
   function setSection(next, resetImage = true) {
     section = next;
