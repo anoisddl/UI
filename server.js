@@ -109,7 +109,7 @@ export async function route(request,response) {
     if (request.method === 'GET' && publicFiles.has(path)) {
       const [filename,mime] = publicFiles.get(path);
       const contents = await readFile(new URL('./public/' + filename,import.meta.url));
-      response.writeHead(200,{'Content-Type':mime + (mime.startsWith('image/') ? '' : '; charset=utf-8'),'X-Content-Type-Options':'nosniff'});
+      response.writeHead(200,{'Content-Type':mime + (mime.startsWith('image/') ? '' : '; charset=utf-8'),'Cache-Control':mime.startsWith('text/')||mime==='application/javascript'?'no-cache':'public, max-age=300','X-Content-Type-Options':'nosniff'});
       return response.end(contents);
     }
     json(response,404,{error:'页面不存在'});
