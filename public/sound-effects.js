@@ -45,7 +45,7 @@ const rawWav = file => `https://raw.githubusercontent.com/Shouzhuo03/Shouzhuo-SF
 
 function exampleCard(item) {
   return `<article class="sfx-example-card">
-    <div class="sfx-card-top"><span class="sfx-number">${item.number}</span><span class="sfx-chip">${item.detail}</span></div>
+    <div class="sfx-card-top"><span class="sfx-chip">${item.detail}</span></div>
     <div class="sfx-wave sfx-wave-${item.id}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h3>${item.name}</h3>
     <p>${item.description}</p>
@@ -58,11 +58,11 @@ export function soundEffectsPage() {
   return `<section class="sfx-library" aria-label="音效 Skill">
     <header class="sfx-hero">
       <div class="sfx-hero-copy">
-        <div class="sfx-hero-label"><span class="sfx-status-dot"></span> OPEN SOURCE · MIT LICENSE</div>
+      <div class="sfx-hero-label">OPEN SOURCE · MIT LICENSE</div>
         <h2>让动效落到听觉里</h2>
         <p>读取动画源码或视频时间轴，为关键动作配上节制、贴合运动节奏的声音。试听下面的合成样例，或直接把 Skill 加载到兼容的 Agent。</p>
         <div class="sfx-hero-actions">
-          <a class="sfx-primary-link" href="${repository}" target="_blank" rel="noopener noreferrer">打开 Shouzhuo SFX 仓库 ↗</a>
+          <a class="sfx-primary-link" href="${repository}" target="_blank" rel="noopener noreferrer">打开 Shouzhuo SFX 仓库</a>
           <button type="button" class="sfx-secondary-button" data-sfx-copy="agent">复制给组件 Agent</button>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function soundEffectsPage() {
     </header>
 
     <section class="sfx-section" aria-labelledby="sfx-preview-title">
-      <div class="sfx-section-heading"><div><span class="sfx-kicker">SOUND PREVIEW</span><h2 id="sfx-preview-title">四类动作音效</h2></div><a href="${repository}/tree/main/downloads" target="_blank" rel="noopener noreferrer">全部 WAV 素材 ↗</a></div>
+      <div class="sfx-section-heading"><div><span class="sfx-kicker">SOUND PREVIEW</span><h2 id="sfx-preview-title">四类动作音效</h2></div><a href="${repository}/tree/main/downloads" target="_blank" rel="noopener noreferrer">全部 WAV 素材</a></div>
       <div class="sfx-example-grid">${examples.map(exampleCard).join('')}</div>
     </section>
 
@@ -87,7 +87,7 @@ export function soundEffectsPage() {
     <section class="sfx-related" aria-label="相关视频案例">
       <div class="sfx-related-icon" aria-hidden="true">↗</div>
       <div class="sfx-related-copy"><span class="sfx-kicker">RELATED VIDEO REFERENCE</span><h2>Gemini 4 Neon 动效与视频案例</h2><p>这个仓库整理了 Gemini 4 Neon 的 HTML 动效、产品界面与视频案例，并提供从提示词到 HTML、再录制 MP4 的教程。录出的画面可以接入上面的音效流程。</p></div>
-      <div class="sfx-related-links"><a href="${geminiRepository}" target="_blank" rel="noopener noreferrer">打开案例仓库 ↗</a><a href="${geminiTutorial}" target="_blank" rel="noopener noreferrer">查看 HTML → MP4 教程 ↗</a></div>
+      <div class="sfx-related-links"><a href="${geminiRepository}" target="_blank" rel="noopener noreferrer">打开案例仓库</a><a href="${geminiTutorial}" target="_blank" rel="noopener noreferrer">查看 HTML → MP4 教程</a></div>
     </section>
 
     <footer class="sfx-source-footer"><p>音效 Skill：<a href="${repository}" target="_blank" rel="noopener noreferrer">Shouzhuo03 / Shouzhuo-SFX-skill</a> · MIT License</p><p>Gemini 4 Neon 案例：<a href="${geminiRepository}" target="_blank" rel="noopener noreferrer">sandbase-lab / awesome-gemini-4-neon</a></p></footer>
