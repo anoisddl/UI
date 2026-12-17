@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Fetch public Skill catalog
+        run: node scripts/fetch-skill-feed.mjs
       - run: node scripts/build-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

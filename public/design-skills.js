@@ -288,7 +288,10 @@ export function bindDesignSkills() {
     error.hidden = true;
     resultCount.textContent = '正在载入…';
     try {
-      const response = await fetch('/api/skills');
+      const endpoint = document.documentElement.dataset.hosting === 'static'
+        ? `./skills-feed.json?v=${Date.now()}`
+        : '/api/skills';
+      const response = await fetch(endpoint, {cache:'no-store'});
       const payload = await response.json();
       if (!response.ok || !Array.isArray(payload.skills)) throw new Error(payload.error || 'Skill 列表暂不可用');
       skills = payload.skills.slice().sort((a, b) => {
