@@ -133,7 +133,7 @@ function bindCatalog() {
   let selected='button';
   let query='';
   function renderDetail(item) {
-    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由 FORM UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
+    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由冻冻梨 UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
     if(item.id==='badge'||item.id==='dashboard'){
       const toggle=document.createElement('button');
@@ -348,7 +348,7 @@ function bindAgent() {
     try {
       let htmlResult,title;
       if(modelApiConfig){
-        htmlResult=await generateHtml(modelApiConfig,'你是 FORM UI Studio 的页面生成助手。以简约浅色界面为主，用少量蓝色作为辅助色。优先使用语义化 HTML 和 CSS，生成适配移动端的完整页面。', $('#requirements').value.trim());
+        htmlResult=await generateHtml(modelApiConfig,'你是冻冻梨 UI Studio 的页面生成助手。以简约浅色界面为主，用少量蓝色作为辅助色。优先使用语义化 HTML 和 CSS，生成适配移动端的完整页面。', $('#requirements').value.trim());
         title='AI 预览 · '+modelApiConfig.model;
       }else{
         const result=await api('/api/compose',{requirements:$('#requirements').value});
@@ -454,7 +454,7 @@ function render() {
   const [title,subtitle,description]=pages[page];
   $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','skills','sound-effects','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
-  document.title=title+' · FORM UI Studio';
+  document.title=title+' · 冻冻梨 UI 库';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
   renderers[page][1]();
 }

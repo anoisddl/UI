@@ -22,6 +22,7 @@ const assetFiles={
   '/style-catalog.js':['public/style-catalog.js','text/javascript'],
   '/design-skills.js':['public/design-skills.js','text/javascript'],
   '/sound-effects.js':['public/sound-effects.js','text/javascript'],
+  '/assets/brand/dongdongli-mark.png':['public/assets/brand/dongdongli-mark.png','image/png'],
   '/assets/inspiration/light-glow-01.png':['public/assets/inspiration/light-glow-01.png','image/png'],
   '/assets/inspiration/light-glow-02.png':['public/assets/inspiration/light-glow-02.png','image/png'],
   '/assets/inspiration/light-glow-03.png':['public/assets/inspiration/light-glow-03.png','image/png']

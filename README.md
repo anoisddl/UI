@@ -1,4 +1,4 @@
-# FORM UI Studio
+# 冻冻梨 UI Studio
 
 中文 UI 设计与原型工作台。需要 Node.js 22 或更新版本，无需安装第三方依赖。
 

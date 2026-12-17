@@ -98,7 +98,7 @@ export function bindAssetGenerator(getModelConfig) {
     button.disabled=true;button.textContent='正在生成…';status.textContent='正在请求 '+config.model+' 生成 HTML…';
     copy.disabled=true;download.disabled=true;frame.hidden=true;document.querySelector('#asset-empty').hidden=false;
     try{
-      generatedHtml=await generateHtml(config,'你是 FORM UI Studio 的 HTML 素材设计助手。根据用户描述制作一份完整、精致、适合直接预览的 HTML 素材页。画布以浅色和少量蓝色为主，突出素材本身；可使用 CSS 图形、渐变和内联 SVG 绘制图标、纹理或精灵图。禁止生成或引用 PNG/JPEG/WebP 图片，不要使用外部资源。',description);
+      generatedHtml=await generateHtml(config,'你是冻冻梨 UI Studio 的 HTML 素材设计助手。根据用户描述制作一份完整、精致、适合直接预览的 HTML 素材页。画布以浅色和少量蓝色为主，突出素材本身；可使用 CSS 图形、渐变和内联 SVG 绘制图标、纹理或精灵图。禁止生成或引用 PNG/JPEG/WebP 图片，不要使用外部资源。',description);
       frame.srcdoc=generatedHtml;frame.hidden=false;document.querySelector('#asset-empty').hidden=true;
       copy.disabled=false;download.disabled=false;status.textContent='HTML 素材已生成 · '+config.model;
     }catch(error){status.textContent=error.message;}
