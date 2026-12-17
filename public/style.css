@@ -783,6 +783,8 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 @media(max-width:1000px) { .aesthetic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) {
   .inspo-section-tabs { margin-bottom:22px; }
+  .inspo-section-tabs { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .inspo-section-tab { min-width:0; padding-inline:8px; }
   .aesthetic-heading { align-items:flex-start; flex-direction:column; gap:8px; }
   .aesthetic-grid { grid-template-columns:1fr; gap:15px; }
   .aesthetic-card-copy { padding:12px 13px 14px; }

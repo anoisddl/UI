@@ -609,13 +609,15 @@ function githubResourcePreview(image,mode='tile') {
     '<div class="github-resource-preview-foot"><span>csuyincs-creator / ' + safe(repoName) + '</span><span>↗</span></div></div>';
 }
 
-function aestheticGallery() {
-  const categories = [...new Set(aestheticImages.map(image => image.category))];
+function aestheticGallery(section = 'aesthetic') {
+  const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
+  const categories = [...new Set(images.map(image => image.category))];
   return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
-    aestheticImages.filter(image => image.category === category).map(image => {
+    images.filter(image => image.category === category).map(image => {
       const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
-      return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
-        '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
+      const href = '#inspiration?section=' + section + '&image=' + encodeURIComponent(image.id);
+      return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
+        '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
     }).join('') + '</div></section>').join('');
 }
 
@@ -629,9 +631,11 @@ function aestheticDetail(image) {
   const resourceLicense = image.kind === 'github-resource'
     ? '<div class="github-resource-license"><span>' + safe(image.licenseNote) + '</span>' + (image.licenseUrl ? '<a href="' + safe(image.licenseUrl) + '" target="_blank" rel="noopener noreferrer">许可文本 ↗</a>' : '') + (image.noticeUrl ? '<a href="' + safe(image.noticeUrl) + '" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>' : '') + '</div>'
     : '';
-  return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">返回审美灵感</a>' +
+  const parentSection = image.category === '设计资源' ? 'resources' : 'aesthetic';
+  const parentLabel = parentSection === 'resources' ? '设计资源' : '审美灵感';
+  return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=' + parentSection + '">返回' + parentLabel + '</a>' +
     '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink + resourceLicense +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">' + parentLabel + ' · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink + resourceLicense +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
     '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }
@@ -639,8 +643,10 @@ function aestheticDetail(image) {
 export function inspiration() {
   return '<nav class="inspo-section-tabs" aria-label="设计灵感板块">' +
     '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
+    '<button type="button" class="inspo-section-tab" data-inspo-section="resources" aria-pressed="false">设计资源</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
     '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>审美灵感</h2></div><p>从完整页面与视觉作品中提取风格语言，并通过预览观察版式、材质和动效的组合。</p></header><div id="aesthetic-content"></div></section>' +
+    '<section class="resources-section" id="resources-section" hidden><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">DESIGN RESOURCES</span><h2>设计资源</h2></div><p>浏览精选设计工具、作品集与开源资源，查看案例说明并访问原始网站。</p></header><div id="design-resources-content"></div></section>' +
     '<section class="methods-section" id="methods-section" hidden><div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="设计方法分类">' +
     inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
     '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
@@ -651,13 +657,15 @@ export function bindInspiration() {
   let category = '全部';
   let query = '';
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
-  let section = params.get('section') === 'methods' ? 'methods' : 'aesthetic';
+  let section = ['methods','resources'].includes(params.get('section')) ? params.get('section') : 'aesthetic';
   let selected = params.get('tip') || 'content-first';
   let selectedImage = params.get('image') || '';
+  if (section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage && image.category === '设计资源')) section = 'resources';
   const aestheticContent = document.querySelector('#aesthetic-content');
+  const resourceContent = document.querySelector('#design-resources-content');
   let videoObserver = null;
-  function bindWebsitePreviewVideos() {
-    const videos = aestheticContent.querySelectorAll('video[data-lazy-src]');
+  function bindWebsitePreviewVideos(content) {
+    const videos = content.querySelectorAll('video[data-lazy-src]');
     if (!videos.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     videoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       const video = entry.target;
@@ -669,7 +677,8 @@ export function bindInspiration() {
     videos.forEach(video => videoObserver.observe(video));
   }
   function updateHash() {
-    const detail = section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage);
+    const detail = (section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage && image.category !== '设计资源')) ||
+      (section === 'resources' && aestheticImages.some(image => image.id === selectedImage && image.category === '设计资源'));
     const query = section === 'methods' && selected ? '&tip=' + encodeURIComponent(selected) : detail ? '&image=' + encodeURIComponent(selectedImage) : '';
     history.replaceState(null,'','#inspiration?section=' + section + query);
   }
@@ -677,19 +686,22 @@ export function bindInspiration() {
     videoObserver?.disconnect();
     videoObserver = null;
     aestheticContent.querySelectorAll('video').forEach(video => video.pause());
-    const image = aestheticImages.find(entry => entry.id === selectedImage);
-    aestheticContent.innerHTML = image ? aestheticDetail(image) : aestheticGallery();
-    if (!image) { bindWebsitePreviewVideos(); return; }
-    aestheticContent.querySelector('[data-aesthetic-copy]').onclick = async event => {
+    resourceContent.querySelectorAll('video').forEach(video => video.pause());
+    if (section === 'methods') return;
+    const content = section === 'resources' ? resourceContent : aestheticContent;
+    const image = aestheticImages.find(entry => entry.id === selectedImage && (entry.category === '设计资源') === (section === 'resources'));
+    content.innerHTML = image ? aestheticDetail(image) : aestheticGallery(section);
+    if (!image) { bindWebsitePreviewVideos(content); return; }
+    content.querySelector('[data-aesthetic-copy]').onclick = async event => {
       const button = event.currentTarget;
       try { await navigator.clipboard.writeText(image.prompt); button.textContent = '已复制'; }
       catch { button.textContent = '剪贴板不可用'; }
     };
-    aestheticContent.querySelector('[data-aesthetic-use]').onclick = () => {
+    content.querySelector('[data-aesthetic-use]').onclick = () => {
       sessionStorage.setItem('form-agent-prefill', image.prompt);
       location.hash = 'agent';
     };
-    const art = aestheticContent.querySelector('.ning-art--large');
+    const art = content.querySelector('.ning-art--large');
     art?.addEventListener('pointermove', event => {
       const bounds = art.getBoundingClientRect();
       const x = Math.max(0,Math.min(100,((event.clientX - bounds.left) / bounds.width) * 100));
@@ -707,6 +719,7 @@ export function bindInspiration() {
     section = next;
     if (resetImage) selectedImage = '';
     document.querySelector('#aesthetic-section').hidden = section !== 'aesthetic';
+    document.querySelector('#resources-section').hidden = section !== 'resources';
     document.querySelector('#methods-section').hidden = section !== 'methods';
     document.querySelectorAll('[data-inspo-section]').forEach(button => {
       const active = button.dataset.inspoSection === section;
