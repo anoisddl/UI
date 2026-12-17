@@ -671,6 +671,7 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .aesthetic-gallery-group-head h3 { margin:0; font-size:18px; letter-spacing:-.03em; }
 .aesthetic-gallery-group-head span { color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
 .aesthetic-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:start; }
+#resources-section .aesthetic-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
 .aesthetic-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px #00000008; }
 .aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:pointer; }
 .aesthetic-image-button img { width:100%; height:100%; object-fit:contain; }
@@ -779,14 +780,15 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .ning-footer { position:absolute; z-index:1; right:8%; bottom:6%; left:8%; margin:0; color:#efefef; font:clamp(7px,1.45cqw,13px)/1.1 "IBM Plex Mono",monospace; letter-spacing:-.04em; text-align:center; text-shadow:0 1px 8px #0006; }
 @keyframes ning-cube-spin { from{transform:rotateX(-16deg) rotateY(0)} to{transform:rotateX(-16deg) rotateY(360deg)} }
 @media(prefers-reduced-motion:reduce) { .ning-cube-shell { animation:none; } }
-@media(max-width:1200px) { .aesthetic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media(max-width:1000px) { .aesthetic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:1200px) { .aesthetic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } #resources-section .aesthetic-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:1000px) { .aesthetic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #resources-section .aesthetic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:700px) {
   .inspo-section-tabs { margin-bottom:22px; }
   .inspo-section-tabs { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .inspo-section-tab { min-width:0; padding-inline:8px; }
   .aesthetic-heading { align-items:flex-start; flex-direction:column; gap:8px; }
   .aesthetic-grid { grid-template-columns:1fr; gap:15px; }
+  #resources-section .aesthetic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .aesthetic-card-copy { padding:12px 13px 14px; }
   .aesthetic-detail-layout { grid-template-columns:1fr; gap:15px; }
   .aesthetic-detail-art { padding:12px; }
@@ -794,3 +796,4 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
   .aesthetic-detail-copy h2 { font-size:22px; }
   .ning-art--large { min-height:280px; }
 }
+@media(max-width:420px) { #resources-section .aesthetic-grid { grid-template-columns:1fr; } }
