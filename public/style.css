@@ -131,9 +131,14 @@ p { margin: 0; color: var(--muted); line-height: 1.7; }
 }
 .index-item:hover { color: var(--ink); background: var(--panel); }
 .index-item.active { color: var(--ink); background: var(--panel); border-color: var(--line); box-shadow: 0 3px 14px #17170e08; }
-.chart-reference-item { border-color:var(--line); background:var(--panel); text-decoration:none; }
-.chart-reference-item:hover { border-color:var(--green); color:var(--ink); }
-.chart-reference-item .component-index-icon { color:var(--accent); }
+.chart-reference-item { position:relative; border-color:color-mix(in srgb,var(--green) 38%,var(--line)); background:color-mix(in srgb,var(--green) 8%,var(--panel)); text-decoration:none; box-shadow:0 2px 10px #17170e0a; }
+.chart-reference-item::before { position:absolute; top:8px; bottom:8px; left:0; width:3px; border-radius:0 3px 3px 0; background:var(--green); content:""; }
+.chart-reference-item:hover { border-color:var(--green); background:color-mix(in srgb,var(--green) 14%,var(--panel)); color:var(--ink); }
+.chart-reference-icon { border-color:var(--green); background:var(--green); color:var(--panel); font-size:15px; font-weight:700; }
+.chart-reference-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; }
+.chart-reference-heading strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chart-reference-badge { flex:none; padding:3px 6px; border-radius:999px; background:var(--green); color:var(--panel)!important; font:8px "IBM Plex Mono",monospace!important; letter-spacing:.02em; }
+.chart-reference-summary { font-size:9px!important; }
 .index-item > span:last-child { display: grid; min-width: 0; gap: 4px; }
 .index-item strong { color: var(--ink); font-size: 12px; font-weight: 600; }
 .index-item small { overflow: hidden; color: var(--muted); font-size: 10px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }

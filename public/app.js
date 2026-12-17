@@ -189,7 +189,7 @@ function bindCatalog() {
     const scrollTop=resetListScroll?0:componentList.scrollTop;
     if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
-    const pinnedReference=filter==='数据可视化'?'<a class="index-item chart-reference-item" href="https://www.mebius.design/freebies/charts" target="_blank" rel="noopener noreferrer"><span class="component-index-icon">'+icon('chart')+'</span><span><strong>Mebius Charts</strong><small>置顶参考 · 交互图表与动效 ↗</small></span></a>':'';
+    const pinnedReference=filter==='数据可视化'?'<a class="index-item chart-reference-item" href="https://www.mebius.design/freebies/charts" target="_blank" rel="noopener noreferrer" aria-label="置顶外部参考：Mebius Charts，在新标签页打开"><span class="component-index-icon chart-reference-icon" aria-hidden="true">↗</span><span class="chart-reference-content"><span class="chart-reference-heading"><strong>Mebius Charts</strong><small class="chart-reference-badge">置顶外链</small></span><small class="chart-reference-summary">外部网站 · 交互图表与动效参考</small></span></a>':'';
     const componentItems=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('');
     componentList.innerHTML=pinnedReference+(componentItems||'<p class="empty-index">没有匹配的组件。</p>');
     componentList.scrollTop=scrollTop;
