@@ -126,7 +126,7 @@ function bindColors() {
   renderPalette();
 }
 function catalog() {
-  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><a class="chart-reference-pin" id="chart-reference-pin" href="https://www.mebius.design/freebies/charts" target="_blank" rel="noopener noreferrer" hidden><span class="chart-reference-pin-icon">${icon('chart')}</span><span class="chart-reference-pin-copy"><small>置顶参考 · DATA VISUALIZATION</small><strong>Mebius Design · Charts</strong><span>交互式数据图表与动效案例</span></span><span class="chart-reference-pin-action">打开网站 ↗</span></a><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
+  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
   let filter='全部';
@@ -183,19 +183,27 @@ function bindCatalog() {
       else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}${dataVisualizationCss}</style>\n${item.html}`);
     };
   }
-  function show() {
+  function show(resetListScroll=false) {
     const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
-    $('#chart-reference-pin').hidden=filter!=='数据可视化';
+    const componentList=$('#component-list');
+    const scrollTop=resetListScroll?0:componentList.scrollTop;
     if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
-    $('#component-list').innerHTML=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('')||'<p class="empty-index">没有匹配的组件。</p>';
+    const pinnedReference=filter==='数据可视化'?'<a class="index-item chart-reference-item" href="https://www.mebius.design/freebies/charts" target="_blank" rel="noopener noreferrer"><span class="component-index-icon">'+icon('chart')+'</span><span><strong>Mebius Charts</strong><small>置顶参考 · 交互图表与动效 ↗</small></span></a>':'';
+    const componentItems=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('');
+    componentList.innerHTML=pinnedReference+(componentItems||'<p class="empty-index">没有匹配的组件。</p>');
+    componentList.scrollTop=scrollTop;
+    const indexPanel=$('.index-panel');
+    const updateListFade=()=>indexPanel.classList.toggle('has-more',componentList.scrollHeight>componentList.clientHeight+1&&componentList.scrollTop+componentList.clientHeight<componentList.scrollHeight-1);
+    componentList.onscroll=updateListFade;
+    updateListFade();
     const current=catalogComponents.find(item=>item.id===selected);
     if(current) renderDetail(current);else $('#component-detail').textContent='没有匹配的组件';
-    $('#component-list').querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
+    componentList.querySelectorAll('[data-component]').forEach(button=>button.onclick=()=>{selected=button.dataset.component;show();});
   }
-  document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show();});
-  $('#component-query').oninput=event=>{query=event.target.value.trim().toLowerCase();show();};
-  show();
+  document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show(true);});
+  $('#component-query').oninput=event=>{query=event.target.value.trim().toLowerCase();show(true);};
+  show(true);
 }
 
 function agent() {
