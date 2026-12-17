@@ -489,7 +489,7 @@ const aestheticImages = [
   {id:'light-glow-03',number:'03',category:'光效',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',scenarios:'增长与转化指标、数据概览、图表趋势卡片。',focus:'暖色用于需要关注的变化，冷色用于稳定趋势；让亮度集中在关键数字、曲线节点和当前状态。',prompt:'请在深色数据面板中用暖橙强调增长指标，用冷蓝表达稳定趋势。渐变只出现在卡片局部与图表焦点，正文和小字号保持高对比。',src:'./assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'},
   {id:'ning-huang-25',number:'04',category:'灵感网站',title:'NING HUANG ’25 · 银幕聚光',description:'银灰颗粒、巨幅字标与中心悬浮物件组成作品集首屏。',scenarios:'设计师个人主页、视觉作品集封面、品牌活动开场页。',focus:'以宽幅径向聚光制造空间感，再叠加细颗粒噪点；标题贴近画布边缘，中央物件刻意缩小，底部说明保持轻量。',prompt:'创建一个单屏个人设计师作品集首屏：全屏银灰到近黑的放射聚光背景叠加细颗粒噪点；顶部用超大无衬线与斜体衬线混排展示姓名和年份；中央放一枚缓慢旋转、可随指针改变角度的微型 3D 作品方体；底部以小号等宽字体放置简短身份介绍。保持大量留白、单色高反差和克制动效，并支持窄屏与减少动态效果设置。',kind:'ning-hero',alt:'NING HUANG 2025 作品集首屏：颗粒银灰聚光、超大字标和中央悬浮 3D 方体'},
   {id:'somoday',number:'05',category:'灵感网站',title:'Somoday · 网站演示',description:'短视频展示加载完成后的页面，跳过淡绿色入场效果。',scenarios:'网页作品集、品牌网站、动效与版式参考。',focus:'观察网页首屏结构、字体层级、页面留白与滚动中的视觉节奏。',prompt:'参考 Somoday 网站的版式和动效节奏，为一个网页作品集设计轻盈、清晰的首屏；保留足够留白和明确的内容层级，适配桌面与移动屏幕。',kind:'site-demo',src:'./assets/inspiration/somoday-demo.mp4',poster:'./assets/inspiration/somoday-poster.webp',websiteUrl:'https://www.somoday.com/',alt:'Somoday 网站的简短页面演示视频'},
-  {id:'lando-norris',number:'06',category:'灵感网站',title:'Lando Norris · 赛车个人网站',description:'用鲜明的赛道视觉呈现个人品牌与竞速文化。',scenarios:'运动员个人品牌、赛事专题、沉浸式官网。',focus:'观察主题色、数字字标与速度线如何在首屏建立品牌识别。',prompt:'为一位赛车手设计个人网站首屏：用清晰的姓名字标、醒目的赛车号码与速度感构图建立识别度；保留足够对比度和留白，让赛事照片和个人信息易于阅读。',kind:'site-link',websiteUrl:'https://landonorris.com/',alt:'Lando Norris 个人网站视觉灵感'}
+  {id:'lando-norris',number:'06',category:'灵感网站',title:'Lando Norris · 赛车个人网站',description:'浅色等高线背景、车手肖像与荧光绿按钮组成鲜明的个人主页首屏。',scenarios:'运动员个人品牌、赛事专题、沉浸式官网。',focus:'观察曲线背景与大幅人物肖像如何构成首屏；荧光绿操作按钮作为品牌强调色，搭配赛事信息卡建立浏览节奏。',prompt:'为一位赛车手设计个人网站首屏：用简洁的姓名标识、醒目的荧光色操作按钮和大幅人物肖像建立品牌识别；以浅色等高线图形衬托主体，并加入精简的赛事信息卡。保留足够对比度和留白，让赛事照片与个人信息易于阅读。',kind:'site-link',src:'./assets/inspiration/lando-norris-poster.webp',websiteUrl:'https://landonorris.com/',alt:'Lando Norris 官网首页风格封面：车手肖像、荧光绿按钮与等高线背景'}
 ];
 
 function ningHeroPreview(size) {
@@ -509,7 +509,7 @@ function websiteDemoPreview(image, mode = 'tile') {
 }
 
 function landoNorrisPreview(image) {
-  return '<div class="lando-preview" role="img" aria-label="' + safe(image.alt) + '"><div class="lando-preview-top"><span>LN / 04</span><span>PERSONAL SITE</span></div><div class="lando-preview-center"><small>FORMULA 1 · BRITISH DRIVER</small><strong>LANDO<br>NORRIS</strong><i>04</i></div><div class="lando-preview-track" aria-hidden="true"></div><div class="lando-preview-bottom">LANDONORRIS.COM <span>↗</span></div></div>';
+  return '<img class="lando-preview" src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="720" height="960" loading="lazy" decoding="async">';
 }
 
 function aestheticGallery() {
