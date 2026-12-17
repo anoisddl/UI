@@ -487,7 +487,9 @@ const aestheticImages = [
   {id:'light-glow-01',number:'01',category:'光效',title:'高级设计分享 · 光效篇',description:'深色卡片、局部紫蓝光与柔和渐变材质。',scenarios:'产品介绍卡片、文件上传进度、品牌与产品展示。',focus:'让不同光色承担明确的视觉角色；把高亮集中在关键操作和主体物件周围，文字区域保持清楚。',prompt:'请为深色产品界面加入克制的局部光效：以近黑或深蓝为底，用紫蓝渐变点亮主视觉和关键操作；保留清晰的文字对比，避免整张卡片均匀泛光。',src:'./assets/inspiration/light-glow-01.png',alt:'高级设计分享光效篇：深色界面中的紫蓝光效作品集'},
   {id:'light-glow-02',number:'02',category:'光效',title:'光 · 聚光与方向',description:'用暖色光束突出运动数据与导航方向。',scenarios:'运动数据卡片、地图导航、进度与方向提示。',focus:'先确定一个视觉焦点，再让光束顺着阅读和移动方向延展；主数字清楚，背景亮度逐渐衰减。',prompt:'请用局部暖橙聚光强调界面中的一个重点，例如步数或导航方向。让光源从焦点附近向外衰减，保持暗色区域承载文字，并避免光束遮住数据。',src:'./assets/inspiration/light-glow-02.png',alt:'光效灵感：运动数据与导航界面中的橙色聚光'},
   {id:'light-glow-03',number:'03',category:'光效',title:'光 · 冷暖数据层级',description:'以冷暖光色区分数据角色与阅读重点。',scenarios:'增长与转化指标、数据概览、图表趋势卡片。',focus:'暖色用于需要关注的变化，冷色用于稳定趋势；让亮度集中在关键数字、曲线节点和当前状态。',prompt:'请在深色数据面板中用暖橙强调增长指标，用冷蓝表达稳定趋势。渐变只出现在卡片局部与图表焦点，正文和小字号保持高对比。',src:'./assets/inspiration/light-glow-03.png',alt:'光效灵感：蓝色与橙色数据卡片的光效对比'},
-  {id:'ning-huang-25',number:'04',category:'个人作品集',title:'NING HUANG ’25 · 银幕聚光',description:'银灰颗粒、巨幅字标与中心悬浮物件组成作品集首屏。',scenarios:'设计师个人主页、视觉作品集封面、品牌活动开场页。',focus:'以宽幅径向聚光制造空间感，再叠加细颗粒噪点；标题贴近画布边缘，中央物件刻意缩小，底部说明保持轻量。',prompt:'创建一个单屏个人设计师作品集首屏：全屏银灰到近黑的放射聚光背景叠加细颗粒噪点；顶部用超大无衬线与斜体衬线混排展示姓名和年份；中央放一枚缓慢旋转、可随指针改变角度的微型 3D 作品方体；底部以小号等宽字体放置简短身份介绍。保持大量留白、单色高反差和克制动效，并支持窄屏与减少动态效果设置。',kind:'ning-hero',alt:'NING HUANG 2025 作品集首屏：颗粒银灰聚光、超大字标和中央悬浮 3D 方体'}
+  {id:'ning-huang-25',number:'04',category:'灵感网站',title:'NING HUANG ’25 · 银幕聚光',description:'银灰颗粒、巨幅字标与中心悬浮物件组成作品集首屏。',scenarios:'设计师个人主页、视觉作品集封面、品牌活动开场页。',focus:'以宽幅径向聚光制造空间感，再叠加细颗粒噪点；标题贴近画布边缘，中央物件刻意缩小，底部说明保持轻量。',prompt:'创建一个单屏个人设计师作品集首屏：全屏银灰到近黑的放射聚光背景叠加细颗粒噪点；顶部用超大无衬线与斜体衬线混排展示姓名和年份；中央放一枚缓慢旋转、可随指针改变角度的微型 3D 作品方体；底部以小号等宽字体放置简短身份介绍。保持大量留白、单色高反差和克制动效，并支持窄屏与减少动态效果设置。',kind:'ning-hero',alt:'NING HUANG 2025 作品集首屏：颗粒银灰聚光、超大字标和中央悬浮 3D 方体'},
+  {id:'somoday',number:'05',category:'灵感网站',title:'Somoday · 网站演示',description:'短视频展示加载完成后的页面，跳过淡绿色入场效果。',scenarios:'网页作品集、品牌网站、动效与版式参考。',focus:'观察网页首屏结构、字体层级、页面留白与滚动中的视觉节奏。',prompt:'参考 Somoday 网站的版式和动效节奏，为一个网页作品集设计轻盈、清晰的首屏；保留足够留白和明确的内容层级，适配桌面与移动屏幕。',kind:'site-demo',src:'./assets/inspiration/somoday-demo.mp4',poster:'./assets/inspiration/somoday-poster.webp',websiteUrl:'https://www.somoday.com/',alt:'Somoday 网站的简短页面演示视频'},
+  {id:'lando-norris',number:'06',category:'灵感网站',title:'Lando Norris · 赛车个人网站',description:'用鲜明的赛道视觉呈现个人品牌与竞速文化。',scenarios:'运动员个人品牌、赛事专题、沉浸式官网。',focus:'观察主题色、数字字标与速度线如何在首屏建立品牌识别。',prompt:'为一位赛车手设计个人网站首屏：用清晰的姓名字标、醒目的赛车号码与速度感构图建立识别度；保留足够对比度和留白，让赛事照片和个人信息易于阅读。',kind:'site-link',websiteUrl:'https://landonorris.com/',alt:'Lando Norris 个人网站视觉灵感'}
 ];
 
 function ningHeroPreview(size) {
@@ -498,22 +500,33 @@ function ningHeroPreview(size) {
     '</div></div></div><p class="ning-footer">I’M A DIGITAL DESIGNER BASED IN MELBOURNE, AU<br>FOCUSED ON WEB EXPERIENCE &amp; MOTION DESIGN.</p></div>';
 }
 
+function websiteDemoPreview(image, mode = 'tile') {
+  const sourceAttribute = mode === 'tile' ? 'data-lazy-src' : 'src';
+  const controls = mode === 'large' ? ' controls' : '';
+  const preload = mode === 'large' ? 'metadata' : 'none';
+  const className = mode === 'large' ? 'aesthetic-detail-video' : 'aesthetic-card-video';
+  return '<video class="' + className + '" ' + sourceAttribute + '="' + safe(image.src) + '" poster="' + safe(image.poster) + '" muted playsinline loop preload="' + preload + '" aria-label="' + safe(image.alt) + '"' + controls + '></video>';
+}
+
+function landoNorrisPreview(image) {
+  return '<div class="lando-preview" role="img" aria-label="' + safe(image.alt) + '"><div class="lando-preview-top"><span>LN / 04</span><span>PERSONAL SITE</span></div><div class="lando-preview-center"><small>FORMULA 1 · BRITISH DRIVER</small><strong>LANDO<br>NORRIS</strong><i>04</i></div><div class="lando-preview-track" aria-hidden="true"></div><div class="lando-preview-bottom">LANDONORRIS.COM <span>↗</span></div></div>';
+}
+
 function aestheticGallery() {
   const categories = [...new Set(aestheticImages.map(image => image.category))];
-  return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + ' STYLES</span></header><div class="aesthetic-grid">' +
+  return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
     aestheticImages.filter(image => image.category === category).map(image => {
-      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'site-link' ? landoNorrisPreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
         '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
-    }).join('') + '</div></section>').join('') +
-    '<section class="aesthetic-gallery-group aesthetic-sites"><header class="aesthetic-gallery-group-head"><h3>灵感网站</h3><span>01 WEBSITE</span></header><a class="aesthetic-site-card" href="https://www.somoday.com/" target="_blank" rel="noopener noreferrer"><span class="aesthetic-site-mark" aria-hidden="true">S</span><span class="aesthetic-site-copy"><strong>Somoday</strong><small>www.somoday.com</small><em>外部审美灵感来源</em></span><span class="aesthetic-site-open">打开原站 <b aria-hidden="true">↗</b></span></a></section>';
+    }).join('') + '</div></section>').join('');
 }
 
 function aestheticDetail(image) {
-  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'site-link' ? landoNorrisPreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
   return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">返回审美灵感</a>' +
     '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + (image.kind === 'ning-hero' ? '<a class="aesthetic-source-link" href="https://ning-h.com/" target="_blank" rel="noopener noreferrer">打开参考网站</a>' : '') +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + (image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">打开参考网站</a>' : '') +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
     '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }
@@ -537,15 +550,31 @@ export function bindInspiration() {
   let selected = params.get('tip') || 'content-first';
   let selectedImage = params.get('image') || '';
   const aestheticContent = document.querySelector('#aesthetic-content');
+  let videoObserver = null;
+  function bindWebsitePreviewVideos() {
+    const videos = aestheticContent.querySelectorAll('video[data-lazy-src]');
+    if (!videos.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    videoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (!video.src) { video.src = video.dataset.lazySrc; video.load(); }
+        video.play().catch(() => {});
+      } else video.pause();
+    }), {rootMargin:'120px 0px'});
+    videos.forEach(video => videoObserver.observe(video));
+  }
   function updateHash() {
     const detail = section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage);
     const query = section === 'methods' && selected ? '&tip=' + encodeURIComponent(selected) : detail ? '&image=' + encodeURIComponent(selectedImage) : '';
     history.replaceState(null,'','#inspiration?section=' + section + query);
   }
   function renderAesthetic() {
+    videoObserver?.disconnect();
+    videoObserver = null;
+    aestheticContent.querySelectorAll('video').forEach(video => video.pause());
     const image = aestheticImages.find(entry => entry.id === selectedImage);
     aestheticContent.innerHTML = image ? aestheticDetail(image) : aestheticGallery();
-    if (!image) return;
+    if (!image) { bindWebsitePreviewVideos(); return; }
     aestheticContent.querySelector('[data-aesthetic-copy]').onclick = async event => {
       const button = event.currentTarget;
       try { await navigator.clipboard.writeText(image.prompt); button.textContent = '已复制'; }

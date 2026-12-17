@@ -23,6 +23,8 @@ const assetFiles={
   '/design-skills.js':['public/design-skills.js','text/javascript'],
   '/sound-effects.js':['public/sound-effects.js','text/javascript'],
   '/assets/brand/dongdongli-mark.png':['public/assets/brand/dongdongli-mark.png','image/png'],
+  '/assets/inspiration/somoday-poster.webp':['public/assets/inspiration/somoday-poster.webp','image/webp'],
+  '/assets/inspiration/somoday-demo.mp4':['public/assets/inspiration/somoday-demo.mp4','video/mp4'],
   '/assets/inspiration/light-glow-01.png':['public/assets/inspiration/light-glow-01.png','image/png'],
   '/assets/inspiration/light-glow-02.png':['public/assets/inspiration/light-glow-02.png','image/png'],
   '/assets/inspiration/light-glow-03.png':['public/assets/inspiration/light-glow-03.png','image/png']
@@ -30,7 +32,7 @@ const assetFiles={
 const assets={};
 for(const [url,[filename,mime]] of Object.entries(assetFiles)) {
   const contents=await readFile(resolve(root,filename));
-  assets[url]=mime.startsWith('image/')?[mime,contents.toString('base64'),'base64']:[mime,contents.toString('utf8'),'utf8'];
+  assets[url]=mime.startsWith('image/')||mime.startsWith('video/')?[mime,contents.toString('base64'),'base64']:[mime,contents.toString('utf8'),'utf8'];
 }
 const library=(await readFile(resolve(root,'public/library.js'),'utf8')).replace(/^export\s+/gm,'');
 const template=await readFile(resolve(root,'worker/index.js'),'utf8');

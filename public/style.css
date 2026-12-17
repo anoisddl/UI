@@ -653,19 +653,21 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .aesthetic-gallery-group-head { display:flex; align-items:center; gap:14px; margin:0 0 14px; }
 .aesthetic-gallery-group-head h3 { margin:0; font-size:18px; letter-spacing:-.03em; }
 .aesthetic-gallery-group-head span { color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
-.aesthetic-site-card { display:grid; grid-template-columns:54px minmax(0,1fr) auto; align-items:center; gap:15px; width:min(100%,620px); padding:15px 17px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--ink); text-decoration:none; transition:border-color .18s,transform .18s,box-shadow .18s; }
-.aesthetic-site-card:hover { border-color:var(--green); transform:translateY(-1px); box-shadow:0 6px 18px #0000000a; }
-.aesthetic-site-mark { width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:var(--soft); color:var(--green); font:600 24px var(--display); }
-.aesthetic-site-copy { display:grid; gap:3px; min-width:0; }
-.aesthetic-site-copy strong { font-size:14px; font-weight:650; }
-.aesthetic-site-copy small { color:var(--muted); font:10px "IBM Plex Mono",monospace; overflow-wrap:anywhere; }
-.aesthetic-site-copy em { color:var(--muted); font-size:11px; font-style:normal; }
-.aesthetic-site-open { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; white-space:nowrap; }
-.aesthetic-site-open b { color:var(--green); font-size:15px; }
 .aesthetic-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
 .aesthetic-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px #00000008; }
 .aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:pointer; }
 .aesthetic-image-button img { width:100%; height:100%; object-fit:contain; }
+.aesthetic-card-video { display:block; width:100%; height:100%; object-fit:cover; background:#f6f5f2; }
+.aesthetic-detail-video { display:block; width:100%; max-width:100%; height:auto; max-height:calc(100vh - 190px); aspect-ratio:3/4; object-fit:contain; background:#f6f5f2; }
+.lando-preview { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; width:100%; aspect-ratio:3/4; padding:6%; overflow:hidden; container-type:inline-size; color:#f6f6f4; background:radial-gradient(ellipse at 78% 24%,#ff945877 0,#ff722a29 29%,transparent 60%),linear-gradient(150deg,#20242b,#090b0f 72%,#161a1d); }
+.lando-preview-top,.lando-preview-bottom { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
+.lando-preview-center { position:relative; z-index:1; display:grid; gap:9px; align-content:center; min-height:54%; }
+.lando-preview-center small { font:9px "IBM Plex Mono",monospace; letter-spacing:.09em; }
+.lando-preview-center strong { font-size:clamp(38px,13cqw,120px); font-weight:800; letter-spacing:-.09em; line-height:.78; }
+.lando-preview-center i { position:absolute; z-index:-1; right:-3%; bottom:-15%; color:#ff7a3888; font:italic 800 clamp(120px,48cqw,440px)/.8 Arial,sans-serif; letter-spacing:-.12em; }
+.lando-preview-track { position:absolute; z-index:0; top:26%; right:-28%; width:78%; height:118%; border:2px solid #ffffff30; border-radius:50%; transform:rotate(35deg); box-shadow:0 0 0 12px #ffffff0b,0 0 0 24px #ffffff06; }
+.lando-preview-bottom { padding-top:11px; border-top:1px solid #ffffff38; }
+.lando-preview-bottom span { font-size:16px; }
 .aesthetic-card-copy { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:11px; padding:14px 15px 16px; }
 .aesthetic-card-copy > span { padding-top:2px; color:#8a8a8a; font:10px "IBM Plex Mono",monospace; }
 .aesthetic-card-copy h3 { margin:0; font-size:14px; font-weight:600; letter-spacing:-.02em; }
@@ -714,9 +716,6 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
   .inspo-section-tabs { margin-bottom:22px; }
   .aesthetic-heading { align-items:flex-start; flex-direction:column; gap:8px; }
   .aesthetic-grid { grid-template-columns:1fr; gap:15px; }
-  .aesthetic-site-card { grid-template-columns:46px minmax(0,1fr); gap:11px; padding:13px; }
-  .aesthetic-site-mark { width:44px; height:44px; }
-  .aesthetic-site-open { grid-column:2; }
   .aesthetic-card-copy { padding:12px 13px 14px; }
   .aesthetic-detail-layout { grid-template-columns:1fr; gap:15px; }
   .aesthetic-detail-art { padding:12px; }
