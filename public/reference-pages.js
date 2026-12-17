@@ -495,6 +495,48 @@ const aestheticImages = [
   {id:'superopc-resources',number:'09',category:'设计资源',title:'SuperOPC · 资源',description:'资源集合与内容分类方式参考。',scenarios:'设计素材库、资源导航、精选内容集合。',focus:'观察资源分类和入口命名是否贴近使用场景，减少用户查找与筛选成本。',prompt:'设计一个实用的设计资源库：按用途和内容类型分组，提供简洁的资源简介与来源链接，并支持用户快速筛选和收藏。',kind:'superopc',superopcType:'resources',previewTitle:'资源',previewKicker:'RESOURCES / LIBRARY',previewSummary:'按内容类型整理的资源集合',websiteUrl:'https://superopc.app/',alt:'SuperOPC 设计资源分类参考卡'}
 ];
 
+const motionReferenceSites = [
+  {id:'motion',title:'Motion',url:'https://motion.dev',type:'REACT MOTION',intro:'Framer Motion（现 Motion）的 React 动效库，支持弹簧、布局共享、手势与滚动动画。'},
+  {id:'aceternity-ui',title:'Aceternity UI',url:'https://ui.aceternity.com',type:'COMPONENT LIBRARY',intro:'Tailwind 与 Motion 驱动的高级 React 组件，涵盖聚光、星光、卡片与文字动效。'},
+  {id:'animate-ui',title:'Animate UI',url:'https://animateui.dev',type:'ANIMATION COMPONENTS',intro:'轻量 CSS/JS 动画组件集合，提供 hover、入场和滚动效果，上手简单。'},
+  {id:'21st-dev',title:'21st.dev',url:'https://21st.dev',type:'AI COMPONENT COMMUNITY',intro:'AI 驱动的 React 组件社区，聚合 shadcn 风格组件并提供 MCP 代码调用。'},
+  {id:'motion-primitives',title:'Motion Primitives',url:'https://motion-primitives.com',type:'REACT MOTION',intro:'基于 Motion 的轻量组件，提供时间线、滚动视差与文字动效，便于二次修改。'},
+  {id:'gsap-demos',title:'GSAP Demos',url:'https://gsap.com/demos',type:'ANIMATION DEMOS',intro:'GSAP 官方案例库，展示时间线、路径、SVG 等复杂序列动画。'},
+  {id:'animista',title:'Animista',url:'https://animista.net',type:'CSS ANIMATION TOOL',intro:'可视化配置纯 CSS 动画并导出代码，涵盖入场、晃动与弹跳。'},
+  {id:'react-bits',title:'React Bits',url:'https://reactbits.dev',type:'REACT EFFECTS',intro:'React 视觉动效组件库，包含 WebGL、流体、粒子与文字效果，并提供源码。'},
+  {id:'magic-ui',title:'Magic UI',url:'https://magicui.design',type:'NEXT.JS COMPONENTS',intro:'面向 shadcn、Next.js 与 Tailwind 的动效组件，如滚动文字、光晕和渐变卡片。'},
+  {id:'codrops',title:'Codrops',url:'https://codrops.com',type:'CREATIVE EXPERIMENTS',intro:'前端创意实验与教程，关注 WebGL、SVG、Shader 等前沿视觉效果。'},
+  {id:'rive-community',title:'Rive Community',url:'https://rive.app/community',type:'INTERACTIVE ANIMATION',intro:'Rive 社区作品与交互动画，支持骨骼、状态机和网页嵌入。'},
+  {id:'uiverse',title:'Uiverse',url:'https://uiverse.io',type:'OPEN SOURCE UI',intro:'社区开源 UI 元素库，提供可复制的按钮、卡片与加载动画，支持多种前端格式。'},
+  {id:'unicorn-studio-inspiration',title:'Unicorn Studio Inspiration',url:'https://unicorn.studio/inspiration',type:'WEBSITE INSPIRATION',intro:'网页交互动效灵感画廊，汇集高质量的滚动与悬停案例。'},
+  {id:'lottielab-templates',title:'Lottielab Templates',url:'https://lottielab.com/templates',type:'LOTTIE TEMPLATES',intro:'Lottie 矢量动画模板库，适合轻量加载图标和装饰动画。'},
+  {id:'design-spells',title:'Design Spells',url:'https://designspells.com',type:'MICRO INTERACTIONS',intro:'聚焦 hover、点击和过渡等微交互细节的灵感案例。'},
+  {id:'transitions-dev',title:'Transitions.dev',url:'https://transitions.dev',type:'PAGE TRANSITIONS',intro:'汇集页面切换、路由过渡与网页转场动画的案例。'},
+  {id:'originkit',title:'Originkit',url:'https://originkit.dev',type:'AI MOTION COMPONENTS',intro:'AI 友好的动效组件库，支持 MCP，提供可定制背景、文字和画廊动画。'},
+  {id:'pixel-perfect-ui',title:'Pixel Perfect UI',url:'https://pixelperfectui.com',type:'UI COMPONENTS',intro:'强调像素级还原与细腻过渡动画的 UI 组件库。'},
+  {id:'inspira-ui',title:'Inspira UI',url:'https://inspira-ui.com',type:'TAILWIND COMPONENTS',intro:'Tailwind CSS 组件库，提供平滑入场动效，适合现代产品与作品集页面。'},
+  {id:'lightswind-ui',title:'Lightswind UI',url:'https://lightswindui.com',type:'TAILWIND COMPONENTS',intro:'轻量 Tailwind 组件与动效，关注低性能开销和移动端兼容。'},
+  {id:'ui-beats',title:'UI Beats',url:'https://uibeats.com',type:'MICRO INTERACTIONS',intro:'微交互灵感合集，聚焦按钮、输入框与开关等元素的动态反馈。'},
+  {id:'vanta-js',title:'Vanta.js',url:'https://www.vantajs.com',type:'WEBGL BACKGROUNDS',intro:'一行代码添加粒子、云海、波浪和鸟群等 WebGL 动态背景。'},
+  {id:'ldrs',title:'LDRS',url:'https://uiball.com/ldrs',type:'LOADING ANIMATIONS',intro:'开源 SVG、HTML、CSS 加载动画集合，可直接复制多种 Spinner。'},
+  {id:'threeui',title:'ThreeUI',url:'https://threeui.com',type:'THREE.JS COMPONENTS',intro:'封装 Three.js 的 3D 网页 UI 组件，帮助快速搭建模型与空间交互场景。'}
+];
+
+aestheticImages.push(...motionReferenceSites.map((site,index) => ({
+  id:'motion-reference-' + site.id,
+  number:String(index + 10).padStart(2,'0'),
+  category:'灵感网站',
+  title:site.title,
+  description:site.intro,
+  scenarios:'网页交互动效参考、组件实现与产品官网设计。',
+  focus:site.intro,
+  prompt:'请参考 ' + site.title + '（' + site.url + '）的动效方向：' + site.intro + ' 根据当前页面的内容与组件约束，设计一个轻量、可访问、适配移动端的交互动效，并支持 prefers-reduced-motion。',
+  kind:'motion-reference',
+  websiteUrl:site.url,
+  referenceType:site.type,
+  alt:site.title + ' 动效参考网站：' + site.intro
+})));
+
 function ningHeroPreview(size) {
   return '<div class="ning-art ning-art--' + size + '" data-ning-art role="img" aria-label="' + safe(aestheticImages[3].alt) + '">' +
     '<div class="ning-wordmark"><span>NING</span><span>HUANG<em>’25</em></span></div>' +
@@ -515,21 +557,34 @@ function superopcPreview(image) {
   return '<div class="superopc-preview superopc-preview--' + safe(image.superopcType) + '" role="img" aria-label="' + safe(image.alt) + '"><div class="superopc-preview-head"><span>SUPEROPC</span><span>↗</span></div><div class="superopc-preview-copy"><small>' + safe(image.previewKicker) + '</small><strong>' + safe(image.previewTitle) + '</strong><span>' + safe(image.previewSummary) + '</span></div><div class="superopc-preview-tags"><i>TOOLS</i><i>WORKS</i><i>RESOURCES</i></div></div>';
 }
 
+function motionReferencePreview(image,mode='tile') {
+  const tone=(Number(image.number)-10)%5;
+  const domain=new URL(image.websiteUrl).host;
+  return '<div class="motion-reference-preview motion-reference-preview--' + tone + (mode==='large'?' motion-reference-preview--large':'') + '" role="img" aria-label="' + safe(image.alt) + '">' +
+    '<div class="motion-reference-preview-head"><span>MOTION REFERENCE / WEB</span><span>' + safe(image.number) + '</span></div>' +
+    '<div class="motion-reference-orbit" aria-hidden="true"><i></i><i></i><b></b></div>' +
+    '<div class="motion-reference-preview-copy"><small>' + safe(image.referenceType) + '</small><strong>' + safe(image.title) + '</strong></div>' +
+    '<div class="motion-reference-preview-foot"><span>' + safe(domain) + '</span><span>OPEN ↗</span></div></div>';
+}
+
 function aestheticGallery() {
   const categories = [...new Set(aestheticImages.map(image => image.category))];
   return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
     aestheticImages.filter(image => image.category === category).map(image => {
-      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
         '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
     }).join('') + '</div></section>').join('');
 }
 
 function aestheticDetail(image) {
-  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const sourceLink = image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' || image.kind === 'superopc' || image.kind === 'motion-reference'
+    ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">' + (image.kind === 'motion-reference' ? safe(image.websiteUrl) : '打开参考网站 ↗') + '</a>'
+    : '';
   return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">返回审美灵感</a>' +
     '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + (image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' || image.kind === 'superopc' ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">打开参考网站</a>' : '') +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
     '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }
