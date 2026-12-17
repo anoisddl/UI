@@ -537,6 +537,36 @@ aestheticImages.push(...motionReferenceSites.map((site,index) => ({
   alt:site.title + ' 动效参考网站：' + site.intro
 })));
 
+const githubResources = [
+  {id:'reading-cockpit',title:'Baixiao Reading Cockpit · 阅读吸收驾驶舱',repo:'https://github.com/csuyincs-creator/Baixiao-Reading-Cockpit',type:'OBSIDIAN READING DASHBOARD',intro:'Obsidian 阅读看板：按阅读与吸收状态管理笔记，并汇总阅读队列、年度热力图和沉淀进度。',src:'./assets/inspiration/github-projects/reading-cockpit.gif',licenseNote:'MIT License · README 动图已下载自该仓库。',licenseUrl:'./assets/inspiration/licenses/LICENSE-MIT-reading-cockpit.txt'},
+  {id:'fluidglass',title:'Fluid Glass UI · 流云粒子',repo:'https://github.com/csuyincs-creator/fluidglass-ui',type:'WEBGL FLUID GLASS',intro:'零依赖 WebGL 流体玻璃卡片，带指针扰动；支持 CSS 降级和多卡片配置。',src:'./assets/inspiration/github-projects/fluidglass-demo.gif',licenseNote:'Apache License 2.0 · 演示动图已下载自该仓库。',licenseUrl:'./assets/inspiration/licenses/LICENSE-APACHE-fluidglass.txt'},
+  {id:'prism-glass',title:'Prism Glass · 棱镜玻璃',repo:'https://github.com/csuyincs-creator/prism-glass',type:'DARK GLASS DESIGN SYSTEM',intro:'深色玻璃 UI 设计系统，提供 16 套配色，并联动调整表面、氛围光和数据图表。',src:'./assets/inspiration/github-projects/prism-glass-demo.png',licenseNote:'Apache License 2.0 · 演示图与 NOTICE 已随本站提供。',licenseUrl:'./assets/inspiration/licenses/LICENSE-APACHE-prism-glass.txt',noticeUrl:'./assets/inspiration/licenses/NOTICE-prism-glass.txt'},
+  {id:'3d-card-acrylic',title:'3D Card Acrylic · 亚克力环形卡片',repo:'https://github.com/csuyincs-creator/3D-card-acrylic',type:'3D ACRYLIC CARD TEMPLATE',intro:'单文件 3D 亚克力环形卡片母版，包含拖拽、吸附、巡航和呼吸动效。',licenseNote:'仓库未声明可复用许可；本站使用自制文字预览。'},
+  {id:'tim-ai-assistant',title:'TIM AI Assistant · Agent 陪伴工作台',repo:'https://github.com/csuyincs-creator/tim-ai-assistant',type:'AGENT COMPANION WORKBENCH',intro:'独立 Agent Companion 工作台，用 TIM 六态角色与逐帧动画反馈助手任务进度。',licenseNote:'仓库未声明可复用许可；本站使用自制文字预览。'},
+  {id:'pet-earth',title:'Pet Earth · 果冻小宠与点阵地球',repo:'https://github.com/csuyincs-creator/pet-earth',type:'INTERACTIVE MASCOT + GLOBE',intro:'果冻小宠、点阵地球和饼干横幅组成的互动舞台，宠物可戳揉，地球可拖动。',licenseNote:'MIT License · 本站卡片为自制文字预览。',licenseUrl:'./assets/inspiration/licenses/LICENSE-pet-earth.txt'},
+  {id:'baixiao-earth',title:'baixiao-earth · 星空地球个人主页',repo:'https://github.com/csuyincs-creator/baixiao-earth',type:'SCROLL-DRIVEN THREE.JS SITE',intro:'六章节滚动个人主页：地球随章节切换状态，可横向拖拽并沉浸播放。',src:'./assets/inspiration/github-projects/baixiao-earth-hero.jpg',licenseNote:'GPL-2.0-or-later · 预览图已下载自该仓库。',licenseUrl:'./assets/inspiration/licenses/LICENSE-GPL-baixiao-earth.txt'}
+];
+
+aestheticImages.push(...githubResources.map((project,index) => ({
+  id:'github-' + project.id,
+  number:String(index + 34).padStart(2,'0'),
+  category:'设计资源',
+  title:project.title,
+  description:project.intro,
+  scenarios:'开源界面与交互实现参考、组件原型与视觉拆解。',
+  focus:project.intro,
+  prompt:'请参考开源项目 ' + project.title + '（' + project.repo + '）：' + project.intro + ' 提取适合当前产品的交互模式，并用现有设计令牌实现响应式版本。',
+  kind:'github-resource',
+  websiteUrl:project.repo,
+  archiveUrl:project.repo + '/archive/refs/heads/main.zip',
+  referenceType:project.type,
+  src:project.src,
+  licenseNote:project.licenseNote,
+  licenseUrl:project.licenseUrl,
+  noticeUrl:project.noticeUrl,
+  alt:project.title + ' GitHub 项目预览：' + project.intro
+})));
+
 function ningHeroPreview(size) {
   return '<div class="ning-art ning-art--' + size + '" data-ning-art role="img" aria-label="' + safe(aestheticImages[3].alt) + '">' +
     '<div class="ning-wordmark"><span>NING</span><span>HUANG<em>’25</em></span></div>' +
@@ -567,24 +597,41 @@ function motionReferencePreview(image,mode='tile') {
     '<div class="motion-reference-preview-foot"><span>' + safe(domain) + '</span><span>OPEN ↗</span></div></div>';
 }
 
+function githubResourcePreview(image,mode='tile') {
+  const tone=(Number(image.number)-34)%5;
+  const repoName=new URL(image.websiteUrl).pathname.split('/').filter(Boolean).pop();
+  const media=image.src
+    ? '<div class="github-resource-media"><img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="620" loading="lazy" decoding="async"></div>'
+    : '<div class="github-resource-art" aria-hidden="true"><span>GH</span><i></i><b></b></div>';
+  return '<div class="github-resource-preview github-resource-preview--' + tone + (mode==='large'?' github-resource-preview--large':'') + '" role="img" aria-label="' + safe(image.alt) + '">' +
+    '<div class="github-resource-preview-head"><span>OPEN SOURCE / PROJECT</span><span>' + safe(image.number) + '</span></div>' + media +
+    '<div class="github-resource-preview-copy"><small>' + safe(image.referenceType) + '</small><strong>' + safe(image.title.split(' · ')[0]) + '</strong></div>' +
+    '<div class="github-resource-preview-foot"><span>csuyincs-creator / ' + safe(repoName) + '</span><span>↗</span></div></div>';
+}
+
 function aestheticGallery() {
   const categories = [...new Set(aestheticImages.map(image => image.category))];
   return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
     aestheticImages.filter(image => image.category === category).map(image => {
-      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
         '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
     }).join('') + '</div></section>').join('');
 }
 
 function aestheticDetail(image) {
-  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
-  const sourceLink = image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' || image.kind === 'superopc' || image.kind === 'motion-reference'
-    ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">' + (image.kind === 'motion-reference' ? safe(image.websiteUrl) : '打开参考网站 ↗') + '</a>'
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : image.kind === 'github-resource' ? githubResourcePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const sourceLink = image.kind === 'github-resource'
+    ? '<div class="github-resource-actions"><a class="aesthetic-source-link" href="' + safe(image.websiteUrl) + '" target="_blank" rel="noopener noreferrer">' + safe(image.websiteUrl) + ' ↗</a><a class="aesthetic-source-link" href="' + safe(image.archiveUrl) + '" rel="noopener noreferrer">下载项目 ZIP ↓</a></div>'
+    : image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' || image.kind === 'superopc' || image.kind === 'motion-reference'
+      ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">' + (image.kind === 'motion-reference' ? safe(image.websiteUrl) : '打开参考网站 ↗') + '</a>'
+      : '';
+  const resourceLicense = image.kind === 'github-resource'
+    ? '<div class="github-resource-license"><span>' + safe(image.licenseNote) + '</span>' + (image.licenseUrl ? '<a href="' + safe(image.licenseUrl) + '" target="_blank" rel="noopener noreferrer">许可文本 ↗</a>' : '') + (image.noticeUrl ? '<a href="' + safe(image.noticeUrl) + '" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>' : '') + '</div>'
     : '';
   return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=aesthetic">返回审美灵感</a>' +
     '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">审美灵感 · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink + resourceLicense +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
     '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }

@@ -710,6 +710,31 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .motion-reference-preview-foot { padding-top:12px; border-top:1px solid #ffffff2a; letter-spacing:.03em; }
 .motion-reference-preview--large { width:min(100%,520px); height:auto; aspect-ratio:3/4; }
 .aesthetic-card:hover .motion-reference-orbit { transform:translateX(-50%) rotate(18deg) scale(1.04); }
+.github-resource-preview { --resource-accent:#c9f77d; position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; width:100%; height:100%; padding:8%; overflow:hidden; container-type:inline-size; color:#f5f5f1; background:radial-gradient(ellipse at 78% 48%,color-mix(in srgb,var(--resource-accent) 22%,transparent),transparent 43%),linear-gradient(150deg,#292a30,#111216 76%); }
+.github-resource-preview::before { position:absolute; z-index:-1; inset:0; background:linear-gradient(130deg,#ffffff0a,transparent 46%),radial-gradient(#ffffff44 .7px,transparent .9px); background-size:auto,16px 16px; content:""; opacity:.24; mask-image:linear-gradient(145deg,#000,transparent 77%); }
+.github-resource-preview--0 { --resource-accent:#8de8c2; }
+.github-resource-preview--1 { --resource-accent:#83dcff; }
+.github-resource-preview--2 { --resource-accent:#b6a2ff; }
+.github-resource-preview--3 { --resource-accent:#f2c785; }
+.github-resource-preview--4 { --resource-accent:#f09bb5; }
+.github-resource-preview-head,.github-resource-preview-foot { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:8px; color:#ffffffa8; font:8px "IBM Plex Mono",monospace; letter-spacing:.09em; }
+.github-resource-preview-head span:last-child { color:var(--resource-accent); }
+.github-resource-media { position:relative; z-index:1; display:grid; place-items:center; width:100%; aspect-ratio:16/10; margin:auto 0; padding:7px; overflow:hidden; border:1px solid #ffffff2c; border-radius:11px; background:#0d1018d9; box-shadow:0 16px 35px #0005; }
+.github-resource-media img { display:block; width:100%; height:100%; border-radius:6px; object-fit:contain; }
+.github-resource-art { position:relative; display:grid; place-items:center; width:52%; aspect-ratio:1; margin:auto; border:1px solid color-mix(in srgb,var(--resource-accent) 48%,#ffffff20); border-radius:27%; background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--resource-accent) 18%,#15171d),#15171d 72%); box-shadow:0 0 50px color-mix(in srgb,var(--resource-accent) 17%,transparent); transform:rotate(-8deg); }
+.github-resource-art span { color:var(--resource-accent); font:600 clamp(36px,15cqw,100px)/1 "DM Sans",sans-serif; letter-spacing:-.12em; transform:rotate(8deg); }
+.github-resource-art i,.github-resource-art b { position:absolute; display:block; width:14%; aspect-ratio:1; border-radius:50%; background:var(--resource-accent); box-shadow:0 0 19px color-mix(in srgb,var(--resource-accent) 60%,transparent); }
+.github-resource-art i { top:8%; right:11%; }
+.github-resource-art b { bottom:11%; left:7%; width:8%; background:#f4f4ef; }
+.github-resource-preview-copy { position:relative; z-index:1; display:grid; gap:7px; margin-top:auto; padding:6% 0 10%; }
+.github-resource-preview-copy small { color:var(--resource-accent); font:8px "IBM Plex Mono",monospace; letter-spacing:.1em; }
+.github-resource-preview-copy strong { max-width:100%; font-size:clamp(23px,7.8cqw,66px); font-weight:600; letter-spacing:-.07em; line-height:1; overflow-wrap:anywhere; }
+.github-resource-preview-foot { padding-top:11px; border-top:1px solid #ffffff2b; letter-spacing:.03em; }
+.github-resource-preview--large { width:min(100%,520px); height:auto; aspect-ratio:3/4; }
+.github-resource-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin:-12px 0 17px; }
+.github-resource-actions .aesthetic-source-link { margin:0; }
+.github-resource-license { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:-9px 0 18px; color:var(--muted); font-size:10px; line-height:1.6; }
+.github-resource-license a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 .aesthetic-card-copy { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:11px; padding:14px 15px 16px; }
 .aesthetic-card-copy > span { padding-top:2px; color:#8a8a8a; font:10px "IBM Plex Mono",monospace; }
 .aesthetic-card-copy h3 { margin:0; font-size:14px; font-weight:600; letter-spacing:-.02em; }

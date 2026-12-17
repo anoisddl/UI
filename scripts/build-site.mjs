@@ -27,7 +27,17 @@ const assetFiles={
   '/assets/inspiration/somoday-demo.mp4':['public/assets/inspiration/somoday-demo.mp4','video/mp4'],
   '/assets/inspiration/light-glow-01.png':['public/assets/inspiration/light-glow-01.png','image/png'],
   '/assets/inspiration/light-glow-02.png':['public/assets/inspiration/light-glow-02.png','image/png'],
-  '/assets/inspiration/light-glow-03.png':['public/assets/inspiration/light-glow-03.png','image/png']
+  '/assets/inspiration/light-glow-03.png':['public/assets/inspiration/light-glow-03.png','image/png'],
+  '/assets/inspiration/github-projects/reading-cockpit.gif':['public/assets/inspiration/github-projects/reading-cockpit.gif','image/gif'],
+  '/assets/inspiration/github-projects/fluidglass-demo.gif':['public/assets/inspiration/github-projects/fluidglass-demo.gif','image/gif'],
+  '/assets/inspiration/github-projects/prism-glass-demo.png':['public/assets/inspiration/github-projects/prism-glass-demo.png','image/png'],
+  '/assets/inspiration/github-projects/baixiao-earth-hero.jpg':['public/assets/inspiration/github-projects/baixiao-earth-hero.jpg','image/jpeg'],
+  '/assets/inspiration/licenses/LICENSE-MIT-reading-cockpit.txt':['public/assets/inspiration/licenses/LICENSE-MIT-reading-cockpit.txt','text/plain'],
+  '/assets/inspiration/licenses/LICENSE-APACHE-fluidglass.txt':['public/assets/inspiration/licenses/LICENSE-APACHE-fluidglass.txt','text/plain'],
+  '/assets/inspiration/licenses/LICENSE-APACHE-prism-glass.txt':['public/assets/inspiration/licenses/LICENSE-APACHE-prism-glass.txt','text/plain'],
+  '/assets/inspiration/licenses/LICENSE-GPL-baixiao-earth.txt':['public/assets/inspiration/licenses/LICENSE-GPL-baixiao-earth.txt','text/plain'],
+  '/assets/inspiration/licenses/LICENSE-pet-earth.txt':['public/assets/inspiration/licenses/LICENSE-pet-earth.txt','text/plain'],
+  '/assets/inspiration/licenses/NOTICE-prism-glass.txt':['public/assets/inspiration/licenses/NOTICE-prism-glass.txt','text/plain']
 };
 const assets={};
 for(const [url,[filename,mime]] of Object.entries(assetFiles)) {

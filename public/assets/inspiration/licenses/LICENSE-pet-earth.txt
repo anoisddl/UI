@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 csuyincs-creator
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+注意 / Note
+
+本许可证只覆盖本仓库作者自己的代码（`src/App.jsx`、`src/main.jsx`、
+`src/stage.css`、`src/settings.js`、`src/settings.css`、`src/SettingsPanel.jsx`、
+`src/globe/globe.js`、`vite.config.js`、`index.html`）。
+
+仓库内还包含第三方内容，各自适用其自身条款，详见 THIRD-PARTY.md：
+
+- `src/feral-blob/` —— mortspace/feral-blob，MIT（原许可证见 src/feral-blob/LICENSE）
+- `src/globe/vendor/` —— shuding/cobe，MIT
+- `src/cookie-banner/` —— 从 feralui.dev 生产产物提取，**原站未声明任何许可**，
+  不属于本 MIT 授权范围，详见 THIRD-PARTY.md
+
+This license covers only the author's own code. Third-party content bundled in
+this repository is licensed separately — see THIRD-PARTY.md.
