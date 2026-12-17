@@ -657,6 +657,15 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .aesthetic-gallery-group-head { display:flex; align-items:center; gap:14px; margin:0 0 14px; }
 .aesthetic-gallery-group-head h3 { margin:0; font-size:18px; letter-spacing:-.03em; }
 .aesthetic-gallery-group-head span { color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.1em; }
+.aesthetic-site-card { display:grid; grid-template-columns:54px minmax(0,1fr) auto; align-items:center; gap:15px; width:min(100%,620px); padding:15px 17px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--ink); text-decoration:none; transition:border-color .18s,transform .18s,box-shadow .18s; }
+.aesthetic-site-card:hover { border-color:var(--green); transform:translateY(-1px); box-shadow:0 6px 18px #0000000a; }
+.aesthetic-site-mark { width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:var(--soft); color:var(--green); font:600 24px var(--display); }
+.aesthetic-site-copy { display:grid; gap:3px; min-width:0; }
+.aesthetic-site-copy strong { font-size:14px; font-weight:650; }
+.aesthetic-site-copy small { color:var(--muted); font:10px "IBM Plex Mono",monospace; overflow-wrap:anywhere; }
+.aesthetic-site-copy em { color:var(--muted); font-size:11px; font-style:normal; }
+.aesthetic-site-open { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; white-space:nowrap; }
+.aesthetic-site-open b { color:var(--green); font-size:15px; }
 .aesthetic-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
 .aesthetic-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px #00000008; }
 .aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:pointer; }
@@ -709,6 +718,9 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
   .inspo-section-tabs { margin-bottom:22px; }
   .aesthetic-heading { align-items:flex-start; flex-direction:column; gap:8px; }
   .aesthetic-grid { grid-template-columns:1fr; gap:15px; }
+  .aesthetic-site-card { grid-template-columns:46px minmax(0,1fr); gap:11px; padding:13px; }
+  .aesthetic-site-mark { width:44px; height:44px; }
+  .aesthetic-site-open { grid-column:2; }
   .aesthetic-card-copy { padding:12px 13px 14px; }
   .aesthetic-detail-layout { grid-template-columns:1fr; gap:15px; }
   .aesthetic-detail-art { padding:12px; }

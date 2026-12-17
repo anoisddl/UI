@@ -505,7 +505,8 @@ function aestheticGallery() {
       const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
         '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="#inspiration?section=aesthetic&image=' + encodeURIComponent(image.id) + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
-    }).join('') + '</div></section>').join('');
+    }).join('') + '</div></section>').join('') +
+    '<section class="aesthetic-gallery-group aesthetic-sites"><header class="aesthetic-gallery-group-head"><h3>灵感网站</h3><span>01 WEBSITE</span></header><a class="aesthetic-site-card" href="https://www.somoday.com/" target="_blank" rel="noopener noreferrer"><span class="aesthetic-site-mark" aria-hidden="true">S</span><span class="aesthetic-site-copy"><strong>Somoday</strong><small>www.somoday.com</small><em>外部审美灵感来源</em></span><span class="aesthetic-site-open">打开原站 <b aria-hidden="true">↗</b></span></a></section>';
 }
 
 function aestheticDetail(image) {
