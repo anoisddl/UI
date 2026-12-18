@@ -710,8 +710,8 @@ body[data-page="vocabulary"] .intro p { font-size:12px; }
 .aesthetic-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px #00000008; }
 .aesthetic-image-button { display:grid; width:100%; aspect-ratio:3/4; padding:0; overflow:hidden; border:0; background:#fafafa; cursor:pointer; }
 .aesthetic-image-button img { width:100%; height:100%; object-fit:contain; }
-.aesthetic-image-button--landscape { aspect-ratio:10/7; background:#101010; }
-.aesthetic-image-button--landscape img { object-fit:cover; }
+.aesthetic-image-button--landscape { aspect-ratio:3/4; background:#101010; }
+.aesthetic-image-button--landscape img { object-fit:contain; }
 .aesthetic-card-video { display:block; width:100%; height:100%; object-fit:cover; background:#f6f5f2; }
 .aesthetic-detail-video { display:block; width:100%; max-width:100%; height:auto; max-height:calc(100vh - 190px); aspect-ratio:3/4; object-fit:contain; background:#f6f5f2; }
 .superopc-preview { --superopc-accent:#c9f77d; position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; width:100%; aspect-ratio:3/4; padding:7%; overflow:hidden; container-type:inline-size; color:#f5f6f2; background:radial-gradient(ellipse at 78% 72%,#c9f77d24,transparent 48%),linear-gradient(155deg,#22271f,#111310 70%); }
