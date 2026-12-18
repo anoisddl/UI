@@ -1,0 +1,7 @@
+.nc-tag{display:inline-block;vertical-align:middle;font:500 10px/1.6 system-ui;letter-spacing:0;color:#805016;background:#fff1d7;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.dawn-links{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:0 0 18px;font-size:12px}
+.dawn-links a{color:var(--ink);text-decoration:none}
+.dawn-links a:hover{text-decoration:underline}
+.dawn-frame{display:block;width:100%;height:clamp(360px,58vh,680px);border:0;border-radius:16px;background:#101011}
+.dawn-frame+.detail-foot{flex-wrap:wrap;gap:10px}
+.dawn-frame+.detail-foot a{color:var(--ink)}

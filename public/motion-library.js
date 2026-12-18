@@ -1,3 +1,4 @@
+import { motionLinks } from './dawn.js';
 const categories = [
   {
     id: 'touch',
@@ -254,7 +255,7 @@ export function motionGallery() {
     <p class="motion-disclosure">浏览器交互原型 · 帧率目标仅供设计参考，并非真机实录或设备实测</p>
     <div class="motion-toolbar">
       <div class="motion-categories" id="motion-categories" aria-label="按交互场景筛选">
-        <button type="button" class="motion-filter active" data-motion-category="all" aria-pressed="true">全部 <small>100</small></button>
+        <button type="button" class="motion-filter active" data-motion-category="all" aria-pressed="true">全部</button>
         ${categories.map(category => `<button type="button" class="motion-filter" data-motion-category="${category.id}" aria-pressed="false">${escapeHtml(category.name)}</button>`).join('')}
       </div>
       <div class="motion-controls">
@@ -291,10 +292,11 @@ export function bindMotionGallery(copy) {
 
   function renderGrid() {
     const visible = visibleItems();
-    grid.innerHTML = visible.map(card).join('');
-    count.textContent = visible.length + ' 条动效';
-    empty.hidden = visible.length > 0;
-    grid.hidden = visible.length === 0;
+    const extra=platform.value==='all'?motionLinks(selectedCategory,search):[];
+    grid.innerHTML = visible.map(card).join('')+extra.join('');
+    count.textContent = visible.length+' 条原创动效 · '+extra.length+' 个 DawnUI 示例';
+    empty.hidden = visible.length+extra.length > 0;
+    grid.hidden = !empty.hidden;
   }
 
   function playAnimation(target) {

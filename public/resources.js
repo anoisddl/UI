@@ -33,10 +33,13 @@ const entries = [
   ['社区','DesEngs','desengs.com','发现设计工程作者、社区和最新资源。','导航']
 ].map(([group,name,path,description,tag])=>({group,name,path,description,tag}));
 
+function resourceUrl(path){
+  return path.startsWith('dawnuix.vercel.app/')?path.replace('dawnuix.vercel.app/','./dawn/'):'https://'+path;
+}
 function card({group,name,path,description,tag}) {
-  return `<a class="res-card" href="https://${path}" target="_blank" rel="noopener noreferrer">
+  return `<a class="res-card" href="${resourceUrl(path)}" target="_blank" rel="noopener noreferrer">
     <small>${group} · ${tag}<span aria-hidden="true">↗</span></small>
-    <strong>${name}</strong><p>${description}</p><code>${path.split('/')[0]}</code></a>`;
+    <strong>${name} ${path.startsWith('dawnuix.vercel.app/')?'<span class="nc-tag">仅限非商业</span>':''}</strong><p>${description}</p><code>${path.split('/')[0]}</code></a>`;
 }
 
 export function related(group) {
@@ -80,7 +83,7 @@ export function bindResources(){
     discover.onclick=()=>{
       const pool=matches.length>1?matches.filter(item=>item!==previous):matches;
       previous=pool[Math.floor(Math.random()*pool.length)];
-      window.open('https://'+previous.path,'_blank','noopener,noreferrer');
+      window.open(resourceUrl(previous.path),'_blank','noopener,noreferrer');
     };
   }
   buttons.forEach(b=>b.onclick=()=>{

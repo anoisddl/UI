@@ -609,7 +609,8 @@ function githubResourcePreview(image,mode='tile') {
     '<div class="github-resource-preview-foot"><span>csuyincs-creator / ' + safe(repoName) + '</span><span>↗</span></div></div>';
 }
 
-import { related } from './resources.js?v=2';
+import { related } from './resources.js?v=3';
+import { creativeGallery } from './dawn.js';
 function aestheticGallery(section = 'aesthetic') {
   const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
   const categories = [...new Set(images.map(image => image.category))];
@@ -692,7 +693,7 @@ export function bindInspiration() {
     const content = section === 'resources' ? resourceContent : aestheticContent;
     const image = aestheticImages.find(entry => entry.id === selectedImage && (entry.category === '设计资源') === (section === 'resources'));
     content.innerHTML = image ? aestheticDetail(image) : aestheticGallery(section) +
-      (section === 'aesthetic' ? related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>');
+      (section === 'aesthetic' ? creativeGallery()+related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>');
     if (!image) { bindWebsitePreviewVideos(content); return; }
     content.querySelector('[data-aesthetic-copy]').onclick = async event => {
       const button = event.currentTarget;

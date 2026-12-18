@@ -1,6 +1,6 @@
 import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js';
-import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=23';
-import { bindMotionGallery, motionGallery } from './motion-library.js';
+import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=24';
+import { bindMotionGallery, motionGallery } from './motion-library.js?v=2';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
 import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=2';
@@ -8,9 +8,10 @@ import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
 import { chartCases } from './chart-catalog.js?v=1';
 
 import { controls, controlCss, controlDocument } from './controls.js';
-const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...controls,...chartCases];
+import { dawnItems, dawnDetail, restriction } from './dawn.js';
+const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...controls,...chartCases,...dawnItems];
 
-import { resources, bindResources, related } from './resources.js?v=2';
+import { resources, bindResources, related } from './resources.js?v=3';
 const icons = {
   resources:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
@@ -130,13 +131,14 @@ function bindColors() {
   renderPalette();
 }
 function catalog() {
-  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','交互控件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div id="catalog-related" hidden></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
+  return `<div class="dawn-links"><a href="./dawn/" target="_blank" rel="noopener">DawnUI 完整站点 ↗</a><a href="./dawn/components/" target="_blank" rel="noopener">205 个组件 ↗</a><a href="./dawn/apps/" target="_blank" rel="noopener">6 个应用 ↗</a><a href="./dawn/creative/" target="_blank" rel="noopener">2 个创意网站 ↗</a><a href="./dawn/LICENSE.md" target="_blank">${restriction}</a></div><div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','交互控件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div id="catalog-related" hidden></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
   let filter='全部';
   let selected='button';
   let query='';
   function renderDetail(item) {
+    if(item.src && item.id.startsWith('dawn-')) return dawnDetail(item,$('#component-detail'),copy);
     $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.mount?'INTERACTIVE CONTROL':item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由冻冻梨 UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
     if(item.mount){
@@ -199,13 +201,13 @@ function bindCatalog() {
     const group=filter==='数据可视化'?'数据可视化':filter==='业务实例'?'应用界面':['基础组件','交互控件'].includes(filter)?'组件':'';
     links.hidden=!group;
     links.innerHTML=group?'<a href="#resources?group='+encodeURIComponent(group)+'">'+group+'精选资源 ↗</a>':'';
-    const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
+    const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter||(filter==='交互控件'&&item.how))&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
     const componentList=$('#component-list');
     const scrollTop=resetListScroll?0:componentList.scrollTop;
     if (!matching.some(item=>item.id===selected)) selected=matching[0]?.id ?? '';
     $('#component-count').textContent=`${String(matching.length).padStart(2,'0')} ITEMS`;
     const pinnedReference=filter==='数据可视化'?'<a class="index-item chart-reference-item" href="https://www.mebius.design/freebies/charts" target="_blank" rel="noopener noreferrer" aria-label="置顶外部参考：Mebius Charts，在新标签页打开"><span class="component-index-icon chart-reference-icon" aria-hidden="true">↗</span><span class="chart-reference-content"><span class="chart-reference-heading"><strong>Mebius Charts</strong><small class="chart-reference-badge">置顶外链</small></span><small class="chart-reference-summary">外部网站 · 交互图表与动效参考</small></span></a>':'';
-    const componentItems=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('');
+    const componentItems=matching.map(item=>`<button class="index-item${item.id===selected?' active':''}" data-component="${item.id}" aria-pressed="${item.id===selected}"><span class="component-index-icon">${icon(item.kind==='数据可视化'?'chart':item.id==='login'||item.id==='dashboard'||item.id==='task'||item.id==='settings'?'components':'agent')}</span><span><strong>${item.name} ${item.id.startsWith('dawn-')?restriction:''}</strong><small>${item.kind} · ${item.description}</small></span></button>`).join('');
     componentList.innerHTML=pinnedReference+(componentItems||'<p class="empty-index">没有匹配的组件。</p>');
     componentList.scrollTop=scrollTop;
     const indexPanel=$('.index-panel');
@@ -218,7 +220,14 @@ function bindCatalog() {
   }
   document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show(true);});
   $('#component-query').oninput=event=>{query=event.target.value.trim().toLowerCase();show(true);};
-  if(location.hash==='#components/controls') $('#filters [data-filter="交互控件"]').click();
+  const requestedItem=dawnItems.find(i=>location.hash==='#components/'+i.id);
+  if(requestedItem){
+    selected=requestedItem.id;
+    show(true);
+    $('#component-list .active')?.scrollIntoView({block:'nearest'});
+    $('#component-detail').scrollIntoView({block:'nearest'});
+  }
+  else if(location.hash==='#components/controls') $('#filters [data-filter="交互控件"]').click();
   else show(true);
 }
 
