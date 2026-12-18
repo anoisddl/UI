@@ -490,6 +490,8 @@ const aestheticImages = [
   {id:'ning-huang-25',number:'04',category:'灵感网站',title:'NING HUANG ’25 · 银幕聚光',description:'银灰颗粒、巨幅字标与中心悬浮物件组成作品集首屏。',scenarios:'设计师个人主页、视觉作品集封面、品牌活动开场页。',focus:'以宽幅径向聚光制造空间感，再叠加细颗粒噪点；标题贴近画布边缘，中央物件刻意缩小，底部说明保持轻量。',prompt:'创建一个单屏个人设计师作品集首屏：全屏银灰到近黑的放射聚光背景叠加细颗粒噪点；顶部用超大无衬线与斜体衬线混排展示姓名和年份；中央放一枚缓慢旋转、可随指针改变角度的微型 3D 作品方体；底部以小号等宽字体放置简短身份介绍。保持大量留白、单色高反差和克制动效，并支持窄屏与减少动态效果设置。',kind:'ning-hero',alt:'NING HUANG 2025 作品集首屏：颗粒银灰聚光、超大字标和中央悬浮 3D 方体'},
   {id:'somoday',number:'05',category:'灵感网站',title:'Somoday · 网站演示',description:'短视频循环展示深蓝色首屏，避开淡绿色进场片段。',scenarios:'网页作品集、品牌网站、动效与版式参考。',focus:'观察网页首屏结构、字体层级、页面留白与滚动中的视觉节奏。',prompt:'参考 Somoday 网站的版式和动效节奏，为一个网页作品集设计轻盈、清晰的首屏；保留足够留白和明确的内容层级，适配桌面与移动屏幕。',kind:'site-demo',src:'./assets/inspiration/somoday-demo.mp4?v=2',poster:'./assets/inspiration/somoday-poster.webp',websiteUrl:'https://www.somoday.com/',alt:'Somoday 网站的简短页面演示视频'},
   {id:'lando-norris',number:'06',category:'灵感网站',title:'Lando Norris · 赛车个人网站',description:'循环预览首页肖像、头盔视觉、荧光签名页和赛事作品廊。',scenarios:'运动员个人品牌、赛事专题、沉浸式官网。',focus:'观察页面如何在品牌首屏、人物动态视觉与赛事故事之间切换，并以荧光绿串起整个体验。',prompt:'为一位赛车手设计沉浸式个人网站：用清晰的姓名标识和一处鲜明的荧光强调色建立品牌识别；把人物主视觉、动态细节、签名文案与赛事故事编排成连贯的浏览体验，同时让每段内容都易于阅读。',kind:'site-demo',src:'./assets/inspiration/lando-norris-demo.mp4',poster:'./assets/inspiration/lando-norris-poster.webp',websiteUrl:'https://landonorris.com/',alt:'Lando Norris 网站首页、头盔视觉、签名页与赛事作品廊的循环预览视频'},
+  {id:'dawn-thirty-three',number:'07',category:'灵感网站',title:'THIRTY-THREE',description:'独立唱片厂牌官网，以黑胶唱片互动和红黑视觉呈现音乐目录。',scenarios:'音乐厂牌官网、艺人作品展示、沉浸式品牌首页。',focus:'观察超大标题、黑胶主视觉与唱片转速交互如何共同建立品牌气质，以及导航如何承载发行、艺人和周边内容。',prompt:'参考 THIRTY-THREE 唱片厂牌网站的黑胶主视觉、红黑配色和唱片转速交互，为音乐品牌设计沉浸式首页；保证主要导航、音乐信息和操作入口清楚可用。',kind:'dawn-creative',src:'./dawn/web/shots/thirty-three.jpg',websiteUrl:'https://dawnuix.vercel.app/creative/#thirty-three',localPreviewUrl:'./dawn/creative/#thirty-three',nonCommercial:true,alt:'THIRTY-THREE 独立唱片厂牌网站封面，黑胶唱片与红黑视觉'},
+  {id:'dawn-vanta',number:'08',category:'灵感网站',title:'VANTA',description:'机能服饰品牌官网，以荧光绿、暗调摄影和服饰细节交互呈现系列。',scenarios:'服饰品牌官网、产品发布页、机能风格作品集。',focus:'观察荧光绿如何标出关键操作，暗调摄影如何突出服饰材质，以及商品拆解交互如何解释结构细节。',prompt:'参考 VANTA 机能服饰网站的荧光绿强调色、暗调摄影和商品细节交互，为服饰系列设计高辨识度官网；让产品材质和关键购买入口清楚呈现。',kind:'dawn-creative',src:'./dawn/web/shots/vanta.jpg',websiteUrl:'https://dawnuix.vercel.app/creative/#vanta',localPreviewUrl:'./dawn/creative/#vanta',nonCommercial:true,alt:'VANTA 机能服饰网站封面，暗调服饰摄影与荧光绿标题'},
   {id:'superopc-tools',number:'07',category:'设计资源',title:'SuperOPC · 工具',description:'工具入口与功能组织方式参考。',scenarios:'在线工具导航、效率工具合集、设计工作流入口。',focus:'观察工具如何分组、命名与呈现核心用途，让用户快速找到适合当前任务的入口。',prompt:'设计一个清晰的在线工具目录：按照用户任务分组，使用简短明确的名称和用途说明；把常用工具放在首屏，并保持搜索与分类入口容易发现。',kind:'superopc',superopcType:'tools',previewTitle:'工具',previewKicker:'TOOLS / ONLINE UTILITIES',previewSummary:'按任务整理的在线工具入口',websiteUrl:'https://superopc.app/',alt:'SuperOPC 工具分类参考卡'},
   {id:'superopc-portfolio',number:'08',category:'设计资源',title:'SuperOPC · 作品集',description:'作品展示与案例呈现方式参考。',scenarios:'个人主页、项目案例、作品集浏览体验。',focus:'观察作品如何建立层级、展示项目上下文，并让访客从浏览自然进入案例详情。',prompt:'设计一个易浏览的个人作品集：用统一的封面比例和清晰标题呈现项目，补充角色、目标与结果等上下文；让每个案例都能顺畅进入详情。',kind:'superopc',superopcType:'portfolio',previewTitle:'作品集',previewKicker:'PORTFOLIO / SELECTED WORK',previewSummary:'用案例呈现个人设计实践',websiteUrl:'https://superopc.app/',alt:'SuperOPC 作品集分类参考卡'},
   {id:'superopc-resources',number:'09',category:'设计资源',title:'SuperOPC · 资源',description:'资源集合与内容分类方式参考。',scenarios:'设计素材库、资源导航、精选内容集合。',focus:'观察资源分类和入口命名是否贴近使用场景，减少用户查找与筛选成本。',prompt:'设计一个实用的设计资源库：按用途和内容类型分组，提供简洁的资源简介与来源链接，并支持用户快速筛选和收藏。',kind:'superopc',superopcType:'resources',previewTitle:'资源',previewKicker:'RESOURCES / LIBRARY',previewSummary:'按内容类型整理的资源集合',websiteUrl:'https://superopc.app/',alt:'SuperOPC 设计资源分类参考卡'}
@@ -583,6 +585,12 @@ function websiteDemoPreview(image, mode = 'tile') {
   return '<video class="' + className + '" ' + sourceAttribute + '="' + safe(image.src) + '" poster="' + safe(image.poster) + '" muted playsinline loop preload="' + preload + '" aria-label="' + safe(image.alt) + '"' + controls + '></video>';
 }
 
+function dawnCreativePreview(image, mode = 'tile') {
+  const className = mode === 'tile' ? 'aesthetic-creative-preview' : 'aesthetic-creative-detail';
+  const loading = mode === 'tile' ? ' loading="lazy"' : '';
+  return '<img class="' + className + '" src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1280" height="896" decoding="async"' + loading + '>';
+}
+
 function superopcPreview(image) {
   return '<div class="superopc-preview superopc-preview--' + safe(image.superopcType) + '" role="img" aria-label="' + safe(image.alt) + '"><div class="superopc-preview-head"><span>SUPEROPC</span><span>↗</span></div><div class="superopc-preview-copy"><small>' + safe(image.previewKicker) + '</small><strong>' + safe(image.previewTitle) + '</strong><span>' + safe(image.previewSummary) + '</span></div><div class="superopc-preview-tags"><i>TOOLS</i><i>WORKS</i><i>RESOURCES</i></div></div>';
 }
@@ -610,34 +618,40 @@ function githubResourcePreview(image,mode='tile') {
 }
 
 import { related } from './resources.js?v=3';
-import { creativeGallery } from './dawn.js';
+import { restriction } from './dawn.js';
 function aestheticGallery(section = 'aesthetic') {
   const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
   const categories = [...new Set(images.map(image => image.category))];
   return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
     images.filter(image => image.category === category).map(image => {
-      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'dawn-creative' ? dawnCreativePreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       const href = '#inspiration?section=' + section + '&image=' + encodeURIComponent(image.id);
-      return '<article class="aesthetic-card"><a class="aesthetic-image-button" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
-        '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
+      const imageClass = 'aesthetic-image-button' + (image.kind === 'dawn-creative' ? ' aesthetic-image-button--landscape' : '');
+      return '<article class="aesthetic-card"><a class="' + imageClass + '" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
+        '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + (image.nonCommercial ? ' ' + restriction : '') + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
     }).join('') + '</div></section>').join('');
 }
 
 function aestheticDetail(image) {
-  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : image.kind === 'github-resource' ? githubResourcePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'dawn-creative' ? dawnCreativePreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : image.kind === 'github-resource' ? githubResourcePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const licenseTag = image.nonCommercial ? ' ' + restriction : '';
   const sourceLink = image.kind === 'github-resource'
     ? '<div class="github-resource-actions"><a class="aesthetic-source-link" href="' + safe(image.websiteUrl) + '" target="_blank" rel="noopener noreferrer">' + safe(image.websiteUrl) + ' ↗</a><a class="aesthetic-source-link" href="' + safe(image.archiveUrl) + '" rel="noopener noreferrer">下载项目 ZIP ↓</a></div>'
+    : image.kind === 'dawn-creative'
+      ? '<div class="aesthetic-website-actions"><a class="aesthetic-source-link" href="' + safe(image.websiteUrl) + '" target="_blank" rel="noopener noreferrer">打开原网站 ↗</a><a class="aesthetic-source-link" href="' + safe(image.localPreviewUrl) + '" target="_blank" rel="noopener noreferrer">站内交互预览 ↗</a></div>'
     : image.kind === 'ning-hero' || image.kind === 'site-demo' || image.kind === 'site-link' || image.kind === 'superopc' || image.kind === 'motion-reference'
       ? '<a class="aesthetic-source-link" href="' + safe(image.websiteUrl || 'https://ning-h.com/') + '" target="_blank" rel="noopener noreferrer">' + (image.kind === 'motion-reference' ? safe(image.websiteUrl) : '打开参考网站 ↗') + '</a>'
       : '';
   const resourceLicense = image.kind === 'github-resource'
     ? '<div class="github-resource-license"><span>' + safe(image.licenseNote) + '</span>' + (image.licenseUrl ? '<a href="' + safe(image.licenseUrl) + '" target="_blank" rel="noopener noreferrer">许可文本 ↗</a>' : '') + (image.noticeUrl ? '<a href="' + safe(image.noticeUrl) + '" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>' : '') + '</div>'
+    : image.nonCommercial
+      ? '<div class="aesthetic-license-note"><span>DawnUI 示例 · 仅限非商业使用</span><a href="./dawn/LICENSE.md" target="_blank" rel="noopener noreferrer">查看许可 ↗</a></div>'
     : '';
   const parentSection = image.category === '设计资源' ? 'resources' : 'aesthetic';
   const parentLabel = parentSection === 'resources' ? '设计资源' : '审美灵感';
   return '<div class="aesthetic-detail"><a class="aesthetic-detail-back" href="#inspiration?section=' + parentSection + '">返回' + parentLabel + '</a>' +
     '<div class="aesthetic-detail-layout"><figure class="aesthetic-detail-art">' + artwork + '<figcaption>' + safe(image.number) + ' / ' + safe(image.category) + '</figcaption></figure>' +
-    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">' + parentLabel + ' · ' + safe(image.category) + '</span><h2>' + safe(image.title) + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink + resourceLicense +
+    '<section class="aesthetic-detail-copy"><span class="aesthetic-detail-kicker">' + parentLabel + ' · ' + safe(image.category) + '</span><h2>' + safe(image.title) + licenseTag + '</h2><p class="aesthetic-detail-description">' + safe(image.description) + '</p>' + sourceLink + resourceLicense +
     '<div class="aesthetic-detail-note"><span>适用场景</span><p>' + safe(image.scenarios) + '</p></div><div class="aesthetic-detail-note"><span>观察重点</span><p>' + safe(image.focus) + '</p></div>' +
     '<div class="aesthetic-detail-prompt"><div class="aesthetic-detail-prompt-head"><span>给 Agent 的灵感提示</span><button type="button" class="secondary" data-aesthetic-copy>复制</button></div><p>' + safe(image.prompt) + '</p><button type="button" class="primary" data-aesthetic-use>在 Agent 中使用</button></div></section></div></div>';
 }
@@ -693,7 +707,7 @@ export function bindInspiration() {
     const content = section === 'resources' ? resourceContent : aestheticContent;
     const image = aestheticImages.find(entry => entry.id === selectedImage && (entry.category === '设计资源') === (section === 'resources'));
     content.innerHTML = image ? aestheticDetail(image) : aestheticGallery(section) +
-      (section === 'aesthetic' ? creativeGallery()+related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>');
+      (section === 'aesthetic' ? related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>');
     if (!image) { bindWebsitePreviewVideos(content); return; }
     content.querySelector('[data-aesthetic-copy]').onclick = async event => {
       const button = event.currentTarget;
