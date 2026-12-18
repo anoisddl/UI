@@ -1,11 +1,11 @@
-import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js';
+import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js?v=1';
 import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=24';
 import { bindMotionGallery, motionGallery } from './motion-library.js?v=2';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
 import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=2';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
-import { chartCases } from './chart-catalog.js?v=1';
+import { chartCases } from './chart-catalog.js?v=2';
 
 import { controls, controlCss, controlDocument } from './controls.js';
 import { dawnItems, dawnDetail, restriction } from './dawn.js';

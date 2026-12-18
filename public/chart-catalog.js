@@ -129,43 +129,8 @@ function comboChart(values, title) {
 }
 
 function neonTrendCard() {
-  const primary = 'M8 194 L70 191 L132 184 L194 180 L256 171 L318 164 L380 145 L442 151 L504 132 L566 134 L628 114 L690 121 L752 90 L814 97 L876 57 L938 70 L990 18';
-  const secondary = 'M8 198 L70 196 L132 192 L194 187 L256 181 L318 177 L380 160 L442 164 L504 151 L566 153 L628 137 L690 141 L752 118 L814 124 L876 88 L938 98 L990 64';
-  const points = [
-    [8,194,'2023.01 · 12%'],[132,184,'2023.04 · 19%'],[256,171,'2023.07 · 28%'],
-    [380,145,'2023.10 · 42%'],[504,132,'2024.01 · 48%'],[628,114,'2024.04 · 59%'],
-    [752,90,'2024.07 · 71%'],[876,57,'2025.01 · 91%'],[990,18,'2025.07 · 108%']
-  ];
   return `<article class="ui-card ui-chart-card ui-chart-neon" data-chart-card>
-    <div class="neon-chart-rule" aria-hidden="true"></div>
-    <div class="neon-chart-layout">
-      <header class="neon-chart-title">
-        <div class="neon-chart-index"><span>04</span><i aria-hidden="true"></i></div>
-        <h2>看趋势</h2>
-        <small>LONG-TERM GROWTH</small>
-      </header>
-      <section class="neon-chart-main">
-        <div class="neon-chart-metric"><strong>108%</strong><span>25 年 GMV YOY 增长</span></div>
-        <svg class="neon-chart-svg" viewBox="0 0 1000 220" role="img" aria-label="2023 年 1 月至 2025 年 7 月 GMV 同比增长趋势，从 12% 上升至 108%">
-          <defs><filter id="neon-trend-glow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <path class="neon-chart-grid" d="M0 35H1000M0 80H1000M0 125H1000M0 170H1000M0 215H1000"/>
-          <path class="neon-chart-line neon-chart-glow" data-series="primary" pathLength="1" d="${primary}"/>
-          <path class="neon-chart-line neon-chart-secondary" data-series="secondary" pathLength="1" d="${secondary}"/>
-          <path class="neon-chart-line neon-chart-primary" data-series="primary" pathLength="1" d="${primary}"/>
-          ${points.map(([cx,cy,label])=>`<circle class="neon-chart-point" data-series="primary" cx="${cx}" cy="${cy}" r="5" tabindex="0"><title>${label}</title></circle>`).join('')}
-          <circle class="neon-chart-endpoint" data-series="primary" cx="990" cy="18" r="5"/>
-        </svg>
-        <div class="neon-chart-axis" aria-hidden="true"><span>2023.01</span><span>2023.07</span><span>2024.01</span><span>2024.07</span><span>2025.01</span><span>2025.07</span></div>
-      </section>
-    </div>
-    <div class="neon-chart-rule" aria-hidden="true"></div>
-    <div class="neon-chart-footer">
-      <div class="neon-chart-legend" role="group" aria-label="切换趋势线">
-        <button type="button" data-chart-series="primary" aria-pressed="true"><i class="pink"></i>GMV 同比</button>
-        <button type="button" data-chart-series="secondary" aria-pressed="true"><i class="gray"></i>基准趋势</button>
-      </div>
-      <span>2023.01 — 2025.07 <b>模拟数据</b></span>
-    </div>
+    <figure class="neon-chart-preview"><img src="./assets/charts/neon-trend-chart.png" width="2172" height="724" alt="看趋势：GMV 同比增长到 108%，带有荧光粉色趋势线和浅灰对比线的黑底图表" loading="lazy" decoding="async"></figure>
   </article>`;
 }
 
