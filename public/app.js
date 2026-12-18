@@ -5,7 +5,7 @@ import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
 import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=2';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
-import { chartCases } from './chart-catalog.js';
+import { chartCases } from './chart-catalog.js?v=1';
 
 import { controls, controlCss, controlDocument } from './controls.js';
 const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...controls,...chartCases];
@@ -183,6 +183,7 @@ function bindCatalog() {
     demo.querySelectorAll('[data-chart-series]').forEach(button=>button.onclick=()=>{
       const active=!button.classList.contains('muted');
       button.classList.toggle('muted',active);
+      button.setAttribute('aria-pressed',String(!active));
       const series=demo.querySelectorAll(`[data-series="${button.dataset.chartSeries}"]`);
       series.forEach(node=>{node.style.opacity=active?'.18':'';});
     });

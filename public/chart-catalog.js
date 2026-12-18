@@ -1,4 +1,5 @@
 const sources = [
+  ['neon-trend','Neon Trend Chart','霓虹趋势','neon','用荧光粉红主线与灰白基准线展示长期增长走势。'],
   ['total-value','Total Value Chart','资产总值','area','用总值指标与趋势曲线观察资产变化。'],
   ['total-expenses','Total Expenses Chart','总支出','donut','拆分消费类别并对照总支出。'],
   ['cash-flow-area','Cash Flow Area Chart','现金流趋势','area','通过面积曲线比较周期内流入与流出。'],
@@ -127,6 +128,47 @@ function comboChart(values, title) {
   return `<svg class="ui-chart-svg ui-chart-graph" viewBox="0 0 440 190" role="img" aria-label="${esc(title)}示例组合图">${svgGrid()}<g>${bars}</g><path class="chart-line" d="${path}"/>${points.map(point=>`<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="3.5"/>`).join('')}<g class="chart-labels"><text x="63" y="177">1 周</text><text x="165" y="177">2 周</text><text x="267" y="177">3 周</text><text x="369" y="177">4 周</text></g></svg>`;
 }
 
+function neonTrendCard() {
+  const primary = 'M8 194 L70 191 L132 184 L194 180 L256 171 L318 164 L380 145 L442 151 L504 132 L566 134 L628 114 L690 121 L752 90 L814 97 L876 57 L938 70 L990 18';
+  const secondary = 'M8 198 L70 196 L132 192 L194 187 L256 181 L318 177 L380 160 L442 164 L504 151 L566 153 L628 137 L690 141 L752 118 L814 124 L876 88 L938 98 L990 64';
+  const points = [
+    [8,194,'2023.01 · 12%'],[132,184,'2023.04 · 19%'],[256,171,'2023.07 · 28%'],
+    [380,145,'2023.10 · 42%'],[504,132,'2024.01 · 48%'],[628,114,'2024.04 · 59%'],
+    [752,90,'2024.07 · 71%'],[876,57,'2025.01 · 91%'],[990,18,'2025.07 · 108%']
+  ];
+  return `<article class="ui-card ui-chart-card ui-chart-neon" data-chart-card>
+    <div class="neon-chart-rule" aria-hidden="true"></div>
+    <div class="neon-chart-layout">
+      <header class="neon-chart-title">
+        <div class="neon-chart-index"><span>04</span><i aria-hidden="true"></i></div>
+        <h2>看趋势</h2>
+        <small>LONG-TERM GROWTH</small>
+      </header>
+      <section class="neon-chart-main">
+        <div class="neon-chart-metric"><strong>108%</strong><span>25 年 GMV YOY 增长</span></div>
+        <svg class="neon-chart-svg" viewBox="0 0 1000 220" role="img" aria-label="2023 年 1 月至 2025 年 7 月 GMV 同比增长趋势，从 12% 上升至 108%">
+          <defs><filter id="neon-trend-glow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <path class="neon-chart-grid" d="M0 35H1000M0 80H1000M0 125H1000M0 170H1000M0 215H1000"/>
+          <path class="neon-chart-line neon-chart-glow" data-series="primary" pathLength="1" d="${primary}"/>
+          <path class="neon-chart-line neon-chart-secondary" data-series="secondary" pathLength="1" d="${secondary}"/>
+          <path class="neon-chart-line neon-chart-primary" data-series="primary" pathLength="1" d="${primary}"/>
+          ${points.map(([cx,cy,label])=>`<circle class="neon-chart-point" data-series="primary" cx="${cx}" cy="${cy}" r="5" tabindex="0"><title>${label}</title></circle>`).join('')}
+          <circle class="neon-chart-endpoint" data-series="primary" cx="990" cy="18" r="5"/>
+        </svg>
+        <div class="neon-chart-axis" aria-hidden="true"><span>2023.01</span><span>2023.07</span><span>2024.01</span><span>2024.07</span><span>2025.01</span><span>2025.07</span></div>
+      </section>
+    </div>
+    <div class="neon-chart-rule" aria-hidden="true"></div>
+    <div class="neon-chart-footer">
+      <div class="neon-chart-legend" role="group" aria-label="切换趋势线">
+        <button type="button" data-chart-series="primary" aria-pressed="true"><i class="pink"></i>GMV 同比</button>
+        <button type="button" data-chart-series="secondary" aria-pressed="true"><i class="gray"></i>基准趋势</button>
+      </div>
+      <span>2023.01 — 2025.07 <b>模拟数据</b></span>
+    </div>
+  </article>`;
+}
+
 function chartVisual(type, values, seed, title) {
   if (type==='column') return columnChart(values,title);
   if (type==='grouped') return columnChart(values,title,true);
@@ -144,7 +186,7 @@ function renderCase([slug, sourceTitle, name, type, description], index) {
   const seed=seedFor(slug), values=valuesFor(seed), total=amount(160+seed%700), change=1+(seed%16);
   const rangeLabel=`近 30 天 · ${sourceTitle}`;
   const visual=chartVisual(type,values,seed,sourceTitle);
-  const html=`<article class="ui-card ui-chart-card ui-chart-generic" data-chart-card><div class="ui-chart-heading"><div><small>${esc(sourceTitle.toUpperCase())}</small><h2>${esc(name)}</h2></div><span class="ui-chart-range" data-chart-range-label>近 30 天</span></div><div class="ui-chart-value"><strong>${total}</strong><span class="positive">+${change}.${seed%10}%</span></div><div class="ui-chart-periods" role="group" aria-label="选择统计周期"><button type="button" data-chart-period data-range-label="近 7 天" aria-pressed="false">7 天</button><button type="button" class="active" data-chart-period data-range-label="近 30 天" aria-pressed="true">30 天</button><button type="button" data-chart-period data-range-label="近 90 天" aria-pressed="false">90 天</button></div>${visual}<div class="ui-chart-legend"><button type="button" data-chart-series="primary"><i class="blue"></i>当前指标</button>${type==='timeline'?'<button type="button" data-chart-series="secondary"><i class="trend"></i>参考趋势</button>':''}</div><div class="ui-chart-footer"><span>交互示例 · 模拟数据</span><strong>${rangeLabel.slice(0,rangeLabel.indexOf(' · '))}</strong></div></article>`;
+  const html=slug==='neon-trend' ? neonTrendCard() : `<article class="ui-card ui-chart-card ui-chart-generic" data-chart-card><div class="ui-chart-heading"><div><small>${esc(sourceTitle.toUpperCase())}</small><h2>${esc(name)}</h2></div><span class="ui-chart-range" data-chart-range-label>近 30 天</span></div><div class="ui-chart-value"><strong>${total}</strong><span class="positive">+${change}.${seed%10}%</span></div><div class="ui-chart-periods" role="group" aria-label="选择统计周期"><button type="button" data-chart-period data-range-label="近 7 天" aria-pressed="false">7 天</button><button type="button" class="active" data-chart-period data-range-label="近 30 天" aria-pressed="true">30 天</button><button type="button" data-chart-period data-range-label="近 90 天" aria-pressed="false">90 天</button></div>${visual}<div class="ui-chart-legend"><button type="button" data-chart-series="primary"><i class="blue"></i>当前指标</button>${type==='timeline'?'<button type="button" data-chart-series="secondary"><i class="trend"></i>参考趋势</button>':''}</div><div class="ui-chart-footer"><span>交互示例 · 模拟数据</span><strong>${rangeLabel.slice(0,rangeLabel.indexOf(' · '))}</strong></div></article>`;
   const mappedIds=legacyIds[slug];
   return {id:mappedIds||`chart-${slug}`,kind:'数据可视化',name,description,sourceTitle,chartType:type,html};
 }
