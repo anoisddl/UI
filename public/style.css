@@ -193,7 +193,27 @@ label { color: var(--muted); font-size: 12px; }
 .sample-caption { display: flex; justify-content: space-between; width: min(100%, 360px); }
 .sample-caption span { opacity: .8; }
 
+.catalog-categories { margin: 0 0 20px; }
+.catalog-category-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+.catalog-category-heading > div > span { color: var(--muted); font-size: 11px; letter-spacing: .14em; }
+.catalog-category-heading h2 { margin: 6px 0 0; font-size: clamp(25px, 3vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
+.catalog-show-all { flex: none; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 13px; }
+.catalog-show-all:hover { border-color: var(--ink); }
+.catalog-category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.catalog-category { min-width: 0; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 22px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; transition: background .18s,color .18s; }
+.catalog-category:nth-child(3n),.catalog-category-spacer:nth-child(3n) { border-right: 0; }
+.catalog-category:nth-child(n+10),.catalog-category-spacer:nth-child(n+10) { border-bottom: 0; }
+.catalog-category:hover { background: var(--well); }
+.catalog-category.active { background: var(--soft); }
+.catalog-category strong { overflow: hidden; font-size: 16px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-category > span { display: flex; flex: none; align-items: center; gap: 15px; color: var(--muted); }
+.catalog-category small { font-size: 13px; }
+.catalog-category b { font-size: 18px; font-weight: 400; }
+.catalog-category-spacer { min-height: 82px; background: var(--soft); }
 .catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.catalog-category-current { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+.catalog-category-current span { color: var(--muted); font-size: 10px; }
+.catalog-category-current strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .filter-track { display: flex; gap: 7px; max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent); }
 .filter-track::-webkit-scrollbar { display: none; }
 .filter-chip { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; color: var(--muted); background: var(--panel); font-size: 11px; }
@@ -278,6 +298,14 @@ dialog input { width: 100%; margin-bottom: 10px; }
   .index-item small { max-width: 150px; }
   .component-index-icon { display: none; }
   .catalog-toolbar { align-items: stretch; flex-direction: column; }
+  .catalog-category-heading { align-items: flex-start; }
+  .catalog-category-heading h2 { font-size: 27px; }
+  .catalog-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 14px; }
+  .catalog-category { min-height: 64px; padding: 13px 14px; }
+  .catalog-category:nth-child(3n) { border-right: 1px solid var(--line); }
+  .catalog-category:nth-child(2n) { border-right: 0; }
+  .catalog-category:nth-child(n+9) { border-bottom: 0; }
+  .catalog-category-spacer { display: none; }
   .catalog-search { min-width: 0; }
   .split { grid-template-columns: 1fr; }
   .detail-panel { padding: 16px; }
@@ -290,6 +318,13 @@ dialog input { width: 100%; margin-bottom: 10px; }
   .search-trigger kbd { display: none; }
   .topbar { gap: 6px; }
   main { padding-inline: 13px; }
+  .catalog-category-heading { align-items: end; }
+  .catalog-category-heading h2 { font-size: 23px; }
+  .catalog-show-all { max-width: 112px; font-size: 11px; white-space: nowrap; }
+  .catalog-category { gap: 6px; padding: 12px 10px; }
+  .catalog-category strong { font-size: 13px; }
+  .catalog-category > span { gap: 7px; }
+  .catalog-category small { font-size: 11px; }
   .specimen-head { flex-direction: column; padding-bottom: 14px; }
   .specimen-head h2 { font-size: 25px; }
   .state-pill { margin-top: -4px; }

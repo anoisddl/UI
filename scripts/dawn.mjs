@@ -31,6 +31,15 @@ for(const page of ['','apps/','author/','components/','creative/','web/','works/
     .replace(/<body[^>]*>/,tag=>tag+'<div class="dawn-license" style="padding:8px;text-align:center;font:12px system-ui;background:#fff3d5;color:#644000">DawnUI · 清晨方白晓 · <a style="color:inherit" href="'+up+'LICENSE.md" target="_blank">仅限非商业使用</a></div>'));
 }
 await patch('site/library.js',s=>s.replaceAll("'/creative/","'./creative/").replaceAll("'/apps/","'./apps/"));
+await patch('site/nav.js',s=>s
+  .replace('  const SITE = {','  const DAWN_ROOT = new URL(\'../\', document.currentScript.src).href;\n  const SITE = {')
+  .replace("entry.insertAdjacentHTML('afterend', '<a href=\"/#use\" data-zh=\"使用\" data-en=\"Use it\">Use it</a>');", "entry.insertAdjacentHTML('afterend', `<a href=\"${DAWN_ROOT}#use\" data-zh=\"使用\" data-en=\"Use it\">Use it</a>`);")
+  .replaceAll('href="/components/"','href="${DAWN_ROOT}components/"')
+  .replaceAll('href="/apps/"','href="${DAWN_ROOT}apps/"')
+  .replaceAll('href="/creative/"','href="${DAWN_ROOT}creative/"')
+  .replaceAll('href="/#use"','href="${DAWN_ROOT}#use"')
+  .replaceAll('href="/works/"','href="${DAWN_ROOT}works/"')
+  .replaceAll('href="/author/"','href="${DAWN_ROOT}author/"'));
 const original=await readFile(new URL('components/index.html',root),'utf8');
 const preview=original.split('<script src="../site/components.js')[0]+`
 <style>
