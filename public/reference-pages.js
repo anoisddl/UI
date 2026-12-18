@@ -609,7 +609,7 @@ function githubResourcePreview(image,mode='tile') {
     '<div class="github-resource-preview-foot"><span>csuyincs-creator / ' + safe(repoName) + '</span><span>↗</span></div></div>';
 }
 
-import { related } from './resources.js';
+import { related } from './resources.js?v=2';
 function aestheticGallery(section = 'aesthetic') {
   const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
   const categories = [...new Set(images.map(image => image.category))];

@@ -1,5 +1,5 @@
 import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js';
-import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=22';
+import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=23';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
@@ -7,9 +7,10 @@ import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=2';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
 import { chartCases } from './chart-catalog.js';
 
-const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...chartCases];
+import { controls, controlCss, controlDocument } from './controls.js';
+const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...controls,...chartCases];
 
-import { resources, bindResources, related } from './resources.js';
+import { resources, bindResources, related } from './resources.js?v=2';
 const icons = {
   resources:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
@@ -103,7 +104,7 @@ apiForm.onsubmit=event=>{
   } catch(error) {apiStatus.hidden=false;apiStatus.textContent=error.message;}
 };
 const style = document.createElement('style');
-style.textContent = componentCss + dataVisualizationCss;
+style.textContent = componentCss + dataVisualizationCss + controlCss;
 document.head.append(style);
 
 function colors() {
@@ -129,15 +130,20 @@ function bindColors() {
   renderPalette();
 }
 function catalog() {
-  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div id="catalog-related" hidden></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
+  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','交互控件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div id="catalog-related" hidden></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
   let filter='全部';
   let selected='button';
   let query='';
   function renderDetail(item) {
-    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由冻冻梨 UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
+    $('#component-detail').innerHTML=`<div class="specimen-head"><div><span class="specimen-kicker">${item.mount?'INTERACTIVE CONTROL':item.kind==='业务实例'?'PATTERN / BUSINESS':item.kind==='数据可视化'?'DATA VIZ / CHART':'COMPONENT / BASE'}</span><h2>${item.name}</h2>${item.sourceTitle?`<small class="chart-source-title">${escapeHtml(item.sourceTitle)}</small>`:''}<p>${item.description}</p></div><span class="state-pill">${item.kind}</span></div><div class="component-specimen" id="component-specimen"><div class="specimen-meta"><span>交互预览</span><span>${item.kind==='数据可视化'?'CHART SPECIMEN':'LIVE SPECIMEN'}</span></div><div class="component-canvas"><div class="component-demo">${item.html}</div></div></div><div class="detail-foot"><span>由冻冻梨 UI tokens 驱动，可复制后直接整合。</span><button class="secondary" id="copy-component">${icon('copy')} 复制 HTML + CSS</button></div>`;
     const demo=$('#component-specimen');
+    if(item.mount){
+      item.mount(demo.querySelector('.ddl-control'));
+      $('#copy-component').textContent='复制完整 HTML';
+      $('#component-detail .detail-foot span').textContent='包含样式与交互脚本，可保存为 HTML 单独运行。';
+    }
     if(item.id==='badge'||item.id==='dashboard'){
       const toggle=document.createElement('button');
       toggle.className='secondary';
@@ -181,6 +187,7 @@ function bindCatalog() {
       series.forEach(node=>{node.style.opacity=active?'.18':'';});
     });
     $('#copy-component').onclick=()=>{
+      if(item.mount) return copy(controlDocument(item));
       const generated=item.kind==='数据可视化'?null:compose(item.name);
       if (generated?.html) copy(generated.html);
       else copy(`<style>:root{${tokens('violet','light')}--form-on-primary:white}${componentCss}${dataVisualizationCss}</style>\n${item.html}`);
@@ -188,7 +195,7 @@ function bindCatalog() {
   }
   function show(resetListScroll=false) {
     const links=$('#catalog-related');
-    const group=filter==='数据可视化'?'数据可视化':filter==='基础组件'||filter==='业务实例'?'组件':'';
+    const group=filter==='数据可视化'?'数据可视化':filter==='业务实例'?'应用界面':['基础组件','交互控件'].includes(filter)?'组件':'';
     links.hidden=!group;
     links.innerHTML=group?'<a href="#resources?group='+encodeURIComponent(group)+'">'+group+'精选资源 ↗</a>':'';
     const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
@@ -210,7 +217,8 @@ function bindCatalog() {
   }
   document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active);});show(true);});
   $('#component-query').oninput=event=>{query=event.target.value.trim().toLowerCase();show(true);};
-  show(true);
+  if(location.hash==='#components/controls') $('#filters [data-filter="交互控件"]').click();
+  else show(true);
 }
 
 function agent() {

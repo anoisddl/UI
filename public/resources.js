@@ -1,4 +1,8 @@
 const entries = [
+  ['组件','DawnUI · 组件集','dawnuix.vercel.app/components/','浏览弹性、机制、仪器等六个合集，试用控件并查看单文件示例。源码限非商业用途。','交互'],
+  ['应用界面','DawnUI · 应用','dawnuix.vercel.app/apps/','体验智能家居、AI 工作台、医疗监测、创作者平台、订阅分析与个人财务。','业务实例'],
+  ['创意网站','THIRTY-THREE','dawnuix.vercel.app/creative/#thirty-three','拖动黑胶唱片，观察松手后转速如何衰减，再用方向键切换专辑。','DawnUI'],
+  ['创意网站','VANTA','dawnuix.vercel.app/creative/#vanta','放大服装材质、旋转斜挎包，观察商品拆解如何呈现结构。','DawnUI'],
   ['工具','Corner Radii','corner-radii.xyz','输入外层圆角和间距，计算内层圆角。','布局'],
   ['组件','Microinteractions','microinteractions.dev','运行微交互示例，对照时长、无障碍说明与实现代码。','动效'],
   ['极简网站','Union','union.design','观察工作室主页如何用留白分隔项目。','作品集'],
