@@ -1,5 +1,5 @@
 import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js';
-import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=21';
+import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=22';
 import { bindMotionGallery, motionGallery } from './motion-library.js';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
@@ -9,7 +9,9 @@ import { chartCases } from './chart-catalog.js';
 
 const catalogComponents = [...components.filter(item=>item.kind!=='数据可视化'),...chartCases];
 
+import { resources, bindResources, related } from './resources.js';
 const icons = {
+  resources:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
   'motion-gallery':'<path d="M4 7h16M4 12h12M4 17h8"/><circle cx="19" cy="17" r="2"/>',
   skills:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="19" r="2"/>',
   'sound-effects':'<path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 10v4M22 11v2"/>',
@@ -28,6 +30,7 @@ const icons = {
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>'
 };
 const pages = {
+  resources:['设计工程资源导航','DESIGN ENGINEERING','按用途查找设计工具、组件、灵感和教程。随机发现会从当前结果中打开一个网站。'],
   styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','并列浏览审美灵感、设计资源与设计方法，查看参考案例、工具资源和可复制的实践提示词。'],
@@ -126,7 +129,7 @@ function bindColors() {
   renderPalette();
 }
 function catalog() {
-  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
+  return `<div class="catalog-toolbar"><div class="filter-track" id="filters">${['全部','基础组件','业务实例','数据可视化'].map(name=>`<button type="button" class="filter-chip${name==='全部'?' active':''}" data-filter="${name}" aria-pressed="${name==='全部'}">${name}</button>`).join('')}</div><label class="catalog-search">${icon('search')}<input id="component-query" type="search" placeholder="搜索组件或场景" aria-label="搜索组件或场景"></label></div><div id="catalog-related" hidden></div><div class="component-explorer"><aside class="index-panel"><div class="index-heading"><span>组件索引</span><small id="component-count"></small></div><div class="index-list" id="component-list" tabindex="0" aria-label="组件索引，可单独滚动浏览"></div></aside><section class="detail-panel" id="component-detail"></section></div>`;
 }
 function bindCatalog() {
   let filter='全部';
@@ -184,6 +187,10 @@ function bindCatalog() {
     };
   }
   function show(resetListScroll=false) {
+    const links=$('#catalog-related');
+    const group=filter==='数据可视化'?'数据可视化':filter==='基础组件'||filter==='业务实例'?'组件':'';
+    links.hidden=!group;
+    links.innerHTML=group?'<a href="#resources?group='+encodeURIComponent(group)+'">'+group+'精选资源 ↗</a>':'';
     const matching=catalogComponents.filter(item=>(filter==='全部'||item.kind===filter)&&`${item.name} ${item.description} ${item.sourceTitle||''}`.toLowerCase().includes(query));
     const componentList=$('#component-list');
     const scrollTop=resetListScroll?0:componentList.scrollTop;
@@ -455,13 +462,13 @@ function bindUpload() {
   drop.ondrop=event=>{event.preventDefault();submit(event.dataTransfer.files[0]);};
 }
 
-const renderers={styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],skills:[designSkillsPage,bindDesignSkills],'sound-effects':[soundEffectsPage,bindSoundEffects],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
+const renderers={resources:[resources,bindResources],styles:[styleLibrary,bindStyleLibrary],vocabulary:[vocabulary,bindVocabulary],inspiration:[inspiration,bindInspiration],skills:[designSkillsPage,bindDesignSkills],'sound-effects':[()=>soundEffectsPage()+related('音效'),bindSoundEffects],'motion-gallery':[motionGallery,bindMotionGallery],figma:[figmaMotion,bindFigmaMotion],colors:[colors,bindColors],components:[catalog,bindCatalog],assets:[assetGenerator,()=>bindAssetGenerator(()=>modelApiConfig)],agent:[agent,bindAgent],upload:[upload,bindUpload]};
 function render() {
   const requested=location.hash.slice(1).split('?')[0].split('/')[0];
   const page=Object.hasOwn(pages,requested)?requested:'styles';
   document.body.dataset.page=page;
   const [title,subtitle,description]=pages[page];
-  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','skills','sound-effects','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
+  $('#nav').innerHTML=`<span class="nav-group-title">BROWSE</span>${['styles','vocabulary','inspiration','resources','skills','sound-effects','motion-gallery','figma','colors','components'].map(id=>navLink(id,page)).join('')}<span class="nav-group-title create-group">CREATE</span>${['assets','agent','upload'].map(id=>navLink(id,page)).join('')}`;
   $('#crumb').textContent=title;
   document.title=title+' · 冻冻梨 UI 库';
   $('#main').innerHTML=`<div class="intro"><span class="eyebrow">${subtitle}</span><h1>${title}</h1><p>${description}</p></div>${renderers[page][0]()}`;
