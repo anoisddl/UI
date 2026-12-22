@@ -358,13 +358,9 @@ dialog input { width: 100%; margin-bottom: 10px; }
 .visual-card-actions .primary { flex: 1; white-space: nowrap; }
 .source-credit { margin: 18px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
 .source-credit a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
-.vocab-scene-switch { display: grid; gap: 8px; margin: 0 0 13px; }
-.vocab-scene-label { display: flex; align-items: baseline; gap: 9px; padding-inline: 2px; }
-.vocab-scene-label strong { color: var(--ink); font-size: 11px; font-weight: 600; }
-.vocab-scene-label small { color: var(--muted); font-size: 10px; }
-.vocab-scene-track { gap: 6px; overflow-x: auto; padding: 1px 1px 3px; mask-image: none; }
-.vocab-scene-track .filter-chip { padding: 7px 12px; font-size: 11px; }
-.vocab-scene-track .filter-chip small { margin-left: 3px; opacity: .68; font-size: 9px; }
+.vocab-scene-grid { margin: 0 0 16px; }
+.vocab-scene-tab > span { gap: 12px; }
+.vocab-scene-tab small { font-variant-numeric: tabular-nums; }
 .vocab-toolbar { margin-bottom: 16px; }
 .vocab-toolbar .catalog-search { width: min(100%,390px); height: 38px; }
 .vocab-explorer { display: grid; grid-template-columns: minmax(220px,280px) minmax(0,1fr); gap: 17px; align-items: start; }
