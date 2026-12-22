@@ -4,7 +4,31 @@ import { escapeHtml } from './library.js';
 
 const categories = ['全部', ...Object.keys(stringersCategoryCounts)];
 const termCategories = ['全部','间距布局','文字排版','色彩状态','组件细节','层次滚动','动效','交互模式','AI 交互'];
-const termGroup = term=>termCategories[1+[10,22,30,42,51,64,89].filter(i=>term.index>i).length];
+const termGroup = term=>term.group || termCategories[1+[10,22,30,42,51,64,89].filter(i=>term.index>i).length];
+const vocabularyScenes = ['全部','网站','移动端 App','UI 组件','数据可视化','品牌与视觉','AI 产品'];
+const defaultScenesByDomain = {
+  '布局与排版':['网站','移动端 App','UI 组件','数据可视化','品牌与视觉'],
+  '色彩与状态':['网站','移动端 App','UI 组件','数据可视化','品牌与视觉'],
+  '组件与层次':['网站','移动端 App','UI 组件','数据可视化'],
+  '动效':['网站','移动端 App','UI 组件'],
+  '交互模式':['网站','移动端 App','UI 组件'],
+  'AI 交互':['网站','移动端 App','UI 组件','AI 产品']
+};
+const extraScenesByTerm = {
+  marquee:['网站','移动端 App'], 'text-scramble':['网站','移动端 App'], 'magnetic-button':['网站','UI 组件'],
+  parallax:['网站','移动端 App'], 'sticky-scroll':['网站','移动端 App'], 'horizontal-scroll':['网站','移动端 App'],
+  'text-reveal':['网站','移动端 App'], 'motion-rhythm':['网站','移动端 App'], 'motion-weight':['网站','移动端 App'],
+  'follow-through':['网站','移动端 App'], 'immediate-feedback':['网站','移动端 App'], rebound:['网站','移动端 App'],
+  'sparkline':['数据可视化'], 'segmented-bar':['数据可视化'], 'number-ticker':['数据可视化'],
+  'tabular-numbers':['数据可视化'], 'digit-grouping':['数据可视化'], 'key-value-alignment':['数据可视化'],
+  'semantic-color':['数据可视化'], 'status-dot':['数据可视化'], 'empty-state':['数据可视化'],
+  hierarchy:['数据可视化','品牌与视觉'], 'font-weight':['品牌与视觉'], tracking:['品牌与视觉'],
+  'text-balance':['品牌与视觉'], 'contrast':['品牌与视觉'], accent:['品牌与视觉'], 'tint-shade':['品牌与视觉'],
+  'streaming-text':['AI 产品'], 'prompt-composer':['AI 产品'], 'thinking-disclosure':['AI 产品'],
+  'citation-pill':['AI 产品'], 'slash-command':['AI 产品'], 'diff-view':['AI 产品'], 'tool-call-steps':['AI 产品'],
+  'context-chips':['AI 产品'], 'approval-gate':['AI 产品'], 'structured-output':['AI 产品'], 'response-versions':['AI 产品']
+};
+const scenesForTerm = term => [...new Set([...(defaultScenesByDomain[term.category] || ['网站','移动端 App','UI 组件']), ...(extraScenesByTerm[term.id] || [])])];
 const icon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/></svg>';
 const safe = value => escapeHtml(String(value));
 function readStyleFavorites() {
@@ -187,7 +211,19 @@ function specimen(term,on){
  'Card Stack':box(tiles.map((x,i)=>box(x,`position:absolute;left:${i*22}%;transform:rotate(${on?i*6-9:0}deg);top:${on?i*9:0}px;box-shadow:0 2px 7px #0002`)).join(''),'position:relative;height:100px'),
  'Drag Lift':'<div draggable="true" class="lift">⠿　拖动此任务</div>',
  'Sticky Column':box([1,2,3].map(i=>row(`<b style="position:${v('static','sticky')};left:0;background:var(--panel);padding:12px">项目 ${i}</b>一月　　　二月　　　三月　　　四月　　　五月　　　六月`,'width:530px')).join(''),'overflow:auto'),
- 'Viewport Flip':box(btn('更多')+box('复制　收藏',`position:absolute;${v('top','bottom')}:40px;background:var(--soft);padding:10px`),'position:relative;margin-top:60px;height:46px;overflow:visible')
+ 'Viewport Flip':box(btn('更多')+box('复制　收藏',`position:absolute;${v('top','bottom')}:40px;background:var(--soft);padding:10px`),'position:relative;margin-top:60px;height:46px;overflow:visible'),
+ 'Marquee':box(`<div class="term-marquee-track" style="animation-play-state:${v('running','paused')}"><span>DESIGN MOTION　✦　INTERACTION　✦　DESIGN MOTION　✦　INTERACTION　✦　</span></div>`,'width:100%;overflow:hidden;border:1px solid var(--line);border-radius:9px;padding:14px 0;white-space:nowrap')+btn(on?'暂停跑马灯':'播放跑马灯','toggle'),
+ 'Text Scramble':btn('运行乱码解密','scramble')+'<output>DESIGN IN MOTION</output>',
+ 'Magnetic Button':'<button class="magnetic-button">靠近光标体验磁吸</button>',
+ 'Parallax':btn('播放视差','move')+row([box('背景层','background:var(--soft);padding:18px 24px;border-radius:12px'),box('图片层','background:var(--panel);padding:16px 20px;border:1px solid var(--line);border-radius:12px'),box('前景文字','padding:12px;font-weight:600')].join(''),'justify-content:center;flex-wrap:wrap'),
+ 'Sticky Scroll':box(box('<b>章节视觉固定</b>',`position:${v('static','sticky')};top:0;background:var(--panel);padding:9px;border-bottom:1px solid var(--line)`)+['01　介绍','02　细节','03　结果','04　总结'].map(x=>box(x,'padding:9px;border-bottom:1px solid var(--line)')).join(''),'height:145px;overflow:auto;border:1px solid var(--line);border-radius:8px'),
+ 'Horizontal Scroll':'<p>继续横向浏览 →</p><div class="chip-scroll">'+chips.map(x=>btn(x,'chip')).join('')+'</div>',
+ 'Text Reveal':btn('逐字浮现','stream')+'<output></output>',
+ 'Motion Rhythm':btn('播放蓄力节奏','move')+row(['蓄力','主动作','落定'].map((x,i)=>box(x,`padding:10px;background:var(--soft);border-radius:8px;${i===1?'font-weight:700':''}`)).join('')),
+ 'Motion Weight':btn('对比动效轻重','move')+row(['轻','中','重'].map((x,i)=>box(x,`padding:${8+i*3}px ${9+i*3}px;background:var(--soft);border-radius:8px`)).join('')),
+ 'Follow Through':btn('播放跟随动作','move')+row(['主元素','跟随元素','状态标记'].map(x=>box(x,'padding:9px;background:var(--soft);border-radius:8px')).join('')),
+ 'Immediate Feedback':btn(on?'点击查看即时反馈':'已反馈 ✓','toggle'),
+ 'Rebound':btn('播放轻微回弹','move')+row(box('弹性落点','padding:12px 20px;background:var(--soft);border-radius:12px'))
  }
  return cases[term.term]??patterns(term,on,btn,row,box,v,tiles,sample,field)
 }
@@ -269,6 +305,15 @@ function mount(term){
  stage.dataset.on=on
  stage.querySelectorAll('[data-state]').forEach(x=>{x.classList.toggle('active',x.dataset.state===String(on)||!x.previousElementSibling&&!x.nextElementSibling);x.setAttribute('aria-pressed',x.classList.contains('active'))})
  card.innerHTML=specimen(term,on)
+ const magnetic=$('.magnetic-button')
+ if(magnetic){
+  magnetic.onpointermove=e=>{
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||e.pointerType==='touch')return
+   const rect=magnetic.getBoundingClientRect(),dx=(e.clientX-rect.left-rect.width/2)*.14,dy=(e.clientY-rect.top-rect.height/2)*.14
+   magnetic.style.transform=`translate(${Math.max(-12,Math.min(12,dx))}px,${Math.max(-9,Math.min(9,dy))}px)`
+  }
+  magnetic.onpointerleave=()=>{magnetic.style.transform=''}
+ }
  const strip=$('.chip-scroll')
  if(strip){
  const fade=()=>strip.style.maskImage=on&&strip.scrollLeft+strip.clientWidth<strip.scrollWidth-1?'linear-gradient(90deg,black calc(100% - 56px),transparent)':'none'
@@ -322,6 +367,11 @@ function mount(term){
  ;[...a.nextElementSibling.children].forEach((x,n)=>{
  let frames={
  easing:[{transform:'translateX(-85px)'},{transform:'translateX(85px)'}],
+ parallax:[{transform:'translateY(15px)',opacity:.7},{transform:'translateY(-9px)',opacity:1}],
+ 'motion-rhythm':[{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],
+ 'motion-weight':[{transform:'scale(.76)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],
+ 'follow-through':[{transform:'translateX(-16px)',opacity:.55},{transform:'translateX(9px)',opacity:.9},{transform:'translateX(0)',opacity:1}],
+ rebound:[{transform:'translateY(13px)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],
  'directional-motion':[{transform:`translateX(${on?90:0}px)`,opacity:0},{transform:'none',opacity:1}],
  spring:[{transform:'scale(.3)'},{transform:`scale(${on?1.35:1})`},{transform:'scale(1)'}],
  stagger:[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
@@ -335,6 +385,11 @@ function mount(term){
  x.animate(frames,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:id==='easing'?1100:500,easing:on?'cubic-bezier(.18,.8,.24,1)':'linear',delay:on?n*110:0,fill:'both'})
  });break}
  case 'load':a.disabled=true;a.textContent=o?'正在读取…':'提交中…';setTimeout(()=>{a.disabled=false;a.textContent='完成 ✓';if(o)o.textContent='✓ 已读取　✓ 已整理'},1100);break
+ case 'scramble':{
+  const target='DESIGN IN MOTION',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';let tick=0
+  clearInterval(timer);a.disabled=true
+  timer=setInterval(()=>{tick++;const fixed=Math.floor(tick/3);o.textContent=[...target].map((char,index)=>char===' '||index<fixed?char:alphabet[Math.floor(Math.random()*alphabet.length)]).join('');if(fixed>=target.length){clearInterval(timer);o.textContent=target;a.disabled=false}},38)
+  break}
  case 'count':case 'stream':{
  clearInterval(timer);let n=0;const str='设计系统可以帮助团队复用一致的界面与交互。'
  if(label==='停止'){a.textContent='重新生成';break}
@@ -359,18 +414,22 @@ function termDetail(term){
  return `<div class="playground"><div class="mode-switch">${compare? `<button data-state="false">${a}</button><button data-state="true">${b}</button>`:'<button data-state="true">↻ 重置演示</button>'}</div><div class="live"></div><small>${term.id==='edge-fade'?'56px mask-image · 横向滚动查看效果':term.term+'　·　'+(compare?'切换查看效果':'操作上方示例')}</small></div>
  <div class="lex"><h2>${term.translation} <small>${safe(term.term)}</small></h2><p>${safe(term.summary)}</p><hr><div class="prompt-box-head"><span>给 AI 的提示词</span><button class="secondary" id="copy-term">${icon} 复制</button></div><p>${safe(term.prompt)}</p><button class="secondary" id="use-term">在 Agent 中使用 ↗</button></div>`
 }export function vocabulary() {
-  return '<div class="reference-toolbar vocab-toolbar"><div class="vocab-jump"><span class="jump-label">跳转到</span><div class="filter-track" id="term-categories" aria-label="词汇分类">' +
+  return '<div class="vocab-scene-switch"><div class="vocab-scene-label"><strong>按场景浏览</strong><small>同一词条可出现在多个场景</small></div><div class="filter-track vocab-scene-track" id="term-scenes" aria-label="设计场景">' +
+    vocabularyScenes.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-term-scene="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + ' <small data-scene-count="' + safe(name) + '"></small></button>').join('') +
+    '</div></div><div class="reference-toolbar vocab-toolbar"><div class="vocab-jump"><span class="jump-label">词汇类别</span><div class="filter-track" id="term-categories" aria-label="词汇类别">' +
     termCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-term-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
     '</div></div><label class="catalog-search">' + '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="term-query" type="search" placeholder="过滤术语…" aria-label="搜索设计词汇"></label></div>' +
     '<div class="vocab-explorer"><aside class="term-index"><div class="term-index-header"><div class="term-columns"><span>英文术语</span><span>中文释义</span></div><small id="term-count">105 TERMS</small></div><div class="term-list" id="term-list"></div></aside><section id="term-detail" class="detail-panel vocab-detail"></section></div>';
 }
 
 export function bindVocabulary() {
+  let scene = '全部';
   let category = '全部';
   let query = '';
   let selected = new URLSearchParams(location.hash.split('?')[1]).get('term') || 'edge-fade';
   function render() {
     const matching = designTerms.filter(term =>
+      (scene === '全部' || scenesForTerm(term).includes(scene)) &&
       (category === '全部' || termGroup(term) === category) &&
       (term.term + ' ' + term.translation + ' ' + term.summary).toLowerCase().includes(query)
     );
@@ -379,6 +438,15 @@ export function bindVocabulary() {
       const active = button.dataset.termCategory === category;
       button.classList.toggle('active',active);
       button.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelectorAll('[data-term-scene]').forEach(button => {
+      const active = button.dataset.termScene === scene;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelectorAll('[data-scene-count]').forEach(count => {
+      const name = count.dataset.sceneCount;
+      count.textContent = name === '全部' ? designTerms.length : designTerms.filter(term => scenesForTerm(term).includes(name)).length;
     });
     document.querySelector('#term-count').textContent = matching.length + ' TERMS';
     document.querySelector('#term-list').innerHTML = matching.map(term => termItem(term,term.id === selected)).join('') || '<p class="empty-index">没有匹配的词汇。</p>';
@@ -404,6 +472,7 @@ export function bindVocabulary() {
     document.querySelectorAll('[data-term]').forEach(button => button.onclick = () => { selected = button.dataset.term; render(); document.querySelector(".term-item.active")?.focus({preventScroll:true}); });
   }
   document.querySelectorAll('[data-term-category]').forEach(button => button.onclick = () => { category = button.dataset.termCategory; render(); });
+  document.querySelectorAll('[data-term-scene]').forEach(button => button.onclick = () => { scene = button.dataset.termScene; category = '全部'; render(); });
   document.querySelector('#term-query').oninput = event => { query = event.target.value.trim().toLowerCase(); render(); };
   render();
 }

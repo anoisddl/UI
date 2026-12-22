@@ -1,5 +1,5 @@
 import { components, componentCss, dataVisualizationCss, compose, escapeHtml, palettes, tokens } from './library.js?v=1';
-import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=26';
+import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLibrary, vocabulary } from './reference-pages.js?v=27';
 import { bindMotionGallery, motionGallery } from './motion-library.js?v=2';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
