@@ -608,6 +608,95 @@ aestheticImages.push(...motionReferenceSites.map((site,index) => ({
   alt:site.title + ' 动效参考网站：' + site.intro
 })));
 
+const advertisingReferenceSites = [
+  {id:'mjz',category:'广告公司 · 人物与故事',title:'MJZ',url:'https://www.mjz.com',type:'DIRECTOR-LED FILM PRODUCTION',description:'全球一线广告制作公司作品集，适合研究大牌广告中的人物表演、叙事调度和电影感画面。'},
+  {id:'canada',category:'广告公司 · 人物与故事',title:'CANADA',url:'https://www.canadacanada.com',type:'CREATIVE COMMERCIALS',description:'以讲究的配色、布景和大胆脑洞见长，适合寻找视觉记忆点与反常规创意。'},
+  {id:'division',category:'广告公司 · 人物与故事',title:'DIVISION',url:'https://www.division.global',type:'FASHION / MUSIC FILMS',description:'巴黎起家的导演与制作团队，作品覆盖奢侈品、时尚品牌和音乐影像，质感成熟克制。'},
+  {id:'somesuch',category:'广告公司 · 人物与故事',title:'Somesuch',url:'https://www.somesuch.co',type:'STORY-LED FILMS',description:'从真实人物和情绪出发，用表演与叙事推动作品，适合研究不依赖炫技的品牌故事。'},
+  {id:'biscuit-filmworks',category:'广告公司 · 人物与故事',title:'Biscuit Filmworks',url:'https://www.biscuitfilmworks.com',type:'COMEDY / COMMERCIALS',description:'擅长冷幽默和荒诞情节，镜头安排与剪辑节奏能把笑点落得很准。'},
+  {id:'riff-raff-films',category:'广告公司 · 人物与故事',title:'Riff Raff Films',url:'https://www.riffrafffilms.tv',type:'NEW-WAVE FILM PRODUCTION',description:'新锐、反套路的商业影像，常把实拍、特效和奇思妙想放在同一个叙事里。'},
+  {id:'smuggler',category:'广告公司 · 人物与故事',title:'SMUGGLER',url:'https://www.smugglersite.com',type:'GLOBAL FILM PRODUCTION',description:'覆盖多种题材的导演公司，可参考其电影级制作和完整品牌故事表达。'},
+  {id:'iconoclast',category:'广告公司 · 人物与故事',title:'Iconoclast',url:'https://www.iconoclast.tv',type:'FASHION / CULTURE FILMS',description:'偏潮流、时尚与文化表达，适合观察视觉态度、造型和音乐如何塑造品牌气质。'},
+  {id:'stink-films',category:'广告公司 · 人物与故事',title:'Stink Films',url:'https://stinkfilms.com',type:'LIVE ACTION + POST',description:'结合实拍创意与后期制作，适合寻找现实镜头和视觉特效之间的平衡。'},
+  {id:'new-land',category:'广告公司 · 人物与故事',title:'New-Land',url:'https://newland.tv',type:'NORDIC FILM PRODUCTION',description:'北欧式的简洁、冷静表达，适合观察留白、色调和节奏如何服务叙事。'},
+
+  {id:'manvsmachine',category:'广告公司 · 产品与动画',title:'ManvsMachine',url:'https://mvsm.com',type:'PRODUCT / MOTION DESIGN',description:'产品材质、动态与声音处理细致，适合研究高完成度的产品影像和三维视觉。'},
+  {id:'future-deluxe',category:'广告公司 · 产品与动画',title:'FutureDeluxe',url:'https://futuredeluxe.com',type:'FUTURE-FACING DESIGN',description:'前沿设计与科技品牌内容的作品集，视觉实验鲜明又保持克制。'},
+  {id:'buck',category:'广告公司 · 产品与动画',title:'Buck',url:'https://buck.co',type:'ANIMATION / MIXED MEDIA',description:'商业动画与混合媒介作品丰富，适合参考角色、图形、三维和实拍的组合方式。'},
+  {id:'tendril',category:'广告公司 · 产品与动画',title:'Tendril',url:'https://tendril.studio',type:'TECH PRODUCT FILMS',description:'专注电子硬件、科技软件和产品影像，常以精细材质和结构展示产品特征。'},
+  {id:'panoply',category:'广告公司 · 产品与动画',title:'Panoply',url:'https://panoply.co.uk',type:'CG / PRODUCT FILMS',description:'擅长精致小物件和产品的光影表达，适合研究微小细节的摄影与 CG 呈现。'},
+  {id:'found-studio',category:'广告公司 · 产品与动画',title:'Found Studio',url:'https://www.found-studio.com',type:'LUXURY / PRODUCT CGI',description:'以精密硬件、奢侈品和物件质感为重点，适合拆解材质、灯光与镜头语言。'},
+  {id:'builders-club',category:'广告公司 · 产品与动画',title:'Builders Club',url:'https://builders-club.com',type:'FASHION / EXPERIMENTAL FILM',description:'偏时尚、怪诞与实验表达，适合寻找非传统品牌片的视觉手法。'},
+  {id:'ordinary-folk',category:'广告公司 · 产品与动画',title:'Ordinary Folk',url:'https://www.ordinaryfolk.co',type:'2D / MOTION DESIGN',description:'干净清爽的二维动画与图形叙事，适合参考产品说明和品牌动画广告。'},
+
+  {id:'vimeo-staff-picks',category:'影片灵感库',title:'Vimeo Staff Picks',url:'https://vimeo.com/channels/staffpicks',type:'EDITOR’S VIDEO PICKS',description:'由编辑精选的导演作品、广告和短片，适合持续浏览高完成度影像。'},
+  {id:'directors-library',category:'影片灵感库',title:'Directors’ Library',url:'https://directorslibrary.com',type:'COMMERCIAL / MUSIC / SHORT FILMS',description:'按导演和风格整理广告、MV 与短片，方便顺着创作者探索作品。'},
+  {id:'nowness',category:'影片灵感库',title:'NOWNESS',url:'https://www.nowness.com',type:'ART / FASHION / CULTURE',description:'聚焦艺术、时尚和文化短片，适合拓展品牌影像之外的审美参考。'},
+  {id:'nowness-cn',category:'影片灵感库',title:'NOWNESS 天才',url:'https://www.nowness.cn',type:'NOWNESS 中文站',description:'NOWNESS 中文内容入口，汇集艺术、时尚、设计与文化短片。'},
+  {id:'booooooom-tv',category:'影片灵感库',title:'Booooooom TV',url:'https://tv.booooooom.com',type:'INDEPENDENT FILM / VIDEO',description:'年轻、独立且个性鲜明的短片与商业影像，适合寻找新锐作者表达。'},
+  {id:'directors-notes',category:'影片灵感库',title:'Directors Notes',url:'https://directorsnotes.com',type:'DIRECTOR INTERVIEWS',description:'影片之外也收录导演的创作说明，适合了解点子如何发展成拍摄方案。'},
+  {id:'motionographer',category:'影片灵感库',title:'Motionographer',url:'https://motionographer.com',type:'MOTION DESIGN / VFX',description:'动态设计、片头动画和特效广告精选，适合追踪动效与制作方向。'},
+
+  {id:'d-and-ad',category:'获奖广告与行业资讯',title:'D&AD 获奖库',url:'https://www.dandad.org/awards/all/archives/',type:'CREATIVE AWARDS ARCHIVE',description:'浏览广告、设计、美术指导与制作工艺等获奖项目，适合拆解创意和执行标准。'},
+  {id:'aicp-awards',category:'获奖广告与行业资讯',title:'AICP Awards Archive',url:'https://aicp.com/awards/aicp-awards-archive',type:'COMMERCIAL CRAFT ARCHIVE',description:'按年份查看美国商业广告制作奖项，重点关注拍摄、导演与制作工艺。'},
+  {id:'berlin-commercial',category:'获奖广告与行业资讯',title:'Berlin Commercial',url:'https://www.berlincommercial.com/',type:'EUROPEAN COMMERCIAL AWARDS',description:'欧洲商业影像奖项与作品，适合观察较新的配色、剪辑和拍摄方式。'},
+  {id:'clio',category:'获奖广告与行业资讯',title:'Clio Awards',url:'https://clios.com/',type:'GLOBAL CREATIVE AWARDS',description:'按行业和奖项浏览全球品牌广告与创意项目。'},
+  {id:'ads-of-the-world',category:'获奖广告与行业资讯',title:'Ads of the World',url:'https://www.adsoftheworld.com/',type:'GLOBAL ADVERTISING ARCHIVE',description:'覆盖国家、行业和媒介的广告案例库，适合检索资料和横向比较创意。'},
+  {id:'lbb-online',category:'获奖广告与行业资讯',title:'LBBOnline',url:'https://lbbonline.com/',type:'AD INDUSTRY / NEW RELEASES',description:'广告行业资讯与最新上线作品，适合追踪品牌和制作公司动态。'},
+
+  {id:'acc-awards',category:'日本与国内广告',title:'ACC 东京广告奖',url:'https://www.acc-awards.com/',type:'JAPANESE ADVERTISING AWARDS',description:'日本广告奖项与案例，适合研究短时长里的创意、情绪和幽默表达。'},
+  {id:'aoi-pro',category:'日本与国内广告',title:'AOI Pro.',url:'https://www.aoi-pro.com/en/work/',type:'JAPANESE PRODUCTION COMPANY',description:'日本头部制作公司作品页，可直接浏览一线广告片和品牌影像。'},
+  {id:'taiyokikaku',category:'日本与国内广告',title:'太阳企画',url:'https://www.taiyokikaku.com/',type:'JAPANESE FILM PRODUCTION',description:'日本制作公司官网作品，适合观察本地广告的叙事节奏和视觉处理。'},
+  {id:'tvcbook',category:'日本与国内广告',title:'TVCBOOK',url:'https://www.tvcbook.com/',type:'CHINA COMMERCIAL FILM LIBRARY',description:'国内商业广告片库，可按行业查找作品和制作信息。'},
+  {id:'xinpianchang',category:'日本与国内广告',title:'新片场',url:'https://www.xinpianchang.com/',type:'CHINA CREATOR PORTFOLIOS',description:'国内拍摄与制作创作者的作品平台，可浏览商业片、宣传片和个人作品。'},
+  {id:'digitaling',category:'日本与国内广告',title:'数英',url:'https://www.digitaling.com/',type:'CHINA BRAND CASES',description:'国内品牌营销案例与文案资料，适合了解市场语境和完整传播项目。'},
+  {id:'topys',category:'日本与国内广告',title:'TOPYS',url:'https://www.topys.cn/',type:'GLOBAL CREATIVE / LIFESTYLE',description:'设计、生活方式与全球创意内容集合，可用于拓展跨领域灵感。'},
+
+  {id:'eyecannndy',category:'运镜与画面参考',title:'Eyecannndy',url:'https://eyecannndy.com/',type:'CAMERA MOVES / TRANSITIONS',description:'按类别整理短动图，快速了解镜头运动和转场手法。'},
+  {id:'shot-cafe',category:'运镜与画面参考',title:'Shot.Cafe',url:'https://shot.cafe/',type:'COLOR / FRAME SEARCH',description:'按色彩和画幅比例搜索电影与广告截图，适合寻找灯光和色调参考。'},
+  {id:'film-grab',category:'运镜与画面参考',title:'Film-Grab',url:'https://film-grab.com/',type:'FILM STILL ARCHIVE',description:'电影静帧图库，可按影片查找构图、色彩与场景光线。'},
+  {id:'frame-set',category:'运镜与画面参考',title:'Frame Set',url:'https://frameset.app/',type:'COMMERCIAL / MUSIC VIDEO FRAMES',description:'面向广告片和 MV 单个镜头画面的检索工具，适合收集精准参考帧。'}
+];
+
+const advertisingShortcuts = [
+  {id:'daily-inspiration',title:'日常审美积累',description:'NOWNESS 天才 + Directors’ Library：从文化短片与导演作品中持续积累影像语言。',links:[['NOWNESS 天才','https://www.nowness.cn'],['Directors’ Library','https://directorslibrary.com']],type:'EDITORIAL FILM PICKS'},
+  {id:'story-creative',title:'故事 / 创意广告',description:'CANADA：从布景、色彩和超现实创意开始寻找商业片点子。',links:[['CANADA','https://www.canadacanada.com']],type:'STORY / CREATIVE'},
+  {id:'product-tech',title:'产品 / 科技 / 动画广告',description:'ManvsMachine：观察高质感产品影像中的材质、运动和声音。',links:[['ManvsMachine','https://mvsm.com']],type:'PRODUCT / CGI / MOTION'},
+  {id:'domestic-market',title:'国内商业片行情',description:'TVCBOOK：按行业查看国内商业广告和制作信息。',links:[['TVCBOOK','https://www.tvcbook.com/']],type:'CHINA COMMERCIALS'},
+  {id:'camera-motion',title:'运镜和转场',description:'Eyecannndy：快速浏览镜头运动与转场参考。',links:[['Eyecannndy','https://eyecannndy.com/']],type:'CAMERA / TRANSITIONS'}
+];
+
+aestheticImages.push(...advertisingReferenceSites.map((site,index) => ({
+  id:'film-reference-' + site.id,
+  number:String(index + 41).padStart(2,'0'),
+  category:site.category,
+  title:site.title,
+  description:site.description,
+  scenarios:'广告创意、导演作品、品牌影像和视觉制作参考。',
+  focus:site.description,
+  prompt:'请参考 ' + site.title + '（' + site.url + '）的作品方向：' + site.description + ' 从中提取适合当前品牌和受众的叙事、构图、色彩与制作方式，并整理成可以执行的影像方案。',
+  kind:'film-reference',
+  websiteUrl:site.url,
+  referenceType:site.type,
+  previewLabel:site.category.toUpperCase(),
+  alt:site.title + '：' + site.description
+})),...advertisingShortcuts.map((shortcut,index) => ({
+  id:'film-shortcut-' + shortcut.id,
+  number:String(index + 88).padStart(2,'0'),
+  category:'快捷分类',
+  title:shortcut.title,
+  description:shortcut.description,
+  scenarios:'按目标快速找到适合的广告和影像灵感来源。',
+  focus:shortcut.description,
+  prompt:'请从以下入口寻找参考：' + shortcut.links.map(([name,url])=>name+'（'+url+'）').join('、') + '。围绕当前项目提炼清晰的视觉与叙事方向。',
+  kind:'film-reference',
+  websiteUrl:shortcut.links[0][1],
+  siteLinks:shortcut.links,
+  referenceType:shortcut.type,
+  previewLabel:'QUICK ROUTES / FILM',
+  alt:shortcut.title + '：' + shortcut.description
+})));
+
 const githubResources = [
   {id:'reading-cockpit',title:'Baixiao Reading Cockpit · 阅读吸收驾驶舱',repo:'https://github.com/csuyincs-creator/Baixiao-Reading-Cockpit',type:'OBSIDIAN READING DASHBOARD',intro:'Obsidian 阅读看板：按阅读与吸收状态管理笔记，并汇总阅读队列、年度热力图和沉淀进度。',src:'./assets/inspiration/github-projects/reading-cockpit.gif',licenseNote:'MIT License · README 动图已下载自该仓库。',licenseUrl:'./assets/inspiration/licenses/LICENSE-MIT-reading-cockpit.txt'},
   {id:'fluidglass',title:'Fluid Glass UI · 流云粒子',repo:'https://github.com/csuyincs-creator/fluidglass-ui',type:'WEBGL FLUID GLASS',intro:'零依赖 WebGL 流体玻璃卡片，带指针扰动；支持 CSS 降级和多卡片配置。',src:'./assets/inspiration/github-projects/fluidglass-demo.gif',licenseNote:'Apache License 2.0 · 演示动图已下载自该仓库。',licenseUrl:'./assets/inspiration/licenses/LICENSE-APACHE-fluidglass.txt'},
@@ -669,7 +758,7 @@ function motionReferencePreview(image,mode='tile') {
   const tone=(Number(image.number)-10)%5;
   const domain=new URL(image.websiteUrl).host;
   return '<div class="motion-reference-preview motion-reference-preview--' + tone + (mode==='large'?' motion-reference-preview--large':'') + '" role="img" aria-label="' + safe(image.alt) + '">' +
-    '<div class="motion-reference-preview-head"><span>MOTION REFERENCE / WEB</span><span>' + safe(image.number) + '</span></div>' +
+    '<div class="motion-reference-preview-head"><span>' + safe(image.previewLabel || 'MOTION REFERENCE / WEB') + '</span><span>' + safe(image.number) + '</span></div>' +
     '<div class="motion-reference-orbit" aria-hidden="true"><i></i><i></i><b></b></div>' +
     '<div class="motion-reference-preview-copy"><small>' + safe(image.referenceType) + '</small><strong>' + safe(image.title) + '</strong></div>' +
     '<div class="motion-reference-preview-foot"><span>' + safe(domain) + '</span><span>OPEN ↗</span></div></div>';
@@ -692,20 +781,26 @@ import { restriction } from './dawn.js';
 function aestheticGallery(section = 'aesthetic') {
   const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
   const categories = [...new Set(images.map(image => image.category))];
-  return categories.map(category => '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(aestheticImages.filter(image => image.category === category).length).padStart(2,'0') + (category === '灵感网站' ? ' SITES' : ' STYLES') + '</span></header><div class="aesthetic-grid">' +
-    images.filter(image => image.category === category).map(image => {
-      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'dawn-creative' ? dawnCreativePreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
+  return categories.map(category => {
+    const items = images.filter(image => image.category === category);
+    const countLabel = section === 'resources' ? 'RESOURCES' : items.some(image => image.websiteUrl) ? 'SITES' : 'STYLES';
+    return '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(items.length).padStart(2,'0') + ' ' + countLabel + '</span></header><div class="aesthetic-grid">' +
+    items.map(image => {
+      const artwork = image.kind === 'ning-hero' ? ningHeroPreview('tile') : image.kind === 'site-demo' ? websiteDemoPreview(image) : image.kind === 'dawn-creative' ? dawnCreativePreview(image) : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' || image.kind === 'film-reference' ? motionReferencePreview(image) : image.kind === 'github-resource' ? githubResourcePreview(image) : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440" loading="lazy" decoding="async">';
       const href = '#inspiration?section=' + section + '&image=' + encodeURIComponent(image.id);
       const imageClass = 'aesthetic-image-button' + (image.kind === 'dawn-creative' ? ' aesthetic-image-button--landscape' : '');
       return '<article class="aesthetic-card"><a class="' + imageClass + '" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">' + artwork + '</a>' +
         '<div class="aesthetic-card-copy"><span>' + safe(image.number) + '</span><div><h3>' + safe(image.title) + (image.nonCommercial ? ' ' + restriction : '') + '</h3><p>' + safe(image.description) + '</p></div><a class="aesthetic-zoom" href="' + href + '" aria-label="查看详情：' + safe(image.title) + '">↗</a></div></article>';
-    }).join('') + '</div></section>').join('');
+    }).join('') + '</div></section>';
+  }).join('');
 }
 
 function aestheticDetail(image) {
-  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'dawn-creative' ? dawnCreativePreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' ? motionReferencePreview(image,'large') : image.kind === 'github-resource' ? githubResourcePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
+  const artwork = image.kind === 'ning-hero' ? ningHeroPreview('large') : image.kind === 'site-demo' ? websiteDemoPreview(image,'large') : image.kind === 'dawn-creative' ? dawnCreativePreview(image,'large') : image.kind === 'superopc' ? superopcPreview(image) : image.kind === 'motion-reference' || image.kind === 'film-reference' ? motionReferencePreview(image,'large') : image.kind === 'github-resource' ? githubResourcePreview(image,'large') : '<img src="' + safe(image.src) + '" alt="' + safe(image.alt) + '" width="1080" height="1440">';
   const licenseTag = image.nonCommercial ? ' ' + restriction : '';
-  const sourceLink = image.kind === 'github-resource'
+  const sourceLink = image.kind === 'film-reference'
+    ? '<div class="aesthetic-website-actions">' + (image.siteLinks || [[image.title,image.websiteUrl]]).map(([label,url]) => '<a class="aesthetic-source-link" href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">' + safe(label) + ' ↗</a>').join('') + '</div>'
+    : image.kind === 'github-resource'
     ? '<div class="github-resource-actions"><a class="aesthetic-source-link" href="' + safe(image.websiteUrl) + '" target="_blank" rel="noopener noreferrer">' + safe(image.websiteUrl) + ' ↗</a><a class="aesthetic-source-link" href="' + safe(image.archiveUrl) + '" rel="noopener noreferrer">下载项目 ZIP ↓</a></div>'
     : image.kind === 'dawn-creative'
       ? '<div class="aesthetic-website-actions"><a class="aesthetic-source-link" href="' + safe(image.websiteUrl) + '" target="_blank" rel="noopener noreferrer">打开原网站 ↗</a><a class="aesthetic-source-link" href="' + safe(image.localPreviewUrl) + '" target="_blank" rel="noopener noreferrer">站内交互预览 ↗</a></div>'
