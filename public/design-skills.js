@@ -1,3 +1,12 @@
+const motionRoot='./skills/frontend-motion-ui/';
+const motionSkill={
+ slug:'frontend-motion-ui',name:'20 Frontend Motion UI',original:true,local:true,cat:'动效',groups:['UI','动效'],tags:['动画与动效','微交互','界面与网页设计'],
+ title:'20 个深色微交互动效 · 截图复刻版',author:'冻冻梨 UI',repo:'冻冻梨 UI',badge:'本站制作',rights:'截图复刻版',
+ url:new URL(motionRoot+'demo.html',location.href).href,
+ verdict:'从磁吸工具栏到流体光球，点击重播任意一项。根据参考截图重新设计，部分被遮挡的细节为推定实现。',
+ best_for:['深色仪表盘、按钮反馈、数据动效','下载 SKILL.md，放入技能目录的 frontend-motion-ui 文件夹，或作为附件发给 AI。'],
+ platforms:['Codex','Claude Code'],search:'20 frontend motion ui muse dark 3d 深色 高级 动效 微交互 磁吸 动画 界面与网页 codex claude code magnetic dock 磁吸工具栏 liquid morph toggle 液态开关 border beam cta 流光边框 hold-to-confirm 长按确认 tactile split pill 分段胶囊 3d holo tilt card 全息卡片 bento metrics 指标卡组 volumetric bloom 体积辉光 glass weather prism 玻璃天气 morphing audio bar 音频胶囊 elastic sliding tabs 弹性标签 dynamic island 灵动岛 command palette 命令面板 stacked toast cascade 堆叠通知 orbital radial menu 环形菜单 rolling slot counter 滚动计数 kinetic scramble 乱码解码 live sparkline 实时折线 rubber scrub slider 弹性进度条 ai fluid orb 流体光球'
+};
 import { groups, mergeSkills } from './skill-index.js';
 const featuredUiOrder = [
   'stringers', 'anthropic-frontend-design', 'skullet', 'claude-skill', 'hue',
@@ -40,7 +49,7 @@ function skillCard(skill, previews, favorites) {
   const repoUrl = safeUrl(skill.url);
   const reportUrl = safeUrl(skill.report_url);
   return `<article class="skill-card" data-skill-card="${escape(skill.slug)}">
-    ${skill.preview_urls?.length?`<div class="skill-card-preview">
+    ${skill.local?`<button class="motion-cover" data-skill-detail="frontend-motion-ui" aria-label="打开 20 Frontend Motion UI"><iframe tabindex="-1" inert title="深色微交互" src="${motionRoot}demo.html#cover"></iframe></button>`:skill.preview_urls?.length?`<div class="skill-card-preview">
       <button type="button" class="skill-preview-open" data-skill-detail="${escape(skill.slug)}" aria-label="查看 ${escape(skill.name)} 的演示详情">${previewMarkup(skill, preview)}</button>
       ${previewButtons(skill, preview, '第 ')}
     </div>`:`<button class="ai-text" data-skill-detail="${escape(skill.slug)}"><small>${escape(groups[skill.cat])}　↗</small><strong>${escape(skill.tags.slice(0,2).join(" · "))}</strong><span>${escape(skill.author)}</span></button>`}
@@ -72,18 +81,19 @@ export function designSkillsPage() {
   return `<section class="skill-library" aria-label="AI Skill 库">
     <div class="skill-library-heading">
       <div><h2>AI Skill 库</h2><p>浏览设计实测与 <a href="https://inspirationworld.ai/zh-cn/skills" target="_blank" rel="noopener">AI 灵感世界 ↗</a> 精选，查找适合你的技能。</p></div>
-      <button class="secondary" id="skill-mode">列表视图</button>
+
     </div>
     <div class="skill-category-tabs" id="skill-views"></div>
     <div id="skill-storage" hidden>浏览器存储不可用，收藏仅本次浏览有效。</div>
     <div class="skill-catalog-dock">
-      <div class="skill-category-tabs" id="skill-categories" aria-label="分类"></div>
-      <div class="skill-search-row">
+      <section class="catalog-categories" id="skill-categories" aria-label="Skill 分类"></section>
+      <div class="catalog-toolbar"><div class="catalog-category-current"><span>当前分类</span><strong id="skill-current">全部 Skill</strong></div>
+      <div class="skill-search-row"><button class="secondary" id="skill-mode">列表视图</button>
         <label class="skill-search"><span aria-hidden="true">⌕</span><input id="skill-query" type="search" placeholder="搜索或描述需求" autocomplete="off"><kbd>/</kbd></label>
         <div class="skill-filter-wrap"><button type="button" class="skill-filter-toggle" id="skill-filter-toggle" aria-expanded="false">☷ 筛选</button><div class="skill-filter-popover" id="skill-filter-popover" hidden></div></div>
       </div>
     </div>
-    <div class="skill-subcategory-tabs" id="skill-subcategories" aria-label="用途"></div>
+    </div><div class="skill-subcategory-tabs" id="skill-subcategories" aria-label="用途"></div>
     <div class="ai-options">
       <select id="skill-platform" aria-label="平台"><option value="">全部平台</option>${['Codex','Claude Code','Cursor','Gemini CLI','OpenClaw','Copilot','Windsurf'].map(p=>'<option>'+p+'</option>').join('')}</select>
       <select id="skill-rights" aria-label="授权"><option value="">全部许可</option><option>可商用（按协议）</option><option>仅限非商业</option><option>授权待确认</option></select>
@@ -140,7 +150,9 @@ export function bindDesignSkills() {
   }
   function renderCategoryTabs(){
     tabs('views',['全部 Skills','设计精选','GitHub 热门','最近新增','我的收藏'].map(t=>[t,t]),tab,'view','skill-category-tab');
-    tabs('categories',Object.entries({all:'全部',...groups}),category,'skill-category','skill-subcategory-tab');
+    const total=skills.length;
+    categoryBar.innerHTML=`<header class="catalog-category-heading"><div><span>Skill 集合</span></div><button type="button" class="catalog-show-all" data-skill-category="all">查看全部 Skill →</button></header><div class="catalog-category-grid">${Object.entries(groups).map(([id,name])=>`<button class="catalog-category ${category===id?'active':''}" data-skill-category="${id}" aria-pressed="${category===id}"><strong>${name}</strong><span><small>${total?skills.filter(s=>s.groups.includes(id)).length:'…'}</small><b aria-hidden="true">→</b></span></button>`).join('')}<span class="catalog-category-spacer"></span><span class="catalog-category-spacer"></span></div>`;
+    $('current').textContent=groups[category]||'全部 Skill';
     const tags=new Map();
     if(category!=='all')for(const s of skills)if(s.groups.includes(category))for(const t of s.tags)tags.set(t,(tags.get(t)||0)+1);
     subcategoryBar.hidden=!tags.size;
@@ -152,7 +164,7 @@ export function bindDesignSkills() {
       (tab!=='我的收藏'||favorites.has(s.slug))&&(tab!=='设计精选'||s.original)&&
       (tab!=='GitHub 热门'||s.stars>=1000)&&(tab!=='最近新增'||s.rank!=null)&&
       (category==='all'||s.groups.includes(category))&&(subcategory==='all'||s.tags.includes(subcategory))&&
-      (badgeFilter==='all'||s.badge===badgeFilter)&&(!$('media').checked||s.preview_urls?.length)&&
+      (badgeFilter==='all'||s.badge===badgeFilter)&&(!$('media').checked||s.local||s.preview_urls?.length)&&
       (!$('platform').value||s.platforms.includes($('platform').value))&&(!$('rights').value||s.rights===$('rights').value)&&
       terms.every(t=>s.search.includes(t)));
     const sort=$('sort').value;
@@ -216,6 +228,10 @@ export function bindDesignSkills() {
       <div class="ai-options">相关推荐 ${skills.filter(x=>x!==skill&&x.tags.some(t=>skill.tags.includes(t))).slice(0,3).map(x=>`<button data-related="${escape(x.slug)}">${escape(x.name)}</button>`).join('')}</div>
       ${skill.ref?`<a href="${escape(skill.ref)}" target="_blank" rel="noopener">AI 灵感世界 · 使用指南 ↗</a>`:''}
       <div class="skill-dialog-actions">${repoUrl ? `<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>` : ''}${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">查看完整实测报告 ↗</a>` : ''}</div>`;
+    if(skill.local){
+      dialogContent.querySelector('.skill-install').outerHTML=`<section class="skill-install"><div class="skill-section-heading"><h3>交互预览</h3><a download="SKILL.md" href="${motionRoot}SKILL.md">下载 SKILL.md ↓</a></div><iframe class="motion-live" title="20 个深色微交互" src="${motionRoot}demo.html"></iframe><a download="frontend-motion-ui.html" href="${motionRoot}demo.html">下载独立 HTML ↓</a></section>`;
+      $('prompt').textContent='请使用 frontend-motion-ui，为我的页面制作一套深色微交互。采用磁吸工具栏、长按确认和滚动数字，支持键盘与减少动态效果，输出可独立运行的 HTML。动效规范 '+new URL(motionRoot+'SKILL.md',location.href).href;
+    }
     dialogContent.querySelector('[data-prompt]').onclick=async e=>{
       const b=e.currentTarget;
       try{await navigator.clipboard.writeText($('prompt').textContent);b.textContent='已复制'}catch{b.textContent='请手动复制'}
@@ -236,6 +252,7 @@ export function bindDesignSkills() {
   categoryBar.addEventListener('click', event => {
     const button = event.target.closest('[data-skill-category]');
     if (!button) return;
+    if(button.dataset.skillCategory==='all'){$('views').firstElementChild.click();return}
     category = button.dataset.skillCategory;
     subcategory = 'all'; limit = 30; render();
   });
@@ -324,7 +341,9 @@ export function bindDesignSkills() {
         if (bRank !== undefined) return 1;
         return 0;
       });
+      skills.unshift(motionSkill);
       renderFilters(); render();
+      if(location.hash==='#skills/frontend-motion-ui')openSkill(motionSkill.slug);
     } catch {
       skills = [];
       error.hidden = false;

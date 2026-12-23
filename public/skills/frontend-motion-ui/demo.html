@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20 Frontend Motion UI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090e;color:#e7eaff;font:13px system-ui}header{display:flex;align-items:center;justify-content:space-between;padding:14px}button{color:inherit;background:#151823;border:1px solid #262935;border-radius:10px;cursor:pointer}header button{padding:6px 12px}
+main{display:grid;grid-template-columns:repeat(5,1fr);gap:.55vw;padding:.7vw}main button{aspect-ratio:1.43;position:relative;background:radial-gradient(ellipse at 40% 20%,#171a25,#0b0e14);display:grid;place-items:center;min-width:0;font-size:1.12vw;padding:0;overflow:hidden}small{position:absolute;bottom:7%;left:7%;right:7%;display:flex;justify-content:space-between;color:#c9ced9;font-size:.88em}small b{color:#7dd9ec}i{font-style:normal;background:#202432;border-radius:2em;padding:.62em .95em;box-shadow:0 5px 12px #0008;border:1px solid #ffffff12;font-weight:600;line-height:1.55}
+.c2 i,.c11 i,.c19 i{padding:.22em;width:6em;background:#174843}em{display:block;width:2.1em;height:2.1em;background:#56e4bc;border-radius:2em}.c11 i{background:#282f47;width:8em}.c11 em{width:50%;height:1.5em;background:#648aff}
+.c4 i{background:linear-gradient(#217e70,#217e70) left/0 100% no-repeat #22262c}.c5 i{color:#ffc5cb;background:#44202a}
+.c6 i,.c7 i,.c8 i,.c9 i,.c13 i{padding:1.3em;border-radius:1em;text-align:left}.c6 i{background:linear-gradient(125deg,#161a2c,#605080,#1a2939,#161924) 0/300%}.c9 i{background:linear-gradient(45deg,#122540,#3266a0);font-size:1.55em;padding:.7em}.c10 i{color:#a699ff}.c12 i{background:#020408}.c13 i{opacity:.6}.c15 i{background:#ff9762;color:#4e2346;border-radius:50%;padding:0;width:2em;height:2em;line-height:2em}.c16 i,.c17 i{font:700 1.35em monospace}.c18 i{clip-path:inset(0 50% 0 0);background:linear-gradient(#122230,#183d38);border-radius:.4em}.c18 svg{width:9em}.c19 i{background:#373c4b;width:10em}.c19 em{width:100%;height:.85em;background:linear-gradient(90deg,#ff5991,#ffb240);transform-origin:left}.c20 i{width:4.8em;height:4.8em;border-radius:50%;background:radial-gradient(circle at 28% 24%,white,#5ee4ff 13%,#3477ff 46%,#a154fa 75%,#151e4b);box-shadow:0 0 2em #2481ff99}
+main button:hover,main button:focus-visible{border-color:#788bbd}
+.c1.play i{animation:m0 1.45s ease-in-out}@keyframes m0{45%,58%{transform:translateY(-24%) scale(1.28)}}
+.c2.play em{animation:m1 1.45s ease-in-out}@keyframes m1{45%,58%{transform:translateX(145%) scaleX(1.14)}}
+.c3.play i{animation:m2 1.45s ease-in-out}@keyframes m2{45%,58%{box-shadow:3px -2px 8px #9faaff, inset -2px 1px #acbaff}}
+.c4.play i{animation:m3 1.45s ease-in-out}@keyframes m3{45%,58%{background-size:100% 100%}}
+.c5.play i{animation:m4 1.45s ease-in-out}@keyframes m4{45%,58%{letter-spacing:.2em;transform:scale(.93);background:#692636}}
+.c6.play i{animation:m5 1.45s ease-in-out}@keyframes m5{45%,58%{transform:perspective(220px) rotateY(-25deg) rotateX(14deg);background-position:100%}}
+.c7.play i{animation:m6 1.45s ease-in-out}@keyframes m6{45%,58%{transform:translateY(-9%) scale(1.08);border-color:#39d8ef}}
+.c8.play i{animation:m7 1.45s ease-in-out}@keyframes m7{45%,58%{box-shadow:0 -6px 25px #eaa55f88;filter:brightness(1.8)}}
+.c9.play i{animation:m8 1.45s ease-in-out}@keyframes m8{45%,58%{transform:translateY(-12%);text-shadow:0 0 12px #94ceff}}
+.c10.play i{animation:m9 1.45s ease-in-out}@keyframes m9{45%,58%{transform:scaleY(1.45);color:#ff96dc}}
+.c11.play em{animation:m10 1.45s ease-in-out}@keyframes m10{45%,58%{transform:translateX(100%) scaleX(.95)}}
+.c12.play i{animation:m11 1.45s ease-in-out}@keyframes m11{45%,58%{padding-inline:2.4em;letter-spacing:.12em}}
+.c13.play i{animation:m12 1.45s ease-in-out}@keyframes m12{45%,58%{transform:translateY(-12%);opacity:1}}
+.c14.play i{animation:m13 1.45s ease-in-out}@keyframes m13{45%,58%{transform:translateY(-28%);box-shadow:0 1em #233040,0 2em #17202e}}
+.c15.play i{animation:m14 1.45s ease-in-out}@keyframes m14{45%,58%{transform:rotate(135deg);box-shadow:0 -2em #68bbff,2em 0 #fda,0 2em #7fc,-2em 0 #baf}}
+.c16.play i{animation:m15 1.45s ease-in-out}@keyframes m15{45%,58%{transform:translateY(-8%)}}
+.c17.play i{animation:m16 1.45s ease-in-out}@keyframes m16{45%,58%{color:#63e6fc;letter-spacing:.18em}}
+.c18.play i{animation:m17 1.45s ease-in-out}@keyframes m17{45%,58%{clip-path:inset(0)}}
+.c19.play em{animation:m18 1.45s ease-in-out}@keyframes m18{45%,58%{transform:scaleX(.44)}}
+.c20.play i{animation:m19 1.45s ease-in-out}@keyframes m19{45%,58%{transform:rotate(160deg) scale(1.18);border-radius:39% 58% 44% 60%}}
+.cover header{display:none}.cover main:after{content:'20 Frontend Motion UI';position:absolute;top:27vw;left:50%;transform:translate(-50%,-50%);font-size:3vw;font-weight:bold;background:#090b13ed;border:1px solid #ffffff18;border-radius:1.5vw;padding:2vw 4vw;white-space:nowrap;pointer-events:none}
+@media(max-width:640px){body:not(.cover) main{grid-template-columns:repeat(2,1fr);gap:5px}body:not(.cover) main button{font-size:2.6vw}}
+@media(prefers-reduced-motion:reduce){main button.play *{animation:none!important}}
+</style><header>20 Frontend Motion UI · 点击重播<button id="toggle">暂停</button></header><main>
+<button class="c1" title="磁吸工具栏"><i>✦　◈　✚</i><small><b>01</b>Magnetic Dock</small></button>
+<button class="c2" title="液态开关"><i><em></em></i><small><b>02</b>Liquid Morph Toggle</small></button>
+<button class="c3" title="流光边框"><i>Launch Product ↗</i><small><b>03</b>Border Beam CTA</small></button>
+<button class="c4" title="长按确认"><i>Hold to confirm</i><small><b>04</b>Hold-to-Confirm</small></button>
+<button class="c5" title="分段胶囊"><i>Delete　⌄</i><small><b>05</b>Tactile Split Pill</small></button>
+<button class="c6" title="全息卡片"><i>◈　····　7231</i><small><b>06</b>3D Holo Tilt Card</small></button>
+<button class="c7" title="指标卡组"><i>0.8ms　 4.2M<br>100%　 60fps</i><small><b>07</b>Bento Metrics</small></button>
+<button class="c8" title="体积辉光"><i>✳　Volumetric Bloom</i><small><b>08</b>Volumetric Bloom</small></button>
+<button class="c9" title="玻璃天气"><i>18°　☁</i><small><b>09</b>Glass Weather Prism</small></button>
+<button class="c10" title="音频胶囊"><i>▣　▂▅▇▃▅▂</i><small><b>10</b>Morphing Audio Bar</small></button>
+<button class="c11" title="弹性标签"><i><em></em></i><small><b>11</b>Elastic Sliding Tabs</small></button>
+<button class="c12" title="灵动岛"><i>●　 Playing</i><small><b>12</b>Dynamic Island</small></button>
+<button class="c13" title="命令面板"><i>⌕　Search　　 ⌘ K<br>＋　New file</i><small><b>13</b>Command Palette</small></button>
+<button class="c14" title="堆叠通知"><i>✓　Task complete</i><small><b>14</b>Stacked Toast Cascade</small></button>
+<button class="c15" title="环形菜单"><i>✚</i><small><b>15</b>Orbital Radial Menu</small></button>
+<button class="c16" title="滚动计数"><i>1,133</i><small><b>16</b>Rolling Slot Counter</small></button>
+<button class="c17" title="乱码解码"><i>MOTION</i><small><b>17</b>Kinetic Scramble</small></button>
+<button class="c18" title="实时折线"><i><svg viewBox="0 0 100 40"><polyline fill="none" stroke="#57dfc6" stroke-width="2" points="0,36 15,28 30,31 44,18 56,22 70,9 82,14 100,3"/></svg></i><small><b>18</b>Live Sparkline</small></button>
+<button class="c19" title="弹性进度条"><i><em></em></i><small><b>19</b>Rubber Scrub Slider</small></button>
+<button class="c20" title="流体光球"><i> </i><small><b>20</b>AI Fluid Orb</small></button>
+</main><script>
+document.body.classList.toggle('cover',location.hash==='#cover');
+const cards=[...document.querySelectorAll('main button')],toggle=document.querySelector('#toggle'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,clock;
+function play(b){
+ if(reduce.matches)return;
+ b.classList.remove('play');void b.offsetWidth;b.classList.add('play');
+ if(b===cards[15]||b===cards[16]){
+   const el=b.querySelector('i'),start=performance.now();
+   cancelAnimationFrame(b.raf);
+   function step(now){
+     const t=Math.min(1,(now-start)/950);
+     el.textContent=b===cards[15]?Math.round(1133*t).toLocaleString('en-US'):[...'MOTION'].map((c,i)=>i<6*t?c:String.fromCharCode(65+Math.random()*26)).join('');
+     if(t<1)b.raf=requestAnimationFrame(step)
+   }
+   b.raf=requestAnimationFrame(step)
+ }
+}
+cards.forEach(b=>{b.onclick=()=>play(b);b.onpointerenter=()=>play(b)});
+function setRun(on){
+ clearInterval(clock);clock=null;
+ if(on&&!reduce.matches){clock=setInterval(()=>play(cards[index++%20]),1000);play(cards[index++%20])}
+ else cards.forEach(b=>{b.classList.remove('play');cancelAnimationFrame(b.raf)});
+ toggle.textContent=reduce.matches?'已减少动效':clock?'暂停':'播放';
+}
+toggle.onclick=()=>setRun(!clock);reduce.onchange=()=>setRun(!reduce.matches);setRun(true)
+</script></html>

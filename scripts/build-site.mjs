@@ -20,6 +20,8 @@ const assetFiles={
   '/reference-content.js':['public/reference-content.js','text/javascript'],
   '/reference-pages.js':['public/reference-pages.js','text/javascript'],
   '/style-catalog.js':['public/style-catalog.js','text/javascript'],
+  '/skills/frontend-motion-ui/demo.html':['public/skills/frontend-motion-ui/demo.html','text/html'],
+  '/skills/frontend-motion-ui/SKILL.md':['public/skills/frontend-motion-ui/SKILL.md','text/markdown'],
   '/skill-index.js':['public/skill-index.js','text/javascript'],
   '/iw.json':['public/iw.json','application/json'],
   '/design-skills.js':['public/design-skills.js','text/javascript'],

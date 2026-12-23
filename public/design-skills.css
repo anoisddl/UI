@@ -152,3 +152,19 @@ body[data-page="skills"] .intro { display: none; }
 .skill-card-body,.skill-dialog{overflow-wrap:anywhere}
 #skill-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 #skill-storage{font-size:12px;color:#945624}
+body[data-page="skills"] .workspace{background:var(--bg)}
+body[data-page="skills"] .skill-library{max-width:none;color:var(--ink)}
+.skill-library-heading>div{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.skill-library-heading h2{font-size:30px;font-weight:650;line-height:1.2;margin:0}
+.skill-library-heading p{margin:0}
+#skill-categories{gap:0}
+#skill-views{margin-bottom:26px}
+#skill-views button{border-radius:0;background:none;padding:6px 0;margin-right:18px;border-bottom:1px solid transparent}
+#skill-views button.active{border-color:currentColor;color:var(--ink)}
+.skill-search-row{margin:0;flex-wrap:wrap}
+.skill-search-row .skill-search{min-width:160px;background:var(--panel)}
+.motion-cover,.motion-live,.motion-cover iframe{display:block;width:100%;border:0;border-radius:15px}
+.motion-cover{padding:0;background:#08090e;cursor:zoom-in}
+.motion-cover iframe{aspect-ratio:1.7;pointer-events:none}
+.motion-live{height:clamp(340px,60vh,570px);margin:14px 0;background:#08090e}
+.is-list .motion-cover{display:none}
