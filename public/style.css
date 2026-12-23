@@ -210,6 +210,8 @@ label { color: var(--muted); font-size: 12px; }
 .catalog-category small { font-size: 13px; }
 .catalog-category b { font-size: 18px; font-weight: 400; }
 .catalog-category-spacer { min-height: 82px; background: var(--soft); }
+.inspiration-category-grid { margin: 0 0 24px; }
+.inspiration-category-grid > :nth-last-child(-n+3) { border-bottom: 0; }
 .catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .catalog-category-current { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
 .catalog-category-current span { color: var(--muted); font-size: 10px; }
@@ -306,6 +308,9 @@ dialog input { width: 100%; margin-bottom: 10px; }
   .catalog-category:nth-child(2n) { border-right: 0; }
   .catalog-category:nth-child(n+9) { border-bottom: 0; }
   .catalog-category-spacer { display: none; }
+  .inspiration-category-grid .catalog-category-spacer { display: block; min-height: 64px; }
+  .inspiration-category-grid > :nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .inspiration-category-grid > :nth-last-child(-n+2) { border-bottom: 0; }
   .catalog-search { min-width: 0; }
   .split { grid-template-columns: 1fr; }
   .detail-panel { padding: 16px; }

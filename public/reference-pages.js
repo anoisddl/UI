@@ -778,11 +778,37 @@ function githubResourcePreview(image,mode='tile') {
 
 import { related } from './resources.js?v=3';
 import { restriction } from './dawn.js';
-function aestheticGallery(section = 'aesthetic') {
-  const images = aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
-  const categories = [...new Set(images.map(image => image.category))];
+function resourceCategory(image) {
+  if (image.kind === 'github-resource') return '开源项目';
+  if (image.kind === 'superopc') return ({tools:'工具',portfolio:'作品集',resources:'资源导航'})[image.superopcType] || '资源导航';
+  return '资源导航';
+}
+
+function galleryImages(section = 'aesthetic') {
+  return aestheticImages.filter(image => (image.category === '设计资源') === (section === 'resources'));
+}
+
+function galleryCategory(image, section = 'aesthetic') {
+  return section === 'resources' ? resourceCategory(image) : image.category;
+}
+
+function galleryCategories(section = 'aesthetic') {
+  return ['全部', ...new Set(galleryImages(section).map(image => galleryCategory(image, section)))];
+}
+
+function categoryGridMarkup(categories, selected, attribute, label, countFor) {
+  const fillers = (3 - (categories.length % 3)) % 3;
+  return '<div class="catalog-category-grid inspiration-category-grid" aria-label="' + safe(label) + '">' +
+    categories.map(category => '<button type="button" class="catalog-category' + (category === selected ? ' active' : '') + '" data-' + attribute + '="' + safe(category) + '" aria-pressed="' + (category === selected) + '"><strong>' + safe(category) + '</strong><span><small>' + safe(String(countFor(category))) + '</small><b aria-hidden="true">→</b></span></button>').join('') +
+    Array.from({length:fillers},() => '<span class="catalog-category-spacer" aria-hidden="true"></span>').join('') + '</div>';
+}
+
+function aestheticGallery(section = 'aesthetic', selectedCategory = '全部') {
+  const images = galleryImages(section);
+  const visibleImages = selectedCategory === '全部' ? images : images.filter(image => galleryCategory(image, section) === selectedCategory);
+  const categories = [...new Set(visibleImages.map(image => galleryCategory(image, section)))];
   return categories.map(category => {
-    const items = images.filter(image => image.category === category);
+    const items = visibleImages.filter(image => galleryCategory(image, section) === category);
     const countLabel = section === 'resources' ? 'RESOURCES' : items.some(image => image.websiteUrl) ? 'SITES' : 'STYLES';
     return '<section class="aesthetic-gallery-group"><header class="aesthetic-gallery-group-head"><h3>' + safe(category) + '</h3><span>' + String(items.length).padStart(2,'0') + ' ' + countLabel + '</span></header><div class="aesthetic-grid">' +
     items.map(image => {
@@ -826,16 +852,18 @@ export function inspiration() {
     '<button type="button" class="inspo-section-tab active" data-inspo-section="aesthetic" aria-pressed="true">审美灵感</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="resources" aria-pressed="false">设计资源</button>' +
     '<button type="button" class="inspo-section-tab" data-inspo-section="methods" aria-pressed="false">设计方法</button></nav>' +
-    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>审美灵感</h2></div><p>从完整页面与视觉作品中提取风格语言，并通过预览观察版式、材质和动效的组合。</p></header><div id="aesthetic-content"></div></section>' +
-    '<section class="resources-section" id="resources-section" hidden><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">DESIGN RESOURCES</span><h2>设计资源</h2></div><p>浏览精选设计工具、作品集与开源资源，查看案例说明并访问原始网站。</p></header><div id="design-resources-content"></div></section>' +
-    '<section class="methods-section" id="methods-section" hidden><div class="reference-toolbar vocab-toolbar inspo-toolbar"><div class="vocab-jump"><span class="jump-label">分类</span><div class="filter-track" id="inspiration-categories" aria-label="设计方法分类">' +
-    inspirationCategories.map((name,index) => '<button class="filter-chip' + (index === 0 ? ' active' : '') + '" data-inspiration-category="' + safe(name) + '" aria-pressed="' + (index === 0) + '">' + safe(name) + '</button>').join('') +
-    '</div></div><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
+    '<section class="aesthetic-section" id="aesthetic-section"><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">AESTHETIC INSPIRATION</span><h2>审美灵感</h2></div><p>从完整页面与视觉作品中提取风格语言，并通过预览观察版式、材质和动效的组合。</p></header><div id="aesthetic-category-grid"></div><div id="aesthetic-content"></div></section>' +
+    '<section class="resources-section" id="resources-section" hidden><header class="aesthetic-heading"><div><span class="aesthetic-eyebrow">DESIGN RESOURCES</span><h2>设计资源</h2></div><p>浏览精选设计工具、作品集与开源资源，查看案例说明并访问原始网站。</p></header><div id="resource-category-grid"></div><div id="design-resources-content"></div></section>' +
+    '<section class="methods-section" id="methods-section" hidden><div id="inspiration-categories">' +
+    categoryGridMarkup(inspirationCategories, '全部', 'inspiration-category', '设计方法分类', name => name === '全部' ? inspirationItems.length : inspirationItems.filter(item => item.category === name).length) +
+    '</div><div class="reference-toolbar vocab-toolbar inspo-toolbar"><label class="catalog-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="inspiration-query" type="search" placeholder="筛选设计方法…" aria-label="搜索设计方法"></label></div>' +
     '<div class="inspo-explorer"><aside class="term-index inspo-index"><div class="term-index-header"><div class="term-columns"><span>设计方法</span><span>类别</span></div><small id="inspiration-count">06 METHODS</small></div><div class="term-list" id="inspiration-list"></div></aside><section id="inspiration-detail" class="detail-panel inspo-detail"></section></div></section>';
 }
 
 export function bindInspiration() {
   let category = '全部';
+  let aestheticCategory = '全部';
+  let resourcesCategory = '全部';
   let query = '';
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   let section = ['methods','resources'].includes(params.get('section')) ? params.get('section') : 'aesthetic';
@@ -844,6 +872,8 @@ export function bindInspiration() {
   if (section === 'aesthetic' && aestheticImages.some(image => image.id === selectedImage && image.category === '设计资源')) section = 'resources';
   const aestheticContent = document.querySelector('#aesthetic-content');
   const resourceContent = document.querySelector('#design-resources-content');
+  const aestheticCategoryGrid = document.querySelector('#aesthetic-category-grid');
+  const resourceCategoryGrid = document.querySelector('#resource-category-grid');
   let videoObserver = null;
   function bindWebsitePreviewVideos(content) {
     const videos = content.querySelectorAll('video[data-lazy-src]');
@@ -870,10 +900,24 @@ export function bindInspiration() {
     resourceContent.querySelectorAll('video').forEach(video => video.pause());
     if (section === 'methods') return;
     const content = section === 'resources' ? resourceContent : aestheticContent;
+    const categoryGrid = section === 'resources' ? resourceCategoryGrid : aestheticCategoryGrid;
+    const selectedCategory = section === 'resources' ? resourcesCategory : aestheticCategory;
     const image = aestheticImages.find(entry => entry.id === selectedImage && (entry.category === '设计资源') === (section === 'resources'));
-    content.innerHTML = image ? aestheticDetail(image) : aestheticGallery(section) +
-      (section === 'aesthetic' ? related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>');
-    if (!image) { bindWebsitePreviewVideos(content); return; }
+    categoryGrid.hidden = Boolean(image);
+    if (!image) {
+      const filters = galleryCategories(section);
+      categoryGrid.innerHTML = categoryGridMarkup(filters, selectedCategory,
+        section === 'resources' ? 'resource-category' : 'aesthetic-category',
+        section === 'resources' ? '设计资源分类' : '审美灵感分类',
+        name => name === '全部' ? galleryImages(section).length : galleryImages(section).filter(entry => galleryCategory(entry, section) === name).length);
+      categoryGrid.querySelectorAll('[data-aesthetic-category]').forEach(button => button.onclick = () => { aestheticCategory = button.dataset.aestheticCategory; renderAesthetic(); });
+      categoryGrid.querySelectorAll('[data-resource-category]').forEach(button => button.onclick = () => { resourcesCategory = button.dataset.resourceCategory; renderAesthetic(); });
+      content.innerHTML = aestheticGallery(section, selectedCategory) +
+        (selectedCategory === '全部' ? (section === 'aesthetic' ? related('极简网站') : '<p><a href="#resources">浏览设计工程资源导航 →</a></p>') : '');
+      bindWebsitePreviewVideos(content);
+      return;
+    }
+    content.innerHTML = aestheticDetail(image);
     content.querySelector('[data-aesthetic-copy]').onclick = async event => {
       const button = event.currentTarget;
       try { await navigator.clipboard.writeText(image.prompt); button.textContent = '已复制'; }
