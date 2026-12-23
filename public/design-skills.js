@@ -1,18 +1,4 @@
-const categories = [
-  { id: 'all', label: '全部' },
-  { id: 'UI', label: '界面与网页' },
-  { id: '动效', label: '动效与 3D' },
-  { id: '视频', label: '视频' },
-  { id: '平面', label: '平面与 PPT' }
-];
-
-const uiSubcategories = [
-  { id: 'all', label: '全部 UI' },
-  { id: 'mobile', label: '手机 App' },
-  { id: 'product', label: '产品与后台' },
-  { id: 'brand', label: '品牌官网' }
-];
-
+import { groups, mergeSkills } from './skill-index.js';
 const featuredUiOrder = [
   'stringers', 'anthropic-frontend-design', 'skullet', 'claude-skill', 'hue',
   'ai-website-cloner-template', 'awesome-design-skills', 'ibelick-ui-skills',
@@ -49,26 +35,28 @@ function previewButtons(skill, current, prefix = '') {
   return `<div class="skill-preview-switch" aria-label="切换成品">${skill.preview_urls.map((_, index) => `<button type="button" data-skill-preview="${escape(skill.slug)}" data-preview-index="${index}" class="${index === current ? 'active' : ''}" aria-pressed="${index === current}">${prefix}${index + 1}${prefix ? ' 件' : ''}</button>`).join('')}</div>`;
 }
 
-function skillCard(skill, previews) {
+function skillCard(skill, previews, favorites) {
   const preview = previews.get(skill.slug) ?? 0;
-  const repoUrl = safeUrl(`https://github.com/${skill.repo}`);
+  const repoUrl = safeUrl(skill.url);
   const reportUrl = safeUrl(skill.report_url);
   return `<article class="skill-card" data-skill-card="${escape(skill.slug)}">
-    <div class="skill-card-preview">
+    ${skill.preview_urls?.length?`<div class="skill-card-preview">
       <button type="button" class="skill-preview-open" data-skill-detail="${escape(skill.slug)}" aria-label="查看 ${escape(skill.name)} 的演示详情">${previewMarkup(skill, preview)}</button>
       ${previewButtons(skill, preview, '第 ')}
-    </div>
+    </div>`:`<button class="ai-text" data-skill-detail="${escape(skill.slug)}"><small>${escape(groups[skill.cat])}　↗</small><strong>${escape(skill.tags.slice(0,2).join(" · "))}</strong><span>${escape(skill.author)}</span></button>`}
     <div class="skill-card-body">
       <div class="skill-card-title-row">
         <button type="button" class="skill-name-button" data-skill-detail="${escape(skill.slug)}"><h3>${escape(skill.name)}</h3></button>
-        <span class="skill-stars">★ <b>${escape(stars(skill.stars))}</b></span>
+        <span class="skill-stars">${skill.stars==null?'':'★ '+stars(skill.stars)}</span>
       </div>
-      <div class="skill-card-meta"><span>${escape(skill.badge || '开源 Skill')}</span><a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">${escape(skill.repo)} ↗</a></div>
+      <div class="skill-card-meta"><span>${escape(skill.badge || '开源 Skill')}</span><a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">${escape(skill.repo||skill.author||"项目主页")} ↗</a></div>
       <p class="skill-card-description">${escape(skill.verdict || skill.title)}</p>
       <div class="skill-card-bottom">
-        <span class="skill-sample-title">${escape(skill.title)}</span>
+        <span class="skill-sample-title">${escape(skill.license)} ${skill.rights}</span>
         <div class="skill-card-actions">
-          <button type="button" class="skill-compare" data-skill-compare="${escape(skill.slug)}">▣ 看对比</button>
+          <button data-fav="${escape(skill.slug)}" aria-pressed="${favorites.has(skill.slug)}">${favorites.has(skill.slug)?'★ 已收藏':'☆ 收藏'}</button>
+          <button data-skill-detail="${escape(skill.slug)}">详情</button>
+          ${skill.preview_urls?.length>1?`<button data-skill-compare="${escape(skill.slug)}">看对比</button>`:''}
           ${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">实测报告 ↗</a>` : ''}
         </div>
       </div>
@@ -81,11 +69,13 @@ function dialogMarkup() {
 }
 
 export function designSkillsPage() {
-  return `<section class="skill-library" aria-label="设计 Skill 库">
+  return `<section class="skill-library" aria-label="AI Skill 库">
     <div class="skill-library-heading">
-      <div><h2>设计 Skill 库</h2><p>实测好用的开源设计 Skill，挑中直接发给 AI 用 · <a href="https://github.com/komako-workshop/awesome-tested-design-skills" target="_blank" rel="noopener noreferrer">GitHub 每日实测榜单 ↗</a></p></div>
-      <div class="skill-heading-actions"><a class="skill-connect-link" href="https://github.com/komako-workshop/stringers" target="_blank" rel="noopener noreferrer">把 Skill 库接进你的 AI <span>↗</span></a><a class="skill-github-link" href="https://github.com/komako-workshop/stringers" target="_blank" rel="noopener noreferrer">◉ GitHub <b>★ Star 1.1k</b></a></div>
+      <div><h2>AI Skill 库</h2><p>浏览设计实测与 <a href="https://inspirationworld.ai/zh-cn/skills" target="_blank" rel="noopener">AI 灵感世界 ↗</a> 精选，查找适合你的技能。</p></div>
+      <button class="secondary" id="skill-mode">列表视图</button>
     </div>
+    <div class="skill-category-tabs" id="skill-views"></div>
+    <div id="skill-storage" hidden>浏览器存储不可用，收藏仅本次浏览有效。</div>
     <div class="skill-catalog-dock">
       <div class="skill-category-tabs" id="skill-categories" aria-label="分类"></div>
       <div class="skill-search-row">
@@ -93,19 +83,25 @@ export function designSkillsPage() {
         <div class="skill-filter-wrap"><button type="button" class="skill-filter-toggle" id="skill-filter-toggle" aria-expanded="false">☷ 筛选</button><div class="skill-filter-popover" id="skill-filter-popover" hidden></div></div>
       </div>
     </div>
-    <div class="skill-subcategory-tabs" id="skill-subcategories" aria-label="界面与网页子分类"></div>
+    <div class="skill-subcategory-tabs" id="skill-subcategories" aria-label="用途"></div>
+    <div class="ai-options">
+      <select id="skill-platform" aria-label="平台"><option value="">全部平台</option>${['Codex','Claude Code','Cursor','Gemini CLI','OpenClaw','Copilot','Windsurf'].map(p=>'<option>'+p+'</option>').join('')}</select>
+      <select id="skill-rights" aria-label="授权"><option value="">全部许可</option><option>可商用（按协议）</option><option>仅限非商业</option><option>授权待确认</option></select>
+      <label><input type="checkbox" id="skill-media"> 仅有预览</label>
+      <select id="skill-sort" aria-label="排序"><option value="default">默认排序</option><option value="hot">GitHub 星数</option><option value="new">最近收录</option><option value="name">名称排序</option></select>
+    </div>
     <div class="skill-results-bar"><strong id="skill-result-count">正在载入…</strong><span id="skill-result-hint"></span></div>
     <div class="skill-grid" id="skill-grid" aria-live="polite"></div>
     <div class="skill-load-more-wrap"><button type="button" class="skill-load-more" id="skill-load-more" hidden>继续看</button></div>
     <p class="skill-feed-error" id="skill-feed-error" hidden>技能列表暂时无法载入。<button type="button" id="skill-retry">重试</button></p>
-    <p class="skill-source-note">演示样本和评测详情可在各项目报告中查看。</p>
+    <p class="skill-source-note">平台按条目描述匹配，许可参考 GitHub 仓库标注。星数与新收录顺序为收录时快照。</p>
     ${dialogMarkup()}
   </section>`;
 }
 
 function getCategoryFromHash() {
   const match = location.hash.match(/[?&]cat=([^&]+)/i) || location.hash.match(/#cat=([^&]+)/i);
-  if (!match) return 'UI';
+  if (!match) return 'all';
   const value = decodeURIComponent(match[1]).toLowerCase();
   if (value === 'ui' || value === '界面与网页') return 'UI';
   if (value.includes('motion') || value.includes('动效')) return '动效';
@@ -113,9 +109,6 @@ function getCategoryFromHash() {
   if (value.includes('graphic') || value.includes('flat') || value.includes('平面')) return '平面';
   return 'all';
 }
-
-const isProductUi = skill => /(后台|仪表盘|看板|管理|dashboard|admin|saas|控制台|数据面板|产品界面|工具型)/i.test(`${skill.name} ${skill.title} ${skill.verdict} ${(skill.best_for || []).join(' ')}`);
-const isBrandUi = skill => /(官网|品牌|落地页|marketing|landing|brand site|website|店铺主页)/i.test(`${skill.name} ${skill.title} ${skill.verdict} ${(skill.best_for || []).join(' ')}`);
 
 export function bindDesignSkills() {
   const grid = document.querySelector('#skill-grid');
@@ -138,50 +131,65 @@ export function bindDesignSkills() {
   let limit = 30;
   const previews = new Map();
 
-  function renderCategoryTabs() {
-    categoryBar.innerHTML = categories.map(item => {
-      const amount = item.id === 'all' ? skills.length : skills.filter(skill => skill.cat === item.id).length;
-      return `<button type="button" class="skill-category-tab ${category === item.id ? 'active' : ''}" data-skill-category="${escape(item.id)}" aria-pressed="${category === item.id}">${escape(item.label)} <small>${formatNumber(amount)}</small></button>`;
-    }).join('');
-    const base = skills.filter(skill => category === 'all' || skill.cat === category);
-    subcategoryBar.hidden = category !== 'UI';
-    if (category === 'UI') {
-      const ui = skills.filter(skill => skill.cat === 'UI');
-      const counts = {
-        all: ui.length,
-        mobile: ui.filter(skill => skill.medium?.includes('mobile')).length,
-        product: ui.filter(isProductUi).length,
-        brand: ui.filter(isBrandUi).length
-      };
-      subcategoryBar.innerHTML = uiSubcategories.map(item => `<button type="button" class="skill-subcategory-tab ${subcategory === item.id ? 'active' : ''}" data-skill-subcategory="${item.id}" aria-pressed="${subcategory === item.id}">${escape(item.label)} <small>${formatNumber(counts[item.id])}</small></button>`).join('');
-    } else subcategoryBar.innerHTML = '';
-  }
 
-  function matchesSubcategory(skill) {
-    if (category !== 'UI' || subcategory === 'all') return true;
-    if (subcategory === 'mobile') return !!skill.medium?.includes('mobile');
-    if (subcategory === 'product') return isProductUi(skill);
-    if (subcategory === 'brand') return isBrandUi(skill);
-    return true;
+  const $=id=>document.getElementById('skill-'+id);
+  let tab='全部 Skills',favorites=new Set();
+  try{favorites=new Set(JSON.parse(localStorage.getItem('ddl-stars')||'[]'))}catch{}
+  function tabs(id,items,active,data,cls){
+    $(id).innerHTML=items.map(([key,label])=>`<button class="${cls} ${active===key?'active':''}" data-${data}="${escape(key)}" aria-pressed="${active===key}">${escape(label)}</button>`).join('');
   }
-
-  function filteredSkills() {
-    return skills.filter(skill => {
-      if (category !== 'all' && skill.cat !== category) return false;
-      if (!matchesSubcategory(skill)) return false;
-      if (badgeFilter !== 'all' && skill.badge !== badgeFilter) return false;
-      const text = [skill.name, skill.repo, skill.title, skill.verdict, ...(skill.best_for || []), ...(skill.visual_vibe || [])].join(' ').toLowerCase();
-      return text.includes(query);
-    });
+  function renderCategoryTabs(){
+    tabs('views',['全部 Skills','设计精选','GitHub 热门','最近新增','我的收藏'].map(t=>[t,t]),tab,'view','skill-category-tab');
+    tabs('categories',Object.entries({all:'全部',...groups}),category,'skill-category','skill-subcategory-tab');
+    const tags=new Map();
+    if(category!=='all')for(const s of skills)if(s.groups.includes(category))for(const t of s.tags)tags.set(t,(tags.get(t)||0)+1);
+    subcategoryBar.hidden=!tags.size;
+    tabs('subcategories',[['all','全部用途'],...[...tags].sort((a,b)=>b[1]-a[1]).map(([t,n])=>[t,t+' '+n])],subcategory,'skill-subcategory','skill-subcategory-tab');
   }
+  function filteredSkills(){
+    const terms=query.split(/\s+/);
+    const out=skills.filter(s=>
+      (tab!=='我的收藏'||favorites.has(s.slug))&&(tab!=='设计精选'||s.original)&&
+      (tab!=='GitHub 热门'||s.stars>=1000)&&(tab!=='最近新增'||s.rank!=null)&&
+      (category==='all'||s.groups.includes(category))&&(subcategory==='all'||s.tags.includes(subcategory))&&
+      (badgeFilter==='all'||s.badge===badgeFilter)&&(!$('media').checked||s.preview_urls?.length)&&
+      (!$('platform').value||s.platforms.includes($('platform').value))&&(!$('rights').value||s.rights===$('rights').value)&&
+      terms.every(t=>s.search.includes(t)));
+    const sort=$('sort').value;
+    if(sort==='hot')out.sort((a,b)=>(b.stars||0)-(a.stars||0));
+    if(sort==='new')out.sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity));
+    if(sort==='name')out.sort((a,b)=>a.name.localeCompare(b.name,'zh'));
+    return out;
+  }
+  $('views').onclick=e=>{
+    const b=e.target.closest('[data-view]');if(!b)return;
+    tab=b.dataset.view;category=subcategory=badgeFilter='all';
+    $('platform').value=$('rights').value=query=queryInput.value='';
+    $('media').checked=false;
+    $('sort').value=tab==='GitHub 热门'?'hot':tab==='最近新增'?'new':'default';
+    limit=30;renderFilters();render();
+  };
+  for(const id of ['media','rights','platform','sort'])$(id).onchange=()=>{limit=30;render()};
+  $('mode').onclick=()=>{
+    const list=grid.classList.toggle('is-list');
+    $('mode').textContent=list?'卡片视图':'列表视图';
+  };
+  grid.addEventListener('click',e=>{
+    const b=e.target.closest('[data-fav]');if(!b)return;
+    const key=b.dataset.fav;
+    if(favorites.has(key))favorites.delete(key);else favorites.add(key);
+    try{localStorage.setItem('ddl-stars',JSON.stringify([...favorites]))}catch{$('storage').hidden=false}
+    if(tab==='我的收藏')render();
+    else{b.textContent=favorites.has(key)?'★ 已收藏':'☆ 收藏';b.setAttribute('aria-pressed',favorites.has(key))}
+  });
 
   function render() {
     renderCategoryTabs();
     const matching = filteredSkills();
     const shown = matching.slice(0, limit);
-    grid.innerHTML = shown.map(skill => skillCard(skill, previews)).join('');
+    grid.innerHTML = shown.map(skill => skillCard(skill, previews, favorites)).join('');
     resultCount.textContent = `${formatNumber(matching.length)} 个 Skill`;
-    resultHint.textContent = query ? `匹配「${queryInput.value.trim()}」` : category === 'UI' ? '实测推荐与演示样本' : '开源设计 Skill 与实测演示';
+    resultHint.textContent = !matching.length?'暂无结果，试试其他筛选条件':tab==='最近新增'?'按 AI 灵感世界收录顺序':'';
     more.hidden = matching.length <= limit;
     more.textContent = `继续看 · ${formatNumber(Math.min(limit, matching.length))} / ${formatNumber(matching.length)}`;
     error.hidden = skills.length > 0;
@@ -195,16 +203,26 @@ export function bindDesignSkills() {
     const skill = skills.find(item => item.slug === slug);
     if (!skill) return;
     const images = (skill.preview_urls || []).map((_, index) => mediaTile(skill, index)).join('');
-    const install = skill.install_cmd || `https://github.com/${skill.repo}`;
-    const repoUrl = safeUrl(`https://github.com/${skill.repo}`);
+    const install = skill.install_cmd || skill.url;
+    const repoUrl = safeUrl(skill.url);
     const reportUrl = safeUrl(skill.report_url);
-    dialogContent.innerHTML = `<div class="skill-dialog-heading"><div><span class="skill-dialog-category">${escape(skill.cat)} · ${escape(skill.badge || '开源 Skill')}</span><h2 id="skill-dialog-title">${escape(skill.name)}</h2><p>${escape(skill.title)}</p></div><span class="skill-dialog-stars">★ ${escape(stars(skill.stars))}</span></div>
-      <p class="skill-dialog-verdict">${escape(skill.verdict || '')}</p>
-      <div class="skill-dialog-columns"><section><h3>适用场景</h3><ul>${(skill.best_for || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>查看实测报告了解适用场景。</li>'}</ul></section><section><h3>使用前留意</h3><ul>${(skill.avoid_when || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>请在项目中核对技术栈与依赖。</li>'}</ul></section></div>
-      <section class="skill-install"><div class="skill-section-heading"><h3>安装方式</h3><button type="button" data-skill-copy="${escape(slug)}">复制命令</button></div><code>${escape(install)}</code></section>
-      <section class="skill-demo-section"><div class="skill-section-heading"><h3>${compare ? '同题演示样本' : '演示效果'}</h3><span>${(skill.preview_urls || []).length} 个样本</span></div><div class="skill-dialog-gallery">${images || '<p>该条目暂无演示图片。</p>'}</div></section>
-      <div class="skill-dialog-actions">${repoUrl ? `<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">打开 GitHub ↗</a>` : ''}${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">查看完整实测报告 ↗</a>` : ''}</div>`;
-    dialog.showModal();
+    dialogContent.innerHTML = `<div class="skill-dialog-heading"><div><span class="skill-dialog-category">${escape(groups[skill.cat])} · ${escape(skill.badge || '开源 Skill')}</span><h2 id="skill-dialog-title">${escape(skill.name)}</h2><p>${escape(skill.title)}</p></div><span class="skill-dialog-stars">${skill.stars==null?'':'★ '+stars(skill.stars)}</span></div>
+      <p class="skill-dialog-verdict">${escape(skill.verdict || skill.extra || skill.author || '')}</p>
+      <div class="skill-dialog-columns"><section><h3>适用场景</h3><ul>${(skill.best_for || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>查看项目主页了解具体用法。</li>'}</ul></section><section><h3>使用前留意</h3><ul>${(skill.avoid_when || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>请在项目中核对技术栈与依赖。</li>'}</ul></section></div>
+      <section class="skill-install"><div class="skill-section-heading"><h3>${skill.install_cmd?'安装方式':'项目与使用说明'}</h3><button type="button" data-skill-copy="${escape(slug)}">${skill.install_cmd?'复制命令':'复制链接'}</button></div><code>${escape(install)}</code></section>
+      <section class="skill-install"><div class="skill-section-heading"><h3>使用提示词</h3><button data-prompt>复制提示词</button></div><code id="skill-prompt">请使用 ${escape(skill.name)}，围绕「${escape(skill.tags[0])}」完成以下任务：[填写需求]。先确认必要输入与环境，再给出可用成果和检查步骤。参考 ${escape(repoUrl)}</code></section>
+      <p class="ai-info">${escape(skill.author||skill.repo?.split('/')[0])} · ${escape(skill.license)} ${skill.rights} · ${escape(skill.platforms.join(' / ')||'适用平台请查看项目说明')}</p>
+      ${images?`<section class="skill-demo-section"><h3>${compare?'同题演示样本':'演示效果'}</h3><div class="skill-dialog-gallery">${images}</div></section>`:''}
+      <div class="ai-options">相关推荐 ${skills.filter(x=>x!==skill&&x.tags.some(t=>skill.tags.includes(t))).slice(0,3).map(x=>`<button data-related="${escape(x.slug)}">${escape(x.name)}</button>`).join('')}</div>
+      ${skill.ref?`<a href="${escape(skill.ref)}" target="_blank" rel="noopener">AI 灵感世界 · 使用指南 ↗</a>`:''}
+      <div class="skill-dialog-actions">${repoUrl ? `<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>` : ''}${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">查看完整实测报告 ↗</a>` : ''}</div>`;
+    dialogContent.querySelector('[data-prompt]').onclick=async e=>{
+      const b=e.currentTarget;
+      try{await navigator.clipboard.writeText($('prompt').textContent);b.textContent='已复制'}catch{b.textContent='请手动复制'}
+    };
+    dialogContent.querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>openSkill(b.dataset.related));
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
   }
 
   function renderFilters() {
@@ -265,7 +283,7 @@ export function bindDesignSkills() {
     const copyButton = event.target.closest('[data-skill-copy]');
     if (copyButton) {
       const skill = skills.find(item => item.slug === copyButton.dataset.skillCopy);
-      try { await navigator.clipboard.writeText(skill?.install_cmd || `https://github.com/${skill?.repo || ''}`); copyButton.textContent = '已复制'; }
+      try { await navigator.clipboard.writeText(skill?.install_cmd || skill?.url); copyButton.textContent = '已复制'; }
       catch { copyButton.textContent = '复制失败'; }
     }
   });
@@ -275,7 +293,7 @@ export function bindDesignSkills() {
     const button = event.target.closest('[data-skill-copy]');
     if (!button) return;
     const skill = skills.find(item => item.slug === button.dataset.skillCopy);
-    try { await navigator.clipboard.writeText(skill?.install_cmd || `https://github.com/${skill?.repo || ''}`); button.textContent = '已复制'; }
+    try { await navigator.clipboard.writeText(skill?.install_cmd || skill?.url); button.textContent = '已复制'; }
     catch { button.textContent = '复制失败'; }
   });
   document.addEventListener('keydown', event => {
@@ -291,9 +309,13 @@ export function bindDesignSkills() {
       const endpoint = document.documentElement.dataset.hosting === 'static'
         ? `./skills-feed.json?v=${Date.now()}`
         : '/api/skills';
-      const response = await fetch(endpoint, {cache:'no-store'});
-      const payload = await response.json();
-      if (!response.ok || !Array.isArray(payload.skills)) throw new Error(payload.error || 'Skill 列表暂不可用');
+      const [original,extra]=await Promise.allSettled([endpoint,'./iw.json'].map(async url=>{
+        const r=await fetch(url);if(!r.ok)throw Error();return r.json();
+      }));
+      if(!grid.isConnected)return;
+      const payload={skills:mergeSkills(original.value?.skills||[],extra.value)};
+      if(!payload.skills.length)throw Error();
+      if(!original.value||!extra.value){ $('storage').hidden=false; $('storage').textContent='部分来源暂未加载，刷新可重试。'; }
       skills = payload.skills.slice().sort((a, b) => {
         const aRank = a.cat === 'UI' ? featuredUiRank.get(a.slug) : undefined;
         const bRank = b.cat === 'UI' ? featuredUiRank.get(b.slug) : undefined;

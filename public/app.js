@@ -3,7 +3,7 @@ import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLi
 import { bindMotionGallery, motionGallery } from './motion-library.js?v=2';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
-import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=2';
+import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=3';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
 import { chartCases } from './chart-catalog.js?v=2';
 
@@ -50,7 +50,7 @@ const pages = {
   styles:['UI 风格','UI STYLE LIBRARY','301 套高颜值 App 界面 · 挑一套交给 AI 照着做'],
   vocabulary:['设计词汇','DESIGN VOCABULARY','查找常见界面设计术语，查看落地说明和可复制的 AI 提示词。'],
   inspiration:['设计灵感','DESIGN INSPIRATION','并列浏览审美灵感、设计资源与设计方法，查看参考案例、工具资源和可复制的实践提示词。'],
-  skills:['设计 Skill 库','DESIGN SKILLS','按类别浏览经过实测的开源设计 Skill，查看真实样例、适用场景和安装方式。'],
+  skills:['AI Skill 库','AI SKILLS','查找设计、开发、研究和自动化技能，浏览实测样例、提示词与使用说明。'],
   'sound-effects':['音效 Skill','SOUND EFFECTS SKILL','为固定时间轴的代码动效匹配点击、打字、选中与转场音效，试听 WAV 样例并查看视频混音流程。'],
   'motion-gallery':['交互动效','MOBILE MOTION LIBRARY','浏览 100 个原创移动端交互样例，按场景与平台筛选并即时预览。'],
   figma:['Figma 动效代码','FIGMA MOTION CODE','把时长、缓动与位移参数整理成可复制的 CSS 和 React 动效。'],

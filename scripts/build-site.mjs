@@ -20,6 +20,8 @@ const assetFiles={
   '/reference-content.js':['public/reference-content.js','text/javascript'],
   '/reference-pages.js':['public/reference-pages.js','text/javascript'],
   '/style-catalog.js':['public/style-catalog.js','text/javascript'],
+  '/skill-index.js':['public/skill-index.js','text/javascript'],
+  '/iw.json':['public/iw.json','application/json'],
   '/design-skills.js':['public/design-skills.js','text/javascript'],
   '/sound-effects.js':['public/sound-effects.js','text/javascript'],
   '/assets/brand/dongdongli-mark.png':['public/assets/brand/dongdongli-mark.png','image/png'],

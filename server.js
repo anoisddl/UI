@@ -11,6 +11,7 @@ const publicFiles = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
   ['/stringer.css',['stringer.css','text/css']], ['/style-catalog.js',['style-catalog.js','text/javascript']],
   ['/motion-library.css',['motion-library.css','text/css']], ['/creative-studio.css',['creative-studio.css','text/css']],
+  ['/skill-index.js',['skill-index.js','text/javascript']], ['/iw.json',['iw.json','application/json']],
   ['/design-skills.css',['design-skills.css','text/css']], ['/design-skills.js',['design-skills.js','text/javascript']],
   ['/app.js',['app.js','text/javascript']], ['/model-api.js',['model-api.js','text/javascript']],
   ['/motion-library.js',['motion-library.js','text/javascript']], ['/creative-studio.js',['creative-studio.js','text/javascript']], ['/library.js',['library.js','text/javascript']],
