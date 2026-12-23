@@ -168,3 +168,24 @@ body[data-page="skills"] .skill-library{max-width:none;color:var(--ink)}
 .motion-cover iframe{aspect-ratio:1.7;pointer-events:none}
 .motion-live{height:clamp(340px,60vh,570px);margin:14px 0;background:#08090e}
 .is-list .motion-cover{display:none}
+.guide-link{display:inline-block;margin:0 0 18px;color:#365799;font-size:13px}
+.dg-cover{width:100%;text-align:left;border:1px solid #e5e8ee;background:#f5f7fb;color:#31394c;padding:18px;border-radius:16px;cursor:pointer}
+.dg-cover:hover{border-color:#819fd4}
+.dg-art{background:#f5f7fb;display:flex;align-items:center;justify-content:center;min-height:180px;padding:12px;border-radius:12px;color:#203259;font:14px/1.5 system-ui}
+.dg-control .dg-art{margin:12px 0}
+.dg-window,.dg-pill,.dg-options{display:flex;align-items:center;gap:6px}
+.dg-window span,.dg-window b,.dg-cols span,.dg-box,.dg-pill,.dg-phone{background:white;border:1px solid #dce3f1;padding:10px;border-radius:9px}
+.dg-phone{width:166px;overflow:hidden;padding:0;box-shadow:0 5px 16px #1428520c}
+.dg-phone b,.dg-phone p{display:block;margin:12px}
+.dg-window span{flex:1;text-align:center}
+.dg-window>*{padding:18px 5px;font-size:12px}
+.dg-pill{color:white;background:#255cc4;padding:10px 20px}
+.dg-cols{width:100%;display:grid;gap:6px}
+.dg-cols span{padding:12px 0;text-align:center;background:#dae7ff}
+.dg-options{flex-wrap:wrap}
+.dg-options button{color:#344568;background:white;padding:6px 10px;border:1px solid #dee2ea;border-radius:20px;font-size:12px}
+.dg-options button[aria-pressed=true]{background:#243453;color:white}
+.dg-control p{margin:12px 0;font-size:14px}
+.dg-control small{color:#687383}
+.is-list .dg-cover{display:none}
+#skill-grid{scroll-margin-top:75px}

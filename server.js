@@ -13,6 +13,7 @@ const publicFiles = new Map([
   ['/motion-library.css',['motion-library.css','text/css']], ['/creative-studio.css',['creative-studio.css','text/css']],
   ['/skills/frontend-motion-ui/demo.html',['skills/frontend-motion-ui/demo.html','text/html']],
   ['/skills/frontend-motion-ui/SKILL.md',['skills/frontend-motion-ui/SKILL.md','text/markdown']],
+  ['/design-guides.js',['design-guides.js','text/javascript']], ['/iw.json',['iw.json','application/json']],
   ['/skill-index.js',['skill-index.js','text/javascript']], ['/iw.json',['iw.json','application/json']],
   ['/design-skills.css',['design-skills.css','text/css']], ['/design-skills.js',['design-skills.js','text/javascript']],
   ['/app.js',['app.js','text/javascript']], ['/model-api.js',['model-api.js','text/javascript']],

@@ -1,3 +1,4 @@
+import {guideSkills,guideCover,mountGuide} from './design-guides.js';
 const motionRoot='./skills/frontend-motion-ui/';
 const motionSkill={
  slug:'frontend-motion-ui',name:'20 Frontend Motion UI',original:true,local:true,cat:'动效',groups:['UI','动效'],tags:['动画与动效','微交互','界面与网页设计'],
@@ -49,7 +50,7 @@ function skillCard(skill, previews, favorites) {
   const repoUrl = safeUrl(skill.url);
   const reportUrl = safeUrl(skill.report_url);
   return `<article class="skill-card" data-skill-card="${escape(skill.slug)}">
-    ${skill.local?`<button class="motion-cover" data-skill-detail="frontend-motion-ui" aria-label="打开 20 Frontend Motion UI"><iframe tabindex="-1" inert title="深色微交互" src="${motionRoot}demo.html#cover"></iframe></button>`:skill.preview_urls?.length?`<div class="skill-card-preview">
+    ${skill.guide?guideCover(skill):skill.local?`<button class="motion-cover" data-skill-detail="frontend-motion-ui" aria-label="打开 20 Frontend Motion UI"><iframe tabindex="-1" inert title="深色微交互" src="${motionRoot}demo.html#cover"></iframe></button>`:skill.preview_urls?.length?`<div class="skill-card-preview">
       <button type="button" class="skill-preview-open" data-skill-detail="${escape(skill.slug)}" aria-label="查看 ${escape(skill.name)} 的演示详情">${previewMarkup(skill, preview)}</button>
       ${previewButtons(skill, preview, '第 ')}
     </div>`:`<button class="ai-text" data-skill-detail="${escape(skill.slug)}"><small>${escape(groups[skill.cat])}　↗</small><strong>${escape(skill.tags.slice(0,2).join(" · "))}</strong><span>${escape(skill.author)}</span></button>`}
@@ -83,6 +84,7 @@ export function designSkillsPage() {
       <div><h2>AI Skill 库</h2><p>浏览设计实测与 <a href="https://inspirationworld.ai/zh-cn/skills" target="_blank" rel="noopener">AI 灵感世界 ↗</a> 精选，查找适合你的技能。</p></div>
 
     </div>
+    <a class="guide-link" href="#skills/guidelines">设计规范 · 6 套交互示例 →</a>
     <div class="skill-category-tabs" id="skill-views"></div>
     <div id="skill-storage" hidden>浏览器存储不可用，收藏仅本次浏览有效。</div>
     <div class="skill-catalog-dock">
@@ -134,8 +136,9 @@ export function bindDesignSkills() {
   const dialog = document.querySelector('#skill-dialog');
   const dialogContent = document.querySelector('#skill-dialog-content');
   let skills = [];
-  let category = getCategoryFromHash();
-  let subcategory = 'all';
+  const guidesOnly=location.hash==='#skills/guidelines';
+  let category = guidesOnly?'UI':getCategoryFromHash();
+  let subcategory = guidesOnly?'设计规范':'all';
   let badgeFilter = 'all';
   let query = '';
   let limit = 30;
@@ -164,7 +167,7 @@ export function bindDesignSkills() {
       (tab!=='我的收藏'||favorites.has(s.slug))&&(tab!=='设计精选'||s.original)&&
       (tab!=='GitHub 热门'||s.stars>=1000)&&(tab!=='最近新增'||s.rank!=null)&&
       (category==='all'||s.groups.includes(category))&&(subcategory==='all'||s.tags.includes(subcategory))&&
-      (badgeFilter==='all'||s.badge===badgeFilter)&&(!$('media').checked||s.local||s.preview_urls?.length)&&
+      (badgeFilter==='all'||s.badge===badgeFilter)&&(!$('media').checked||s.guide||s.local||s.preview_urls?.length)&&
       (!$('platform').value||s.platforms.includes($('platform').value))&&(!$('rights').value||s.rights===$('rights').value)&&
       terms.every(t=>s.search.includes(t)));
     const sort=$('sort').value;
@@ -175,6 +178,7 @@ export function bindDesignSkills() {
   }
   $('views').onclick=e=>{
     const b=e.target.closest('[data-view]');if(!b)return;
+    if(guidesOnly)history.replaceState(null,'','#skills');
     tab=b.dataset.view;category=subcategory=badgeFilter='all';
     $('platform').value=$('rights').value=query=queryInput.value='';
     $('media').checked=false;
@@ -228,6 +232,7 @@ export function bindDesignSkills() {
       <div class="ai-options">相关推荐 ${skills.filter(x=>x!==skill&&x.tags.some(t=>skill.tags.includes(t))).slice(0,3).map(x=>`<button data-related="${escape(x.slug)}">${escape(x.name)}</button>`).join('')}</div>
       ${skill.ref?`<a href="${escape(skill.ref)}" target="_blank" rel="noopener">AI 灵感世界 · 使用指南 ↗</a>`:''}
       <div class="skill-dialog-actions">${repoUrl ? `<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>` : ''}${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">查看完整实测报告 ↗</a>` : ''}</div>`;
+    if(skill.guide)mountGuide(dialogContent,skill);
     if(skill.local){
       dialogContent.querySelector('.skill-install').outerHTML=`<section class="skill-install"><div class="skill-section-heading"><h3>交互预览</h3><a download="SKILL.md" href="${motionRoot}SKILL.md">下载 SKILL.md ↓</a></div><iframe class="motion-live" title="20 个深色微交互" src="${motionRoot}demo.html"></iframe><a download="frontend-motion-ui.html" href="${motionRoot}demo.html">下载独立 HTML ↓</a></section>`;
       $('prompt').textContent='请使用 frontend-motion-ui，为我的页面制作一套深色微交互。采用磁吸工具栏、长按确认和滚动数字，支持键盘与减少动态效果，输出可独立运行的 HTML。动效规范 '+new URL(motionRoot+'SKILL.md',location.href).href;
@@ -253,12 +258,14 @@ export function bindDesignSkills() {
     const button = event.target.closest('[data-skill-category]');
     if (!button) return;
     if(button.dataset.skillCategory==='all'){$('views').firstElementChild.click();return}
+    if(guidesOnly)history.replaceState(null,'','#skills');
     category = button.dataset.skillCategory;
     subcategory = 'all'; limit = 30; render();
   });
   subcategoryBar.addEventListener('click', event => {
     const button = event.target.closest('[data-skill-subcategory]');
     if (!button) return;
+    if(guidesOnly)history.replaceState(null,'','#skills');
     subcategory = button.dataset.skillSubcategory; limit = 30; render();
   });
   queryInput.addEventListener('input', event => { query = event.target.value.trim().toLowerCase(); limit = 30; render(); });
@@ -331,7 +338,7 @@ export function bindDesignSkills() {
       }));
       if(!grid.isConnected)return;
       const payload={skills:mergeSkills(original.value?.skills||[],extra.value)};
-      if(!payload.skills.length)throw Error();
+      
       if(!original.value||!extra.value){ $('storage').hidden=false; $('storage').textContent='部分来源暂未加载，刷新可重试。'; }
       skills = payload.skills.slice().sort((a, b) => {
         const aRank = a.cat === 'UI' ? featuredUiRank.get(a.slug) : undefined;
@@ -341,8 +348,11 @@ export function bindDesignSkills() {
         if (bRank !== undefined) return 1;
         return 0;
       });
-      skills.unshift(motionSkill);
+      skills.unshift(...guideSkills,motionSkill);
       renderFilters(); render();
+      const guide=guideSkills.find(g=>location.hash==='#skills/'+g.slug);
+      if(guide) openSkill(guide.slug);
+      if(guidesOnly)grid.scrollIntoView({block:'start'});
       if(location.hash==='#skills/frontend-motion-ui')openSkill(motionSkill.slug);
     } catch {
       skills = [];
