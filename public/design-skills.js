@@ -8,6 +8,40 @@ const motionSkill={
  best_for:['深色仪表盘、按钮反馈、数据动效','下载 SKILL.md，放入技能目录的 frontend-motion-ui 文件夹，或作为附件发给 AI。'],
  platforms:['Codex','Claude Code'],search:'20 frontend motion ui muse dark 3d 深色 高级 动效 微交互 磁吸 动画 界面与网页 codex claude code magnetic dock 磁吸工具栏 liquid morph toggle 液态开关 border beam cta 流光边框 hold-to-confirm 长按确认 tactile split pill 分段胶囊 3d holo tilt card 全息卡片 bento metrics 指标卡组 volumetric bloom 体积辉光 glass weather prism 玻璃天气 morphing audio bar 音频胶囊 elastic sliding tabs 弹性标签 dynamic island 灵动岛 command palette 命令面板 stacked toast cascade 堆叠通知 orbital radial menu 环形菜单 rolling slot counter 滚动计数 kinetic scramble 乱码解码 live sparkline 实时折线 rubber scrub slider 弹性进度条 ai fluid orb 流体光球'
 };
+const pptPromptSkill={
+ slug:'ppt-editorial-anti-ai',name:'PPT 去 AI 味 · 编辑式设计',original:true,promptOnly:true,cat:'data',groups:['data'],
+ tags:['演示文稿制作','Editorial Design','版式设计','视觉系统'],
+ title:'面向提案、汇报与分享的 PPT 版式提示词',author:'冻冻梨 UI',repo:'站内原创提示词',badge:'提示词模板',license:'原创提示词',rights:'',
+ verdict:'减少模板化卡片与装饰效果，按每页叙事目标建立克制、连贯的编辑式视觉系统。',
+ best_for:['商业提案、产品发布、课程分享、研究报告与工作汇报','已有文案需要重新组织版式，或希望统一整套幻灯片的视觉语言'],
+ avoid_when:['需要严格复刻现成品牌模板时，请补充品牌规范和参考文件。'],platforms:['Codex','Claude Code','Cursor'],
+ search:'PPT powerpoint keynote 幻灯片 演示文稿 版式 editorial design 编辑式设计 去AI味 去AI slop 提示词 排版 留白 字体 颜色 视觉系统',
+ prompt:`请根据我提供的主题、受众、材料和演示目的，设计或改写一套 PPT。先梳理核心结论、内容证据和叙事顺序，再为每一页独立选择合适的版式。所有页面应形成统一而克制的视觉系统，同时保留清楚的阅读动线和节奏变化。
+
+【视觉与排版约束】
+1. 禁止使用侧边强调色卡片、圆角矩形容器、重复网格卡片及悬浮阴影；优先采用开放式排版，通过留白、对齐、字号和细分割线建立信息层级。
+2. 禁止 AI Slop 设计风格，避免无意义的渐变色、发光效果、玻璃拟态、装饰性几何图形、胶囊标签及泛滥的线性图标；所有视觉元素必须具有明确的信息表达功能。
+3. 采用 Editorial Design（编辑式设计）的排版逻辑，参考国际设计杂志及高端品牌提案，运用非对称构图、统一基线网格、具有张力的字号对比和有意识的负空间，避免机械式居中与平均分布。
+4. 全套 PPT 使用统一且克制的视觉系统，原则上仅使用一种主色、一种强调色及中性色，字体家族不超过两种；禁止为了区分信息模块而随意增加颜色、字重和装饰样式。
+5. 根据每页内容的叙事目的和信息结构独立设计版式，建立清晰的视觉焦点与阅读动线；禁止反复套用「顶部标题 + 副标题 + 三栏卡片 + 底部总结」的模板化结构，保持整套幻灯片的视觉节奏与设计连贯性。
+
+【执行要求】
+- 不要把每页都排成相同结构。根据内容选择全幅标题、图文错位、数据聚焦、时间线、对照、引述、章节过渡或留白页等合适版式；连续页面要有节奏变化。
+- 优先保留原材料中的事实、数字、引用和结论，不要虚构数据或来源。长段文字先提炼，再以有层级的短句呈现；不要为了排版把关键信息删掉。
+- 图片、图表和装饰只有在帮助理解内容时才使用。图表应标明单位、范围和数据来源；无法核实的数据明确标注待补充。
+- 先给出整套视觉规范：主色、强调色、中性色、字体家族、字号层级、基线网格和留白原则。之后提供逐页结构，每页说明叙事目的、核心信息、视觉焦点、版式安排及素材需求。
+- 最终逐页检查信息准确性、对齐、对比度、字号可读性、视觉节奏和样式一致性，删除没有信息作用的元素。
+
+【项目输入】
+主题：[填写]
+演示目的与使用场合：[填写]
+目标受众：[填写]
+核心结论：[填写]
+页数或时长：[填写]
+已有文案、数据和引用：[粘贴]
+品牌规范或参考素材：[填写；没有则写“无”]
+希望交付：[逐页大纲 / 可编辑 PPT / HTML 演示稿 / 其他]`
+};
 import { groups, mergeSkills } from './skill-index.js';
 const featuredUiOrder = [
   'stringers', 'anthropic-frontend-design', 'skullet', 'claude-skill', 'hue',
@@ -59,7 +93,7 @@ function skillCard(skill, previews, favorites) {
         <button type="button" class="skill-name-button" data-skill-detail="${escape(skill.slug)}"><h3>${escape(skill.name)}</h3></button>
         <span class="skill-stars">${skill.stars==null?'':'★ '+stars(skill.stars)}</span>
       </div>
-      <div class="skill-card-meta"><span>${escape(skill.badge || '开源 Skill')}</span><a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">${escape(skill.repo||skill.author||"项目主页")} ↗</a></div>
+      <div class="skill-card-meta"><span>${escape(skill.badge || '开源 Skill')}</span>${skill.promptOnly?`<span>${escape(skill.repo)}</span>`:`<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">${escape(skill.repo||skill.author||"项目主页")} ↗</a>`}</div>
       <p class="skill-card-description">${escape(skill.verdict || skill.title)}</p>
       <div class="skill-card-bottom">
         <span class="skill-sample-title">${escape(skill.license)} ${skill.rights}</span>
@@ -226,12 +260,13 @@ export function bindDesignSkills() {
       <p class="skill-dialog-verdict">${escape(skill.verdict || skill.extra || skill.author || '')}</p>
       <div class="skill-dialog-columns"><section><h3>适用场景</h3><ul>${(skill.best_for || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>查看项目主页了解具体用法。</li>'}</ul></section><section><h3>使用前留意</h3><ul>${(skill.avoid_when || []).map(item => `<li>${escape(item)}</li>`).join('') || '<li>请在项目中核对技术栈与依赖。</li>'}</ul></section></div>
       <section class="skill-install"><div class="skill-section-heading"><h3>${skill.install_cmd?'安装方式':'项目与使用说明'}</h3><button type="button" data-skill-copy="${escape(slug)}">${skill.install_cmd?'复制命令':'复制链接'}</button></div><code>${escape(install)}</code></section>
-      <section class="skill-install"><div class="skill-section-heading"><h3>使用提示词</h3><button data-prompt>复制提示词</button></div><code id="skill-prompt">请使用 ${escape(skill.name)}，围绕「${escape(skill.tags[0])}」完成以下任务：[填写需求]。先确认必要输入与环境，再给出可用成果和检查步骤。参考 ${escape(repoUrl)}</code></section>
+      <section class="skill-install"><div class="skill-section-heading"><h3>${skill.promptOnly?'PPT 去 AI 味完整提示词':'使用提示词'}</h3><button data-prompt>复制提示词</button></div><code id="skill-prompt">${escape(skill.prompt || `请使用 ${skill.name}，围绕「${skill.tags[0]}」完成以下任务：[填写需求]。先确认必要输入与环境，再给出可用成果和检查步骤。参考 ${repoUrl}`)}</code></section>
       <p class="ai-info">${escape(skill.author||skill.repo?.split('/')[0])} · ${escape(skill.license)} ${skill.rights} · ${escape(skill.platforms.join(' / ')||'适用平台请查看项目说明')}</p>
       ${images?`<section class="skill-demo-section"><h3>${compare?'同题演示样本':'演示效果'}</h3><div class="skill-dialog-gallery">${images}</div></section>`:''}
       <div class="ai-options">相关推荐 ${skills.filter(x=>x!==skill&&x.tags.some(t=>skill.tags.includes(t))).slice(0,3).map(x=>`<button data-related="${escape(x.slug)}">${escape(x.name)}</button>`).join('')}</div>
       ${skill.ref?`<a href="${escape(skill.ref)}" target="_blank" rel="noopener">AI 灵感世界 · 使用指南 ↗</a>`:''}
       <div class="skill-dialog-actions">${repoUrl ? `<a href="${escape(repoUrl)}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>` : ''}${reportUrl ? `<a href="${escape(reportUrl)}" target="_blank" rel="noopener noreferrer">查看完整实测报告 ↗</a>` : ''}</div>`;
+    if(skill.promptOnly)dialogContent.querySelector('.skill-install')?.remove();
     if(skill.guide)mountGuide(dialogContent,skill);
     if(skill.local){
       dialogContent.querySelector('.skill-install').outerHTML=`<section class="skill-install"><div class="skill-section-heading"><h3>交互预览</h3><a download="SKILL.md" href="${motionRoot}SKILL.md">下载 SKILL.md ↓</a></div><iframe class="motion-live" title="20 个深色微交互" src="${motionRoot}demo.html"></iframe><a download="frontend-motion-ui.html" href="${motionRoot}demo.html">下载独立 HTML ↓</a></section>`;
@@ -348,12 +383,13 @@ export function bindDesignSkills() {
         if (bRank !== undefined) return 1;
         return 0;
       });
-      skills.unshift(...guideSkills,motionSkill);
+      skills.unshift(...guideSkills,motionSkill,pptPromptSkill);
       renderFilters(); render();
       const guide=guideSkills.find(g=>location.hash==='#skills/'+g.slug);
       if(guide) openSkill(guide.slug);
       if(guidesOnly)grid.scrollIntoView({block:'start'});
       if(location.hash==='#skills/frontend-motion-ui')openSkill(motionSkill.slug);
+      if(location.hash==='#skills/ppt-editorial-anti-ai')openSkill(pptPromptSkill.slug);
     } catch {
       skills = [];
       error.hidden = false;

@@ -3,7 +3,7 @@ import { bindInspiration, bindStyleLibrary, bindVocabulary, inspiration, styleLi
 import { bindMotionGallery, motionGallery } from './motion-library.js?v=2';
 import { chatEndpoint, generateHtml } from './model-api.js';
 import { assetGenerator, bindAssetGenerator, bindFigmaMotion, figmaMotion } from './creative-studio.js';
-import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=5';
+import { bindDesignSkills, designSkillsPage } from './design-skills.js?v=6';
 import { bindSoundEffects, soundEffectsPage } from './sound-effects.js';
 import { chartCases } from './chart-catalog.js?v=2';
 
